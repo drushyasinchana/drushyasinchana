@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Drushyasinchana | SNV Murthy</title>
-  <meta name="description" content="Drushyasinchana - SNV Murthy: Advocate & Multiservice Professional in Bengaluru. Legal, IT, Tech & Creative Solutions with 27+ years experience.">
+  <title>Drushyasinchana | Murthy SNV — Registered Advocate</title>
+  <meta name="description" content="Murthy SNV, Registered Advocate (Karnataka Bar Council). Legal practice, technology expertise, and independent creative works. Bengaluru, India.">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,1123 +25,573 @@
       --white: #FFFFFF;
       --gradient-gold: linear-gradient(135deg, #B8943A 0%, #D4AF37 100%);
       --gradient-navy: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+      --success-green: #10B981;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
       color: var(--text-dark);
       line-height: 1.6;
       overflow-x: hidden;
+      background: var(--white);
     }
-
     h1, h2, h3, h4, h5, h6 {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
+      line-height: 1.3;
     }
+    a { text-decoration: none; transition: all 0.3s ease; }
+    img { max-width: 100%; height: auto; }
 
-    /* Navigation */
+    /* ===== NAVIGATION ===== */
     .navbar {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: var(--white);
+      position: fixed; top: 0; width: 100%;
+      background: rgba(255,255,255,0.95);
       backdrop-filter: blur(10px);
       box-shadow: 0 2px 20px rgba(0,0,0,0.05);
       z-index: 1000;
       transition: all 0.3s ease;
     }
-
     .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
+      max-width: 1200px; margin: 0 auto;
       padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-    }
-
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
     .logo-icon {
-      width: 45px;
-      height: 45px;
+      width: 45px; height: 45px;
       background: var(--gradient-gold);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--white);
-      font-weight: bold;
-      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: bold; font-size: 1.2rem;
     }
-
-    .logo-text h1 {
-      font-size: 1.25rem;
-      color: var(--dark-navy);
-      letter-spacing: 0.5px;
-    }
-
-    .logo-text p {
-      font-size: 0.75rem;
-      color: var(--text-light);
-      letter-spacing: 1px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      list-style: none;
-    }
-
+    .logo-text h1 { font-size: 1.1rem; color: var(--dark-navy); letter-spacing: 0.3px; }
+    .logo-text p { font-size: 0.7rem; color: var(--text-light); letter-spacing: 1px; }
+    
+    .nav-links { display: flex; gap: 1.8rem; align-items: center; list-style: none; }
     .nav-links a {
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 500;
-      font-size: 0.9rem;
-      transition: color 0.3s ease;
-      position: relative;
+      color: var(--text-dark); font-weight: 500; font-size: 0.9rem;
+      position: relative; padding: 0.5rem 0;
     }
-
-    .nav-links a:hover {
-      color: var(--primary-gold);
-    }
-
+    .nav-links a:hover { color: var(--primary-gold); }
     .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--primary-gold);
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--primary-gold);
       transition: width 0.3s ease;
     }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
+    .nav-links a:hover::after { width: 100%; }
+    
     .btn-primary {
-      background: var(--gradient-gold);
-      color: var(--white) !important;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      display: inline-block;
-      border: none;
-      cursor: pointer;
+      background: var(--gradient-gold); color: var(--white) !important;
+      padding: 0.75rem 1.5rem; border-radius: 8px;
+      font-weight: 600; display: inline-block; border: none; cursor: pointer;
     }
-
     .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 25px rgba(184, 148, 58, 0.3);
     }
-
-    .mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      cursor: pointer;
+    .btn-secondary {
+      background: var(--gradient-navy); color: var(--white) !important;
+      padding: 0.75rem 1.5rem; border-radius: 8px;
+      font-weight: 600; display: inline-block;
     }
-
-    .mobile-menu span {
-      width: 25px;
-      height: 3px;
-      background: var(--dark-navy);
-      transition: all 0.3s ease;
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(26, 26, 46, 0.3);
     }
+    
+    .mobile-menu { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+    .mobile-menu span { width: 25px; height: 3px; background: var(--dark-navy); }
 
-    /* Hero Section */
+    /* ===== HERO SECTION ===== */
     .hero {
-      margin-top: 80px;
-      padding: 6rem 2rem 4rem;
+      margin-top: 80px; padding: 6rem 2rem 4rem;
       background: linear-gradient(135deg, var(--light-cream) 0%, var(--white) 100%);
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
     }
-
     .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -10%;
-      width: 600px;
-      height: 600px;
+      content: ''; position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px;
       background: radial-gradient(circle, rgba(184, 148, 58, 0.1) 0%, transparent 70%);
       border-radius: 50%;
     }
-
     .hero-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
     }
-
     .hero-content h2 {
-      font-size: 3rem;
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
-      line-height: 1.2;
+      font-size: 2.8rem; color: var(--dark-navy); margin-bottom: 0.75rem;
     }
-
-    .hero-content h2 span {
-      color: var(--primary-gold);
-    }
-
+    .hero-content h2 span { color: var(--primary-gold); }
     .hero-subtitle {
-      font-size: 1.25rem;
-      color: var(--text-light);
-      margin-bottom: 1.5rem;
-      font-style: italic;
-    }
-
-    .hero-tagline {
-      font-size: 1.1rem;
-      color: var(--text-dark);
-      margin-bottom: 2rem;
-      line-height: 1.8;
-    }
-
-    .hero-badges {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-    }
-
-    .badge {
-      background: var(--white);
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      border: 2px solid var(--border-light);
-      font-size: 0.9rem;
+      font-size: 1.3rem; color: var(--text-light); margin-bottom: 1.25rem;
       font-weight: 500;
-      color: var(--text-dark);
     }
-
-    .badge i {
-      color: var(--primary-gold);
-      margin-right: 0.5rem;
+    .hero-tagline {
+      font-size: 1.15rem; color: var(--text-dark); margin-bottom: 1.75rem;
+      line-height: 1.7; font-weight: 500;
     }
-
+    .hero-description {
+      color: var(--text-light); margin-bottom: 2rem; line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    .hero-badges {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .badge {
+      background: var(--white); padding: 0.5rem 1rem;
+      border-radius: 20px; border: 2px solid var(--border-light);
+      font-size: 0.85rem; font-weight: 500; color: var(--text-dark);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .badge i { color: var(--primary-gold); }
+    
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    
     .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
     }
-
     .stat-item {
-      text-align: center;
-      padding: 1.5rem;
-      background: var(--white);
-      border-radius: 12px;
+      text-align: center; padding: 1.25rem;
+      background: var(--white); border-radius: 12px;
       box-shadow: 0 5px 20px rgba(0,0,0,0.05);
     }
-
     .stat-number {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--primary-gold);
+      font-size: 2rem; font-weight: 700; color: var(--primary-gold);
       font-family: 'Cormorant Garamond', serif;
     }
+    .stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 0.4rem; }
 
-    .stat-label {
-      font-size: 0.9rem;
-      color: var(--text-light);
-      margin-top: 0.5rem;
-    }
-
-    /* Services Section */
-    .services {
-      padding: 6rem 2rem;
-      background: var(--white);
-    }
-
+    /* ===== SERVICES SECTION ===== */
+    .services { padding: 6rem 2rem; background: var(--white); }
     .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 4rem;
+      text-align: center; max-width: 700px; margin: 0 auto 4rem;
     }
-
     .section-overline {
-      color: var(--primary-gold);
-      font-weight: 600;
-      letter-spacing: 2px;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-      display: block;
+      color: var(--primary-gold); font-weight: 600;
+      letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 0.75rem;
+      display: block; text-transform: uppercase;
     }
-
-    .section-title {
-      font-size: 3rem;
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
-    }
-
-    .section-title span {
-      color: var(--primary-gold);
-    }
-
-    .section-desc {
-      color: var(--text-light);
-      font-size: 1.1rem;
-    }
-
+    .section-title { font-size: 2.75rem; color: var(--dark-navy); margin-bottom: 1rem; }
+    .section-title span { color: var(--primary-gold); }
+    .section-desc { color: var(--text-light); font-size: 1.1rem; line-height: 1.7; }
+    
     .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem; max-width: 1200px; margin: 0 auto;
     }
-
     .service-card {
-      background: var(--white);
-      border: 2px solid var(--border-light);
-      border-radius: 16px;
-      padding: 2.5rem;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      background: var(--white); border: 2px solid var(--border-light);
+      border-radius: 16px; padding: 2.25rem;
+      transition: all 0.3s ease; position: relative; overflow: hidden;
     }
-
     .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--gradient-gold);
-      transform: scaleX(0);
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: var(--gradient-gold); transform: scaleX(0);
       transition: transform 0.3s ease;
     }
-
     .service-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border-color: var(--primary-gold);
     }
-
-    .service-card:hover::before {
-      transform: scaleX(1);
-    }
-
+    .service-card:hover::before { transform: scaleX(1); }
+    
     .service-icon {
-      width: 60px;
-      height: 60px;
-      background: var(--gradient-gold);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--white);
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
+      width: 56px; height: 56px;
+      background: var(--gradient-gold); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 1.4rem; margin-bottom: 1.25rem;
     }
-
-    .service-card h3 {
-      font-size: 1.5rem;
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
-    }
-
-    .service-card p {
-      color: var(--text-light);
-      margin-bottom: 1.5rem;
-      line-height: 1.7;
-    }
-
-    .service-list {
-      list-style: none;
-      margin-bottom: 1.5rem;
-    }
-
+    .service-card h3 { font-size: 1.45rem; color: var(--dark-navy); margin-bottom: 0.85rem; }
+    .service-card p { color: var(--text-light); margin-bottom: 1.25rem; line-height: 1.7; }
+    
+    .service-list { list-style: none; margin-bottom: 1.5rem; }
     .service-list li {
-      padding: 0.5rem 0;
-      color: var(--text-dark);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
+      padding: 0.5rem 0; color: var(--text-dark);
+      display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem;
     }
-
-    .service-list li i {
-      color: var(--primary-gold);
-      margin-top: 0.25rem;
-    }
-
+    .service-list li i { color: var(--primary-gold); margin-top: 0.25rem; }
+    
     .service-link {
-      color: var(--primary-gold);
-      text-decoration: none;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: gap 0.3s ease;
+      color: var(--primary-gold); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;
     }
+    .service-link:hover { gap: 0.85rem; }
 
-    .service-link:hover {
-      gap: 1rem;
-    }
-
-    /* Products Section */
-    .products {
+    /* ===== PROJECTS SECTION (formerly Products) ===== */
+    .projects {
       padding: 6rem 2rem;
       background: linear-gradient(135deg, var(--light-cream) 0%, var(--white) 100%);
     }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-      gap: 2.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
+    .projects-intro {
+      text-align: center; max-width: 800px; margin: 0 auto 3rem;
+      color: var(--text-light); font-size: 1.1rem; line-height: 1.8;
     }
-
-    .product-card {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 2.5rem;
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .project-card {
+      background: var(--white); border-radius: 20px; padding: 2.25rem;
       box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-      transition: all 0.3s ease;
+      transition: all 0.3s ease; border: 1px solid var(--border-light);
     }
-
-    .product-card:hover {
-      transform: translateY(-8px);
+    .project-card:hover {
+      transform: translateY(-6px);
       box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      border-color: var(--primary-gold);
     }
-
-    .product-icon {
-      font-size: 3rem;
+    .project-icon { font-size: 2.75rem; margin-bottom: 1rem; }
+    .project-card h3 { font-size: 1.85rem; color: var(--dark-navy); margin-bottom: 0.6rem; }
+    .project-tagline {
+      color: var(--primary-gold); font-weight: 600; font-size: 1.05rem;
       margin-bottom: 1rem;
     }
-
-    .product-card h3 {
-      font-size: 2rem;
-      color: var(--dark-navy);
-      margin-bottom: 0.75rem;
-    }
-
-    .product-tagline {
-      color: var(--primary-gold);
-      font-weight: 600;
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-    }
-
-    .product-desc {
-      color: var(--text-light);
-      margin-bottom: 1.5rem;
-      line-height: 1.7;
-    }
-
-    .features-list {
-      margin-bottom: 2rem;
-    }
-
-    .features-list h4 {
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
-      font-size: 1.1rem;
-    }
-
-    .features-list ul {
-      list-style: none;
-    }
-
+    .project-desc { color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.7; }
+    
+    .features-list { margin-bottom: 1.75rem; }
+    .features-list h4 { color: var(--dark-navy); margin-bottom: 0.85rem; font-size: 1.05rem; }
+    .features-list ul { list-style: none; }
     .features-list li {
-      padding: 0.6rem 0;
-      color: var(--text-dark);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
+      padding: 0.5rem 0; color: var(--text-dark);
+      display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.93rem;
     }
-
-    .features-list li strong {
-      color: var(--dark-navy);
-    }
-
-    .product-ideal {
-      background: var(--light-cream);
-      padding: 1rem 1.5rem;
-      border-radius: 10px;
-      margin-bottom: 1.5rem;
+    .features-list li strong { color: var(--dark-navy); }
+    
+    .project-footer {
+      background: var(--light-cream); padding: 1rem 1.25rem;
+      border-radius: 10px; margin-bottom: 1.25rem;
       border-left: 4px solid var(--primary-gold);
+      font-size: 0.93rem;
+    }
+    .project-footer strong { color: var(--dark-navy); }
+    
+    .btn-project {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--gradient-navy); color: var(--white);
+      padding: 0.75rem 1.5rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+    }
+    .btn-project:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26, 26, 46, 0.25);
     }
 
-    .product-ideal strong {
-      color: var(--dark-navy);
-    }
-
-    /* Media Section */
-    .media {
-      padding: 6rem 2rem;
-      background: var(--white);
-    }
-
+    /* ===== MEDIA SECTION ===== */
+    .media { padding: 6rem 2rem; background: var(--white); }
     .media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2.5rem;
-      max-width: 1000px;
-      margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.25rem; max-width: 1000px; margin: 0 auto;
     }
-
     .media-card {
-      background: var(--white);
-      border: 2px solid var(--border-light);
-      border-radius: 16px;
-      padding: 2.5rem;
-      text-align: center;
+      background: var(--white); border: 2px solid var(--border-light);
+      border-radius: 16px; padding: 2.25rem; text-align: center;
       transition: all 0.3s ease;
     }
-
     .media-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 15px 40px rgba(0,0,0,0.1);
       border-color: var(--primary-gold);
     }
-
     .media-icon {
-      width: 80px;
-      height: 80px;
-      background: var(--gradient-gold);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--white);
-      font-size: 2rem;
-      margin: 0 auto 1.5rem;
+      width: 75px; height: 75px;
+      background: var(--gradient-gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 1.9rem; margin: 0 auto 1.25rem;
     }
-
-    .media-card h3 {
-      font-size: 1.5rem;
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
+    .media-card h3 { font-size: 1.45rem; color: var(--dark-navy); margin-bottom: 0.75rem; }
+    .media-card h4 { color: var(--primary-gold); margin-bottom: 0.85rem; font-size: 1.1rem; }
+    .media-card p { color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.7; }
+    .media-tags {
+      display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 1rem; font-size: 0.8rem; color: var(--text-light);
     }
+    .media-tags span { background: var(--light-cream); padding: 0.35rem 0.75rem; border-radius: 15px; }
 
-    .media-card p {
-      color: var(--text-light);
-      margin-bottom: 1.5rem;
-      line-height: 1.7;
-    }
-
-    /* Short Film Section */
+    /* ===== SHORT FILM SECTION ===== */
     .short-film-section {
       padding: 4rem 2rem;
       background: linear-gradient(135deg, var(--light-cream) 0%, var(--white) 100%);
-      margin: 3rem auto;
-      max-width: 1000px;
-      border-radius: 20px;
+      margin: 3rem auto; max-width: 1000px; border-radius: 20px;
     }
-
     .film-card {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 2rem;
+      background: var(--white); border-radius: 20px; padding: 2rem;
       box-shadow: 0 10px 40px rgba(0,0,0,0.08);
     }
-
     .film-embed {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 16px;
-      background: #000;
-      margin-bottom: 1.5rem;
+      position: relative; padding-bottom: 56.25%; height: 0;
+      overflow: hidden; border-radius: 16px; background: #000; margin-bottom: 1.5rem;
     }
-
     .film-embed iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
     }
-
     .embed-fallback {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-      color: white;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-      text-align: center;
-      border-radius: 16px;
-      z-index: 10;
+      color: white; display: none; flex-direction: column;
+      align-items: center; justify-content: center; padding: 30px;
+      text-align: center; border-radius: 16px; z-index: 10;
     }
-
-    .fallback-icon {
-      font-size: 4rem;
-      margin-bottom: 20px;
+    .fallback-icon { font-size: 3.5rem; margin-bottom: 15px; }
+    .embed-fallback h3 { font-size: 1.4rem; margin: 0 0 12px; color: #fff; }
+    .embed-fallback > p { color: #ccc; margin-bottom: 20px; line-height: 1.6; max-width: 380px; font-size: 0.95rem; }
+    .fallback-actions { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; justify-content: center; }
+    .btn-fallback {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px; text-decoration: none;
+      font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;
     }
-
-    .embed-fallback h3 {
-      font-size: 1.5rem;
-      margin: 0 0 15px;
-      color: #fff;
-    }
-
-    .embed-fallback > p {
-      color: #ccc;
-      margin-bottom: 25px;
-      line-height: 1.6;
-      max-width: 400px;
-    }
-
-    .fallback-actions {
-      display: flex;
-      gap: 15px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn-fallback-primary,
-    .btn-fallback-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .btn-fallback-primary {
-      background: #ff0000;
-      color: white;
-    }
-
-    .btn-fallback-primary:hover {
-      background: #cc0000;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(255,0,0,0.4);
-    }
-
-    .btn-fallback-secondary {
-      background: rgba(255,255,255,0.1);
-      color: white;
-      border: 2px solid rgba(255,255,255,0.3);
-    }
-
-    .btn-fallback-secondary:hover {
-      background: rgba(255,255,255,0.2);
-      border-color: rgba(255,255,255,0.5);
-    }
-
-    .film-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
+    .btn-fallback-primary { background: #ff0000; color: white; }
+    .btn-fallback-primary:hover { background: #cc0000; transform: translateY(-2px); }
+    .btn-fallback-secondary { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-fallback-secondary:hover { background: rgba(255,255,255,0.25); }
+    
+    .film-info { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .film-badge {
       background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: inline-block;
+      color: white; padding: 5px 14px; border-radius: 18px;
+      font-size: 0.83rem; font-weight: 600;
     }
-
-    .film-title-text {
-      margin-left: 12px;
-      font-weight: 600;
-      color: var(--dark-navy);
-      font-style: italic;
-    }
-
+    .film-title-text { margin-left: 10px; font-weight: 600; color: var(--dark-navy); font-style: italic; font-size: 1.05rem; }
     .film-watch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ff0000;
-      color: white;
-      padding: 10px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #ff0000; color: white; padding: 9px 20px;
+      border-radius: 8px; font-weight: 600; font-size: 0.93rem;
     }
+    .film-watch-btn:hover { background: #cc0000; transform: translateY(-2px); }
 
-    .film-watch-btn:hover {
-      background: #cc0000;
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(255,0,0,0.3);
-    }
-
-    /* About Section */
-    .about {
-      padding: 6rem 2rem;
-      background: var(--white);
-    }
-
-    .about-container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
+    /* ===== ABOUT SECTION ===== */
+    .about { padding: 6rem 2rem; background: var(--white); }
+    .about-container { max-width: 1000px; margin: 0 auto; }
+    
     .about-profile {
-      background: var(--gradient-navy);
-      color: var(--white);
-      border-radius: 20px;
-      padding: 3rem;
-      margin-bottom: 3rem;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2rem;
-      align-items: center;
+      background: var(--gradient-navy); color: var(--white);
+      border-radius: 20px; padding: 2.75rem; margin-bottom: 3rem;
+      display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
     }
-
     .profile-avatar {
-      width: 150px;
-      height: 150px;
-      background: var(--gradient-gold);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      color: var(--white);
+      width: 130px; height: 130px;
+      background: var(--gradient-gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; color: var(--white);
     }
-
-    .profile-info h3 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .profile-info p {
-      color: var(--light-cream);
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-    }
-
-    .profile-badges {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
+    .profile-info h3 { font-size: 2.25rem; margin-bottom: 0.4rem; }
+    .profile-info p { color: var(--light-cream); font-size: 1.05rem; margin-bottom: 1rem; }
+    .profile-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; }
     .profile-badge {
-      background: rgba(255,255,255,0.1);
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
+      background: rgba(255,255,255,0.12); padding: 0.45rem 0.9rem;
+      border-radius: 18px; font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem;
     }
-
-    .about-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-    }
-
+    
+    .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2.75rem; }
     .about-mission {
-      background: var(--light-cream);
-      padding: 2rem;
-      border-radius: 16px;
-      border-left: 4px solid var(--primary-gold);
+      background: var(--light-cream); padding: 1.75rem;
+      border-radius: 16px; border-left: 4px solid var(--primary-gold);
     }
-
-    .about-mission h4 {
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
-      font-size: 1.5rem;
-    }
-
+    .about-mission h4 { color: var(--dark-navy); margin-bottom: 0.85rem; font-size: 1.4rem; }
     .about-mission blockquote {
-      font-style: italic;
-      color: var(--text-light);
-      font-size: 1.1rem;
-      line-height: 1.8;
-      margin-bottom: 1.5rem;
+      font-style: italic; color: var(--text-light); font-size: 1.05rem;
+      line-height: 1.8; margin-bottom: 1.25rem; border-left: 3px solid var(--primary-gold);
+      padding-left: 1rem;
     }
-
-    .about-text {
-      color: var(--text-light);
-      line-height: 1.8;
-    }
-
-    .education-list {
-      list-style: none;
-      margin-top: 1.5rem;
-    }
-
+    .about-text { color: var(--text-light); line-height: 1.85; }
+    
+    .education-list { list-style: none; margin-top: 1.25rem; }
     .education-list li {
-      padding: 0.75rem 0;
-      padding-left: 2rem;
-      position: relative;
-      color: var(--text-dark);
+      padding: 0.65rem 0; padding-left: 1.75rem; position: relative;
+      color: var(--text-dark); font-size: 0.95rem;
     }
+    .education-list li::before { content: '✓'; position: absolute; left: 0; color: var(--primary-gold); font-weight: bold; }
 
-    .education-list li::before {
-      content: '🎓';
-      position: absolute;
-      left: 0;
+    .about-highlights {
+      max-width: 1000px; margin: 4rem auto 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.75rem;
     }
+    .highlight-card {
+      background: var(--light-cream); padding: 1.75rem;
+      border-radius: 12px; text-align: center;
+    }
+    .highlight-card i { font-size: 2.25rem; color: var(--primary-gold); margin-bottom: 0.85rem; }
+    .highlight-card h4 { color: var(--dark-navy); margin-bottom: 0.4rem; font-size: 1.1rem; }
+    .highlight-card p { color: var(--text-light); font-size: 0.9rem; line-height: 1.6; }
 
-    /* Contact Section */
+    /* ===== CONTACT SECTION ===== */
     .contact {
       padding: 6rem 2rem;
       background: linear-gradient(135deg, var(--light-cream) 0%, var(--white) 100%);
     }
-
     .contact-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem;
     }
-
-    .contact-info h3 {
-      font-size: 2rem;
-      color: var(--dark-navy);
-      margin-bottom: 1.5rem;
-    }
-
-    .contact-details {
-      margin-top: 2rem;
-    }
-
+    .contact-info h3 { font-size: 1.9rem; color: var(--dark-navy); margin-bottom: 1.25rem; }
+    .contact-info > p { color: var(--text-light); line-height: 1.8; margin-bottom: 1.75rem; }
+    
+    .contact-details { margin-top: 1.5rem; }
     .contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem;
     }
-
-    .contact-item i {
-      font-size: 1.5rem;
-      color: var(--primary-gold);
-      margin-top: 0.25rem;
-    }
-
-    .contact-item strong {
-      color: var(--dark-navy);
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
-    .contact-item p, .contact-item a {
-      color: var(--text-light);
-      text-decoration: none;
-    }
-
-    .contact-item a:hover {
-      color: var(--primary-gold);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
+    .contact-item i { font-size: 1.4rem; color: var(--primary-gold); margin-top: 0.2rem; }
+    .contact-item strong { color: var(--dark-navy); display: block; margin-bottom: 0.2rem; font-size: 0.95rem; }
+    .contact-item p, .contact-item a { color: var(--text-light); font-size: 0.95rem; }
+    .contact-item a:hover { color: var(--primary-gold); }
+    
+    .social-links { display: flex; gap: 0.85rem; margin-top: 1.75rem; flex-wrap: wrap; }
     .social-icon {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      background: var(--white);
-      border: 2px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-dark);
-      text-decoration: none;
-      transition: all 0.3s ease;
-      font-size: 1.2rem;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--white); border: 2px solid var(--border-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-dark); font-size: 1.1rem;
     }
-
     .social-icon:hover {
-      background: var(--primary-gold);
-      color: var(--white);
-      border-color: var(--primary-gold);
-      transform: translateY(-3px);
+      background: var(--primary-gold); color: var(--white);
+      border-color: var(--primary-gold); transform: translateY(-3px);
     }
-
-    .social-icon.linkedin:hover {
-      background: #0077b5;
-      border-color: #0077b5;
+    .social-icon.linkedin:hover { background: #0077b5; border-color: #0077b5; color: white; }
+    .social-icon.youtube:hover { background: #ff0000; border-color: #ff0000; color: white; }
+    .social-icon.whatsapp:hover { background: #25D366; border-color: #25D366; color: white; }
+    .social-icon.instagram:hover {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      border-color: transparent; color: white;
     }
-
+    
     .contact-form {
-      background: var(--white);
-      padding: 2.5rem;
-      border-radius: 16px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      background: var(--white); padding: 2.25rem;
+      border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);
     }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
-
+    .form-group { margin-bottom: 1.35rem; }
     .form-group label {
-      display: block;
-      color: var(--dark-navy);
-      font-weight: 500;
-      margin-bottom: 0.5rem;
+      display: block; color: var(--dark-navy); font-weight: 500;
+      margin-bottom: 0.5rem; font-size: 0.95rem;
     }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border: 2px solid var(--border-light);
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.8rem 1rem;
+      border: 2px solid var(--border-light); border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 1rem;
       transition: border-color 0.3s ease;
     }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--primary-gold);
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--primary-gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    
+    .form-note {
+      background: var(--light-cream); padding: 1rem 1.25rem;
+      border-radius: 10px; margin-bottom: 1.5rem;
+      border-left: 4px solid var(--primary-gold);
+      font-size: 0.9rem; color: var(--text-light);
     }
 
-    .form-group textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    /* Footer */
+    /* ===== FOOTER ===== */
     footer {
-      background: var(--dark-navy);
-      color: var(--white);
-      padding: 3rem 2rem 1.5rem;
+      background: var(--dark-navy); color: var(--white);
+      padding: 3.5rem 2rem 2rem;
     }
-
     .footer-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 2rem;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem;
     }
-
-    .footer-brand .logo-text h1,
-    .footer-brand .logo-text p {
-      color: var(--white);
-    }
-
-    .footer-brand p {
-      color: var(--light-cream);
-      margin-top: 1rem;
-      line-height: 1.7;
-    }
-
-    .footer-links h4 {
-      color: var(--primary-gold);
-      margin-bottom: 1.5rem;
-      font-size: 1.2rem;
-    }
-
-    .footer-links ul {
-      list-style: none;
-    }
-
-    .footer-links li {
-      margin-bottom: 0.75rem;
-    }
-
-    .footer-links a {
-      color: var(--light-cream);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--primary-gold);
-    }
-
+    .footer-brand .logo-text h1, .footer-brand .logo-text p { color: var(--white); }
+    .footer-brand p { color: var(--light-cream); margin-top: 1rem; line-height: 1.75; font-size: 0.95rem; }
+    
+    .footer-links h4 { color: var(--primary-gold); margin-bottom: 1.25rem; font-size: 1.15rem; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 0.65rem; }
+    .footer-links a { color: var(--light-cream); transition: color 0.3s ease; font-size: 0.93rem; }
+    .footer-links a:hover { color: var(--primary-gold); }
+    
     .footer-bottom {
-      text-align: center;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      color: var(--light-cream);
-      font-size: 0.9rem;
+      text-align: center; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: var(--light-cream); font-size: 0.88rem;
     }
 
-    /* Modal */
+    /* ===== MODALS ===== */
     .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.7);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(5px);
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.75); z-index: 2000;
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
     }
-
-    .modal.active {
-      display: flex;
-    }
-
+    .modal.active { display: flex; }
     .modal-content {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 3rem;
-      max-width: 500px;
-      width: 90%;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-      animation: modalSlide 0.3s ease;
+      background: var(--white); border-radius: 20px; padding: 2.75rem;
+      max-width: 520px; width: 92%; max-height: 92vh; overflow-y: auto;
+      position: relative; animation: modalSlide 0.35s ease;
     }
-
     @keyframes modalSlide {
-      from {
-        opacity: 0;
-        transform: translateY(-50px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
     .modal-close {
-      position: absolute;
-      top: 1.5rem;
-      right: 1.5rem;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--text-light);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      background: none; border: none; font-size: 1.4rem;
+      cursor: pointer; color: var(--text-light);
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
     }
-
-    .modal-close:hover {
-      background: var(--light-cream);
-      color: var(--dark-navy);
+    .modal-close:hover { background: var(--light-cream); color: var(--dark-navy); }
+    .modal h3 { font-size: 1.9rem; color: var(--dark-navy); margin-bottom: 0.85rem; }
+    .modal > p { color: var(--text-light); margin-bottom: 1.75rem; line-height: 1.7; }
+    
+    .consultation-info {
+      background: var(--gradient-navy); color: var(--white);
+      padding: 1.75rem; border-radius: 12px; margin: 1.75rem 0;
+      text-align: center;
     }
-
-    .modal h3 {
-      font-size: 2rem;
-      color: var(--dark-navy);
-      margin-bottom: 1rem;
+    .consultation-info i { font-size: 2.75rem; margin-bottom: 0.85rem; opacity: 0.9; }
+    .consultation-info h4 { margin-bottom: 0.85rem; font-size: 1.3rem; }
+    .consultation-info p { color: var(--light-cream); margin-bottom: 1.25rem; line-height: 1.7; font-size: 0.95rem; }
+    
+    .consultation-slots {
+      background: var(--light-cream); padding: 1.25rem;
+      border-radius: 10px; margin: 1.5rem 0; text-align: center;
     }
-
-    .modal > p {
-      color: var(--text-light);
-      margin-bottom: 2rem;
-      line-height: 1.7;
+    .consultation-slots strong { color: var(--dark-navy); }
+    .consultation-slots p { color: var(--text-light); margin: 0.5rem 0 0; font-size: 0.93rem; }
+    
+    .expectations-list {
+      background: var(--light-cream); padding: 1.5rem;
+      border-radius: 12px; border-left: 4px solid var(--primary-gold);
     }
+    .expectations-list h4 { color: var(--dark-navy); margin-bottom: 0.75rem; font-size: 1.1rem; }
+    .expectations-list ul { list-style: none; color: var(--text-light); }
+    .expectations-list li { padding: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.93rem; }
+    .expectations-list li i { color: var(--primary-gold); margin-top: 0.2rem; }
+    
+    .success-modal-content { text-align: center; padding: 2.75rem; }
+    .success-icon {
+      width: 75px; height: 75px; background: var(--success-green);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem; color: white; font-size: 2.25rem;
+    }
+    .success-modal-content h3 { color: var(--dark-navy); margin-bottom: 0.85rem; }
+    .success-modal-content p { color: var(--text-light); margin-bottom: 1.75rem; }
 
-    /* Responsive */
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 968px) {
-      .nav-links {
-        display: none;
-      }
-
-      .mobile-menu {
-        display: flex;
-      }
-
-      .hero-container,
-      .about-content,
-      .contact-container {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-content h2 {
-        font-size: 2.2rem;
-      }
-
-      .hero-stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .services-grid,
-      .products-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-profile {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .profile-badges {
-        justify-content: center;
-      }
-
-      .footer-container {
-        grid-template-columns: 1fr;
-      }
+      .nav-links { display: none; }
+      .mobile-menu { display: flex; }
+      .hero-container, .about-content, .contact-container { grid-template-columns: 1fr; }
+      .hero-content h2 { font-size: 2.3rem; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .services-grid, .projects-grid { grid-template-columns: 1fr; }
+      .about-profile { grid-template-columns: 1fr; text-align: center; }
+      .profile-badges { justify-content: center; }
+      .footer-container { grid-template-columns: 1fr; text-align: center; }
+      .film-info { flex-direction: column; text-align: center; }
+      .film-title-text { margin-left: 0; margin-top: 8px; }
     }
-
     @media (max-width: 600px) {
-      .hero {
-        padding: 4rem 1.5rem 3rem;
-      }
-
-      .section-title {
-        font-size: 2rem;
-      }
-
-      .hero-stats {
-        grid-template-columns: 1fr;
-      }
-
-      .film-info {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .film-title-text {
-        margin-left: 0;
-        margin-top: 8px;
-      }
+      .hero { padding: 4.5rem 1.5rem 3rem; }
+      .section-title { font-size: 2.1rem; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .hero-badges { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .contact-form { padding: 1.75rem; }
     }
   </style>
 </head>
@@ -1154,24 +604,22 @@
         <div class="logo-icon">DS</div>
         <div class="logo-text">
           <h1>Drushyasinchana</h1>
-          <p>SNV Murthy</p>
+          <p>Murthy SNV</p>
         </div>
       </a>
       
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Legal Practice</a></li>
+        <li><a href="#projects">Technology Projects</a></li>
         <li><a href="#media">Media</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="#book-now" class="btn-primary">Book Now</a></li>
+        <li><a href="javascript:void(0)" onclick="openBookingModal()" class="btn-primary">Book Consultation</a></li>
       </ul>
       
       <div class="mobile-menu" onclick="toggleMobileMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
       </div>
     </div>
   </nav>
@@ -1180,42 +628,40 @@
   <section id="home" class="hero">
     <div class="hero-container">
       <div class="hero-content">
-        <h2>Drushyasinchana<br><span>SNV Murthy</span></h2>
-        <p class="hero-subtitle">Advocate & Multiservice Professional</p>
-        <p class="hero-tagline">
-          Your trusted partner for <strong>Legal</strong>, <strong>IT</strong>, <strong>Tech</strong> & <strong>Creative Solutions</strong>
-        </p>
-        <p style="color: var(--text-light); margin-bottom: 2rem; line-height: 1.8;">
-          Bridging technology and law with 27+ years of experience in Karnataka Judiciary. From server management to legal drafting, we deliver comprehensive multiservice solutions.
+        <h2>Drushyasinchana<br><span>Murthy SNV</span></h2>
+        <p class="hero-subtitle">Registered Advocate | Founder, Drushyasinchana</p>
+        <p class="hero-tagline">Legal Practice · Technology · Creative Works</p>
+        <p class="hero-description">
+          Drawing upon extensive legal, technological and creative experience, Drushyasinchana brings together professional legal practice and independent technology-enabled creative work.
         </p>
         
         <div class="hero-badges">
           <span class="badge"><i class="fas fa-gavel"></i> 27+ Years Judiciary</span>
-          <span class="badge"><i class="fas fa-laptop-code"></i> IT & Tech Expert</span>
+          <span class="badge"><i class="fas fa-laptop-code"></i> MCA + LL.B.</span>
           <span class="badge"><i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka</span>
         </div>
         
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="#services" class="btn-primary">Explore Services</a>
-          <a href="javascript:void(0)" onclick="openBookingModal()" class="btn-primary" style="background: var(--gradient-navy);">Book Now — Virtual Consultation</a>
+        <div class="hero-actions">
+          <a href="#services" class="btn-primary">Legal Services</a>
+          <a href="javascript:void(0)" onclick="openBookingModal()" class="btn-secondary">Virtual Consultation</a>
         </div>
         
         <div class="hero-stats">
           <div class="stat-item">
             <div class="stat-number">27+</div>
-            <div class="stat-label">Years in Judiciary</div>
+            <div class="stat-label">Years Judiciary Experience</div>
           </div>
           <div class="stat-item">
-            <div class="stat-number">5</div>
-            <div class="stat-label">Service Domains</div>
+            <div class="stat-number">MCA + LL.B.</div>
+            <div class="stat-label">Legal & Technology Education</div>
           </div>
           <div class="stat-item">
-            <div class="stat-number">100+</div>
-            <div class="stat-label">Clients Served</div>
+            <div class="stat-number">Independent</div>
+            <div class="stat-label">Creative Works</div>
           </div>
           <div class="stat-item">
-            <div class="stat-number">∞</div>
-            <div class="stat-label">Commitment</div>
+            <div class="stat-number">Drushyasinchana</div>
+            <div class="stat-label">Professional Identity</div>
           </div>
         </div>
       </div>
@@ -1228,172 +674,136 @@
     </div>
   </section>
 
-  <!-- Services Section -->
+  <!-- Legal Practice Section -->
   <section id="services" class="services">
     <div class="section-header">
-      <span class="section-overline">What We Offer</span>
-      <h2 class="section-title">Professional <span>Services</span></h2>
-      <p class="section-desc">Comprehensive solutions across legal, technology, creative, and insurance domains – backed by decades of experience.</p>
+      <span class="section-overline">Professional Services</span>
+      <h2 class="section-title">Legal <span>Practice</span></h2>
+      <p class="section-desc">Murthy SNV, Registered Advocate (Karnataka Bar Council). Comprehensive legal assistance backed by 27+ years of judiciary experience.</p>
     </div>
     
     <div class="services-grid">
-      <!-- Legal Services -->
+      <!-- Legal Practice Card -->
       <div class="service-card">
-        <div class="service-icon">
-          <i class="fas fa-gavel"></i>
-        </div>
-        <h3>Drushyasinchana Legal</h3>
-        <p>Professional legal services backed by 27 years of judiciary experience and advocate enrollment.</p>
+        <div class="service-icon"><i class="fas fa-gavel"></i></div>
+        <h3>Legal Practice</h3>
+        <p style="font-weight: 500; color: var(--dark-navy); margin-bottom: 1rem;">Murthy SNV, Registered Advocate</p>
         <ul class="service-list">
           <li><i class="fas fa-check"></i> Legal Drafting & Documentation</li>
           <li><i class="fas fa-check"></i> Contract Review & Analysis</li>
-          <li><i class="fas fa-check"></i> eCourtis Services (Online Filing & Court Fee Payment)</li>
-          <li><i class="fas fa-check"></i> GST Registration & Returns Filing</li>
-          <li><i class="fas fa-check"></i> <strong>MSEFC ODR Filing</strong> (Micro and Small Enterprises Facilitation Council - Online Dispute Resolution)</li>
+          <li><i class="fas fa-check"></i> eCourts Services (Online Filing Assistance)</li>
+          <li><i class="fas fa-check"></i> GST Registration & Returns — Professional Assistance</li>
+          <li><i class="fas fa-check"></i> <strong>MSEFC ODR Filing</strong> (Micro & Small Enterprises Facilitation Council — Online Dispute Resolution)</li>
           <li><i class="fas fa-check"></i> Arbitration & Mediation Support</li>
-          <li><i class="fas fa-check"></i> Online RERA & DRT Filings</li>
+          <li><i class="fas fa-check"></i> Online RERA & DRT Filings Assistance</li>
         </ul>
-        <a href="javascript:void(0)" onclick="openBookingModal()" class="service-link">View All <i class="fas fa-arrow-right"></i></a>
+        <a href="javascript:void(0)" onclick="openBookingModal()" class="service-link">Schedule Consultation <i class="fas fa-arrow-right"></i></a>
       </div>
 
-      <!-- IT Solutions -->
+      <!-- Technology & Digital Expertise -->
       <div class="service-card">
-        <div class="service-icon">
-          <i class="fas fa-server"></i>
-        </div>
-        <h3>Drushyasinchana IT Solutions</h3>
-        <p>Comprehensive IT solutions with expertise in server management, networking, and system administration.</p>
+        <div class="service-icon"><i class="fas fa-microchip"></i></div>
+        <h3>Technology & Digital Expertise</h3>
+        <p>With formal education and professional experience in information technology, I have a strong interest in digital systems, emerging technologies, AI tools and technology-enabled creative work.</p>
         <ul class="service-list">
-          <li><i class="fas fa-check"></i> Server Management & Maintenance</li>
-          <li><i class="fas fa-check"></i> Network Troubleshooting</li>
-          <li><i class="fas fa-check"></i> System Administration</li>
-          <li><i class="fas fa-check"></i> Database Management</li>
+          <li><i class="fas fa-check"></i> MCA Qualification & Technical Background</li>
+          <li><i class="fas fa-check"></i> Interest in AI Tools & Digital Innovation</li>
+          <li><i class="fas fa-check"></i> Software Prototyping & Concept Development</li>
+          <li><i class="fas fa-check"></i> Technology-Enabled Creative Production</li>
         </ul>
-        <a href="javascript:void(0)" onclick="openBookingModal()" class="service-link">View All <i class="fas fa-arrow-right"></i></a>
+        <a href="#projects" class="service-link">View Projects <i class="fas fa-arrow-right"></i></a>
       </div>
 
-      <!-- Tech Solutions -->
+      <!-- Independent Creative Works -->
       <div class="service-card">
-        <div class="service-icon">
-          <i class="fas fa-code"></i>
-        </div>
-        <h3>Drushyasinchana Tech Solutions</h3>
-        <p>Modern technology solutions including web development, AI integration, and security systems.</p>
-        <ul class="service-list">
-          <li><i class="fas fa-check"></i> Website Development & Hosting</li>
-          <li><i class="fas fa-check"></i> AI Tools Integration</li>
-          <li><i class="fas fa-check"></i> Cybersecurity Solutions</li>
-          <li><i class="fas fa-check"></i> System Integration</li>
-        </ul>
-        <a href="javascript:void(0)" onclick="openBookingModal()" class="service-link">View All <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <!-- Creative Services -->
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fas fa-palette"></i>
-        </div>
+        <div class="service-icon"><i class="fas fa-film"></i></div>
         <h3>Drushyasinchana Creations</h3>
-        <p>Professional creative services combining technical skills with artistic vision for compelling visual content.</p>
+        <p style="font-weight: 500; color: var(--dark-navy); margin-bottom: 1rem;">Independent Creative & Cinematic Works</p>
         <ul class="service-list">
-          <li><i class="fas fa-check"></i> Photo Editing (Photoshop)</li>
-          <li><i class="fas fa-check"></i> Video Editing (Premiere Pro & DaVinci Resolve)</li>
-          <li><i class="fas fa-check"></i> Graphic Design</li>
-          <li><i class="fas fa-check"></i> Motion Graphics</li>
-          <li><i class="fas fa-check"></i> Brand Identity Design</li>
+          <li><i class="fas fa-check"></i> Filmmaking & Short Film Production</li>
+          <li><i class="fas fa-check"></i> Story & Screenplay Writing</li>
+          <li><i class="fas fa-check"></i> Dialogue Writing & Direction</li>
+          <li><i class="fas fa-check"></i> Video Editing & Visual Design</li>
+          <li><i class="fas fa-check"></i> AI-Assisted Creative Production</li>
+          <li><i class="fas fa-check"></i> Digital Media & Brand Storytelling</li>
         </ul>
-        <a href="javascript:void(0)" onclick="openBookingModal()" class="service-link">View All <i class="fas fa-arrow-right"></i></a>
-      </div>
-
-      <!-- Insurance Services -->
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fas fa-shield-alt"></i>
-        </div>
-        <h3>Insurance Service</h3>
-        <p>Comprehensive insurance plans tailored to protect your family's future — paperless, fast, and designed for your needs.</p>
-        <ul class="service-list">
-          <li><i class="fas fa-check"></i> Life Insurance (Endowment, Term & Pension Plans)</li>
-          <li><i class="fas fa-check"></i> Health Insurance (Cashless Plans)</li>
-          <li><i class="fas fa-check"></i> Tax Saving and Investment Options</li>
-          <li><i class="fas fa-check"></i> Customized Coverage Plans</li>
-        </ul>
-        <a href="javascript:void(0)" onclick="openBookingModal()" class="service-link">View All <i class="fas fa-arrow-right"></i></a>
+        <a href="#media" class="service-link">View Creative Works <i class="fas fa-arrow-right"></i></a>
       </div>
     </div>
     
-    <div style="text-align: center; margin-top: 4rem;">
-      <h3 style="font-size: 1.8rem; color: var(--dark-navy); margin-bottom: 1rem;">Ready to Get Started?</h3>
-      <p style="color: var(--text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
-        Let's discuss how I can help you achieve your goals with comprehensive expertise across law, technology, and creative domains.
+    <div style="text-align: center; margin-top: 4rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+      <h3 style="font-size: 1.7rem; color: var(--dark-navy); margin-bottom: 1rem;">Need Legal Guidance?</h3>
+      <p style="color: var(--text-light); margin-bottom: 2rem; line-height: 1.7;">
+        Schedule a virtual consultation with Murthy SNV, Registered Advocate. Professional legal advice from the comfort of your home.
       </p>
-      <a href="#book-now" class="btn-primary" style="margin-right: 1rem;">Start Your Project</a>
-      <a href="javascript:void(0)" onclick="openBookingModal()" class="btn-primary" style="background: var(--gradient-navy);">Book Now</a>
+      <a href="javascript:void(0)" onclick="openBookingModal()" class="btn-primary">Book Virtual Consultation</a>
     </div>
   </section>
 
-  <!-- Products Section -->
-  <section id="products" class="products">
+  <!-- Technology Projects Section (formerly Products) -->
+  <section id="projects" class="projects">
     <div class="section-header">
-      <span class="section-overline">Our Products</span>
-      <h2 class="section-title">Purpose-built <span>Solutions</span></h2>
-      <p class="section-desc">Purpose-built solutions for Indian businesses</p>
+      <span class="section-overline">Technology Projects</span>
+      <h2 class="section-title">Selected <span>Technology Projects</span></h2>
+      <p class="projects-intro">
+        Selected software concepts, prototypes and technology projects developed as part of my continuing interest in information technology and digital innovation. Exploring practical applications of technology, automation and digital systems.
+      </p>
     </div>
     
-    <div class="products-grid">
+    <div class="projects-grid">
       <!-- InvoiceEase Pro -->
-      <div class="product-card">
-        <div class="product-icon">🧾</div>
+      <div class="project-card">
+        <div class="project-icon">🧾</div>
         <h3>InvoiceEase Pro</h3>
-        <p class="product-tagline">Smart GST-Compliant Invoice Management for Indian Businesses</p>
-        <p class="product-desc">Generate professional tax invoices in seconds — fully compliant with Indian GST regulations.</p>
+        <p class="project-tagline">GST-Ready Invoicing Concept</p>
+        <p class="project-desc">A prototype exploring professional tax invoice generation with support for applicable GST invoice requirements under Section 31 of the CGST Act and Rule 46 of the CGST Rules.</p>
         
         <div class="features-list">
           <h4>✨ Key Features:</h4>
           <ul>
-            <li><strong>✅ GST-Ready Invoicing:</strong> Auto-calculate CGST, SGST, IGST with Section 170 compliance</li>
+            <li><strong>✅ GST-Ready Invoicing:</strong> Auto-calculate CGST, SGST and IGST with support for applicable GST invoice requirements</li>
             <li><strong>✅ Professional PDFs:</strong> Branded invoices with logo, signature & amount-in-words</li>
-            <li><strong>✅ Multi-Company Support:</strong> Manage multiple entities (Premium)</li>
-            <li><strong>✅ Smart Numbering:</strong> Auto-sequences with FY reset (e.g., KAR/2026-27/001)</li>
-            <li><strong>✅ Customer & Item Library:</strong> Save SAC codes & rate cards</li>
+            <li><strong>✅ Multi-Entity Concept:</strong> Explore managing multiple business entities</li>
+            <li><strong>✅ Smart Numbering:</strong> Auto-sequences with financial year reset (e.g., KAR/2026-27/001)</li>
+            <li><strong>✅ Customer & Item Library:</strong> Save SAC codes & rate cards for faster billing</li>
             <li><strong>✅ Reports Dashboard:</strong> Filter & export sales data to PDF/CSV</li>
-            <li><strong>✅ Cloud-First:</strong> Zero installation, Firebase-secured</li>
+            <li><strong>✅ Cloud-First Concept:</strong> Zero installation, Firebase-secured architecture</li>
           </ul>
         </div>
         
-        <div class="product-ideal">
-          <strong>🎯 Ideal For:</strong> Freelancers, CA firms, retailers, manufacturers, SMEs
+        <div class="project-footer">
+          <strong>🎯 Project Focus:</strong> Freelancers, CA firms, retailers, manufacturers, SMEs
         </div>
         
-        <a href="#contact" class="btn-product btn-primary">Request Demo →</a>
+        <a href="#contact" class="btn-project" onclick="setContactSubject('InvoiceEase Pro Project Inquiry')">View Project Overview →</a>
       </div>
 
       <!-- AttendEase Pro -->
-      <div class="product-card">
-        <div class="product-icon">👥</div>
+      <div class="project-card">
+        <div class="project-icon">👥</div>
         <h3>AttendEase Pro</h3>
-        <p class="product-tagline">Streamlined Attendance & Workforce Management for Factories</p>
-        <p class="product-desc">Track attendance, shifts, and productivity — built for manufacturing & factory operations.</p>
+        <p class="project-tagline">Workforce Management Prototype</p>
+        <p class="project-desc">A concept exploring attendance, shifts, and productivity tracking — built with manufacturing & factory operations in mind.</p>
         
         <div class="features-list">
           <h4>✨ Key Features:</h4>
           <ul>
-            <li><strong>✅ Smart Attendance:</strong> Biometric/mobile check-in with geo-fencing</li>
+            <li><strong>✅ Smart Attendance:</strong> Biometric/mobile check-in with geo-fencing concept</li>
             <li><strong>✅ Factory-Optimized:</strong> Multi-shift, OT, break tracking & production lines</li>
-            <li><strong>✅ Employee Portal:</strong> Self-service attendance, leaves, payslips</li>
+            <li><strong>✅ Employee Portal Concept:</strong> Self-service attendance, leaves, payslips</li>
             <li><strong>✅ Real-Time Dashboards:</strong> Live occupancy & productivity metrics</li>
             <li><strong>✅ Compliance Ready:</strong> Auto-generate PF, ESIC, Factory Act reports</li>
-            <li><strong>✅ Scalable:</strong> Supports 50+ employees (expandable)</li>
+            <li><strong>✅ Scalable Architecture:</strong> Supports 50+ employees (expandable concept)</li>
             <li><strong>✅ Secure & Private:</strong> Firebase security with role-based access</li>
             <li><strong>✅ Offline-First:</strong> Works on low-connectivity factory floors</li>
           </ul>
         </div>
         
-        <div class="product-ideal">
-          <strong>🎯 Ideal For:</strong> Manufacturing units, warehouses, assembly lines, industrial facilities
+        <div class="project-footer">
+          <strong>🎯 Project Focus:</strong> Manufacturing units, warehouses, assembly lines, industrial facilities
         </div>
         
-        <a href="#contact" class="btn-product btn-primary">Request Demo →</a>
+        <a href="#contact" class="btn-project" onclick="setContactSubject('AttendEase Pro Project Inquiry')">View Project Overview →</a>
       </div>
     </div>
   </section>
@@ -1403,43 +813,41 @@
     <div class="section-header">
       <span class="section-overline">Stay Connected</span>
       <h2 class="section-title">Latest <span>Media Content</span></h2>
-      <p class="section-desc">Follow us on YouTube and WhatsApp for legal tips, IT insights, and creative content updates.</p>
+      <p class="section-desc">Follow Drushyasinchana for legal awareness content, technology-related insights and original creative works.</p>
     </div>
     
     <div class="media-grid">
       <!-- YouTube -->
       <div class="media-card">
-        <div class="media-icon">
-          <i class="fab fa-youtube"></i>
-        </div>
+        <div class="media-icon"><i class="fab fa-youtube"></i></div>
         <h3>YouTube Channel</h3>
-        <h4 style="color: var(--primary-gold); margin-bottom: 1rem;">Drushyasinchana</h4>
-        <p>Subscribe to watch our latest videos on legal insights, IT tutorials & creative content.</p>
+        <h4>Drushyasinchana</h4>
+        <p>Subscribe for legal awareness content, technology perspectives and independent creative works.</p>
         <a href="https://youtube.com/@Drushyasinchana22?sub_confirmation=1" target="_blank" rel="noopener" class="btn-primary">
           <i class="fab fa-youtube"></i> Subscribe Now
         </a>
-        <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 1rem; font-style: italic;">
-          Subscribe for videos on legal insights, IT tutorials, creative content and more from Drushyasinchana.
-        </p>
+        <div class="media-tags">
+          <span>⚖️ Legal Awareness</span>
+          <span>💻 Tech Perspectives</span>
+          <span>🎬 Creative Works</span>
+        </div>
       </div>
 
       <!-- WhatsApp -->
       <div class="media-card">
-        <div class="media-icon" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">
-          <i class="fab fa-whatsapp"></i>
-        </div>
+        <div class="media-icon" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);"><i class="fab fa-whatsapp"></i></div>
         <h3>WhatsApp Channel</h3>
-        <h4 style="color: var(--primary-gold); margin-bottom: 1rem;">Join Our WhatsApp Channel</h4>
-        <p>Get instant updates on legal tips, IT solutions, creative content, and important announcements — directly on WhatsApp. Free to join.</p>
+        <h4>Join Our Channel</h4>
+        <p>Get updates on legal awareness, technology insights and creative content — directly on WhatsApp. Free to join.</p>
         <a href="https://whatsapp.com/channel/0029VbBlCamDeONGAxLQ4o1o" target="_blank" rel="noopener" class="btn-primary" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">
-          <i class="fab fa-whatsapp"></i> Join Channel Now
+          <i class="fab fa-whatsapp"></i> Join Channel
         </a>
-        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
-          <span style="font-size: 0.8rem;">📢 Updates</span>
-          <span style="font-size: 0.8rem;">⚖️ Legal Tips</span>
-          <span style="font-size: 0.8rem;">💻 Tech News</span>
-          <span style="font-size: 0.8rem;">🎬 Creative</span>
-          <span style="font-size: 0.8rem;">🆓 Free</span>
+        <div class="media-tags">
+          <span>📢 Updates</span>
+          <span>⚖️ Legal Tips</span>
+          <span>💡 Tech Insights</span>
+          <span>🎨 Creative</span>
+          <span>🆓 Free</span>
         </div>
       </div>
     </div>
@@ -1449,7 +857,7 @@
       <div class="section-header" style="margin-bottom: 2rem;">
         <span class="section-overline">Creative Work</span>
         <h2 class="section-title">Featured <span>Short Film</span></h2>
-        <p class="section-desc">A creative production from Drushyasinchana Creations — where storytelling meets cinematic vision.</p>
+        <p class="section-desc">Drushyasinchana Creations — Independent films, stories and digital creative works by SNV Murthy.</p>
       </div>
       
       <div class="film-card">
@@ -1463,22 +871,20 @@
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin">
           </iframe>
-          
           <div class="embed-fallback" id="embed-fallback">
             <div class="fallback-icon">🎬</div>
             <h3>Video Not Loading?</h3>
             <p>The video may have embedding restrictions or requires YouTube Studio configuration.</p>
             <div class="fallback-actions">
-              <a href="https://youtu.be/bNdkmfMRuX8" target="_blank" rel="noopener" class="btn-fallback-primary">
+              <a href="https://youtu.be/bNdkmfMRuX8" target="_blank" rel="noopener" class="btn-fallback btn-fallback-primary">
                 <i class="fab fa-youtube"></i> Watch on YouTube
               </a>
-              <a href="https://www.youtube.com/watch?v=bNdkmfMRuX8" target="_blank" rel="noopener" class="btn-fallback-secondary">
+              <a href="https://www.youtube.com/watch?v=bNdkmfMRuX8" target="_blank" rel="noopener" class="btn-fallback btn-fallback-secondary">
                 Open in New Tab
               </a>
             </div>
           </div>
         </div>
-        
         <div class="film-info">
           <div>
             <span class="film-badge">Short Film</span>
@@ -1495,18 +901,16 @@
   <!-- About Section -->
   <section id="about" class="about">
     <div class="section-header">
-      <span class="section-overline">Who We Are</span>
-      <h2 class="section-title">About <span>Drushyasinchana</span></h2>
+      <span class="section-overline">Who I Am</span>
+      <h2 class="section-title">About <span>Murthy SNV</span></h2>
     </div>
     
     <div class="about-container">
       <div class="about-profile">
-        <div class="profile-avatar">
-          <i class="fas fa-user-tie"></i>
-        </div>
+        <div class="profile-avatar"><i class="fas fa-user-tie"></i></div>
         <div class="profile-info">
-          <h3>SNV Murthy</h3>
-          <p>Advocate · IT Professional · Creative Director</p>
+          <h3>Murthy SNV</h3>
+          <p>Registered Advocate · Founder, Drushyasinchana · Independent Filmmaker & Writer</p>
           <div class="profile-badges">
             <span class="profile-badge"><i class="fas fa-gavel"></i> Karnataka Bar Council</span>
             <span class="profile-badge"><i class="fas fa-certificate"></i> Registered Advocate</span>
@@ -1518,10 +922,10 @@
       
       <div class="about-content">
         <div class="about-mission">
-          <h4>Our Mission</h4>
+          <h4>Professional Philosophy</h4>
           <blockquote>"Bridging the worlds of law, technology, and creative expression."</blockquote>
           <p style="color: var(--text-light); line-height: 1.8;">
-            To provide comprehensive, technology-driven solutions that empower businesses and individuals with the perfect blend of legal expertise, technical innovation, and creative excellence.
+            To provide comprehensive, technology-aware legal practice while pursuing independent creative works that explore storytelling through modern media.
           </p>
         </div>
         
@@ -1542,7 +946,7 @@
             <li>Diploma in Stenography</li>
           </ul>
           
-          <h4 style="color: var(--dark-navy); margin: 2rem 0 1rem;">Professional Certifications</h4>
+          <h4 style="color: var(--dark-navy); margin: 2rem 0 1rem;">Professional Certification</h4>
           <ul class="education-list">
             <li>Registered Advocate — Karnataka Bar Council</li>
           </ul>
@@ -1550,26 +954,26 @@
       </div>
     </div>
     
-    <div style="max-width: 1000px; margin: 4rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-      <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; text-align: center;">
-        <i class="fas fa-balance-scale" style="font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
-        <h4 style="color: var(--dark-navy); margin-bottom: 0.5rem;">27+ years in Karnataka Judiciary</h4>
-        <p style="color: var(--text-light); font-size: 0.9rem;">with extensive legal drafting and advocacy experience</p>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <i class="fas fa-balance-scale"></i>
+        <h4>27+ Years Judiciary</h4>
+        <p>Extensive legal drafting and advocacy experience in Karnataka</p>
       </div>
-      <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; text-align: center;">
-        <i class="fas fa-server" style="font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
-        <h4 style="color: var(--dark-navy); margin-bottom: 0.5rem;">Expert in server management</h4>
-        <p style="color: var(--text-light); font-size: 0.9rem;">networking, database administration and IT infrastructure</p>
+      <div class="highlight-card">
+        <i class="fas fa-graduation-cap"></i>
+        <h4>MCA + LL.B.</h4>
+        <p>Formal education in both technology and law</p>
       </div>
-      <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; text-align: center;">
-        <i class="fas fa-film" style="font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
-        <h4 style="color: var(--dark-navy); margin-bottom: 0.5rem;">Creative productions</h4>
-        <p style="color: var(--text-light); font-size: 0.9rem;">including short films, photo editing and brand content</p>
+      <div class="highlight-card">
+        <i class="fas fa-film"></i>
+        <h4>Independent Creative Works</h4>
+        <p>Short films, writing, visual design and AI-assisted production</p>
       </div>
-      <div style="background: var(--light-cream); padding: 2rem; border-radius: 12px; text-align: center;">
-        <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
-        <h4 style="color: var(--dark-navy); margin-bottom: 0.5rem;">Trusted Insurance advisor</h4>
-        <p style="color: var(--text-light); font-size: 0.9rem;">helping families across Karnataka with life and health coverage</p>
+      <div class="highlight-card">
+        <i class="fas fa-lightbulb"></i>
+        <h4>Technology Projects</h4>
+        <p>Exploring practical applications of digital innovation</p>
       </div>
     </div>
   </section>
@@ -1579,25 +983,15 @@
     <div class="section-header">
       <span class="section-overline">Reach Out</span>
       <h2 class="section-title">Get In <span>Touch</span></h2>
-      <p class="section-desc">Have a project in mind or need expert advice? We're here to help with all your legal, IT, tech, and creative needs.</p>
+      <p class="section-desc">Have a legal matter or creative collaboration in mind? We're here to help with professional legal practice, technology projects, and independent creative works.</p>
     </div>
     
     <div class="contact-container">
       <div class="contact-info">
-        <h3>Let's Work Together</h3>
-        <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 2rem;">
-          Whether you need legal consultation, IT support, web development, creative services, or insurance planning — I'm here to provide comprehensive solutions tailored to your needs.
-        </p>
+        <h3>Let's Connect</h3>
+        <p>Whether you need legal consultation, wish to discuss a technology project concept, or have a creative collaboration enquiry — I'm here to respond professionally.</p>
         
         <div class="contact-details">
-          <div class="contact-item">
-            <i class="fas fa-phone"></i>
-            <div>
-              <strong>Phone</strong>
-              <p>Will be disclosed upon request</p>
-            </div>
-          </div>
-          
           <div class="contact-item">
             <i class="fas fa-envelope"></i>
             <div>
@@ -1605,7 +999,6 @@
               <a href="mailto:drushyasinchana@gmail.com">drushyasinchana@gmail.com</a>
             </div>
           </div>
-          
           <div class="contact-item">
             <i class="fas fa-map-marker-alt"></i>
             <div>
@@ -1613,7 +1006,6 @@
               <p>Bengaluru, Karnataka, India</p>
             </div>
           </div>
-          
           <div class="contact-item">
             <i class="fas fa-globe"></i>
             <div>
@@ -1621,76 +1013,59 @@
               <a href="https://drushyasinchana.in" target="_blank">drushyasinchana.in</a>
             </div>
           </div>
-          
-          <div class="contact-item">
-            <i class="fab fa-whatsapp"></i>
-            <div>
-              <strong>WhatsApp Channel</strong>
-              <a href="https://whatsapp.com/channel/0029VbBlCamDeONGAxLQ4o1o" target="_blank">Follow on WhatsApp</a>
-            </div>
-          </div>
         </div>
         
         <div class="social-links">
-          <a href="https://youtube.com/@Drushyasinchana22" target="_blank" rel="noopener" class="social-icon" title="YouTube" aria-label="YouTube Channel">
-            <i class="fab fa-youtube"></i>
-          </a>
-          <a href="https://whatsapp.com/channel/0029VbBlCamDeONGAxLQ4o1o" target="_blank" rel="noopener" class="social-icon" title="WhatsApp" aria-label="WhatsApp Channel">
-            <i class="fab fa-whatsapp"></i>
-          </a>
-          <a href="https://www.instagram.com/drushyasinchana/" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram Profile">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://linkedin.com/in/drushyasinchana" target="_blank" rel="noopener" class="social-icon linkedin" title="LinkedIn" aria-label="LinkedIn Profile">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="mailto:drushyasinchana@gmail.com" class="social-icon" title="Email" aria-label="Email">
-            <i class="fas fa-envelope"></i>
-          </a>
+          <a href="https://youtube.com/@Drushyasinchana22" target="_blank" rel="noopener" class="social-icon youtube" title="YouTube" aria-label="YouTube Channel"><i class="fab fa-youtube"></i></a>
+          <a href="https://whatsapp.com/channel/0029VbBlCamDeONGAxLQ4o1o" target="_blank" rel="noopener" class="social-icon whatsapp" title="WhatsApp" aria-label="WhatsApp Channel"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/drushyasinchana/" target="_blank" rel="noopener" class="social-icon instagram" title="Instagram" aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com/in/drushyasinchana" target="_blank" rel="noopener" class="social-icon linkedin" title="LinkedIn" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:drushyasinchana@gmail.com" class="social-icon" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
       
-      <form class="contact-form" onsubmit="handleSubmit(event)">
+      <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-note">
+          <i class="fas fa-info-circle" style="color: var(--primary-gold); margin-right: 0.5rem;"></i>
+          <strong>Note:</strong> This form sends your enquiry directly to drushyasinchana@gmail.com. You will receive a confirmation email upon successful submission.
+        </div>
+        
         <div class="form-group">
           <label for="name">Full Name *</label>
           <input type="text" id="name" name="name" required>
         </div>
-        
         <div class="form-group">
           <label for="email">Email Address *</label>
           <input type="email" id="email" name="email" required>
         </div>
-        
         <div class="form-group">
-          <label for="phone">Phone Number</label>
+          <label for="phone">Phone Number (Optional)</label>
           <input type="tel" id="phone" name="phone">
         </div>
-        
         <div class="form-group">
-          <label for="service">Service Interested In</label>
-          <select id="service" name="service">
-            <option value="">Select a service</option>
-            <option value="legal">Legal Services</option>
-            <option value="it">IT Support & Administration</option>
-            <option value="tech">Tech & Web Development</option>
-            <option value="creative">Creative Services</option>
-            <option value="insurance">Insurance Services</option>
-            <option value="ai">AI & Technology Integration</option>
+          <label for="service">Enquiry Type *</label>
+          <select id="service" name="service" required>
+            <option value="">Select an enquiry type</option>
+            <option value="legal-consultation">Legal Consultation</option>
+            <option value="legal-drafting">Legal Drafting & Documentation</option>
+            <option value="ecourts">Court / eCourts Related Assistance</option>
+            <option value="arbitration">Arbitration / Mediation</option>
+            <option value="rera-drt-msefc">RERA / DRT / MSEFC Matters</option>
+            <option value="creative">Creative / Film Enquiry</option>
+            <option value="technology">Technology Project / Collaboration</option>
+            <option value="general">General Enquiry</option>
           </select>
         </div>
-        
         <div class="form-group">
           <label for="subject">Subject *</label>
           <input type="text" id="subject" name="subject" required>
         </div>
-        
         <div class="form-group">
           <label for="message">Message *</label>
-          <textarea id="message" name="message" required></textarea>
+          <textarea id="message" name="message" required placeholder="Please describe your enquiry in detail..."></textarea>
         </div>
-        
         <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem;">
-          <i class="fas fa-paper-plane"></i> Send Message
+          <i class="fas fa-paper-plane"></i> Send Enquiry
         </button>
       </form>
     </div>
@@ -1704,17 +1079,18 @@
           <div class="logo-icon">DS</div>
           <div class="logo-text">
             <h1>Drushyasinchana</h1>
-            <p>SNV Murthy</p>
+            <p>Murthy SNV</p>
           </div>
         </a>
-        <p>Your trusted partner for Legal, IT, Tech & Creative Solutions. Bridging technology and law with 27+ years of expertise in Karnataka Judiciary.</p>
+        <p>Drushyasinchana brings together legal practice, technology expertise and independent creative works under the professional identity of Murthy SNV, Registered Advocate (Karnataka Bar Council).</p>
       </div>
       
       <div class="footer-links">
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#home">Home</a></li>
-          <li><a href="#services">Services</a></li>
+          <li><a href="#services">Legal Practice</a></li>
+          <li><a href="#projects">Technology Projects</a></li>
           <li><a href="#media">Media</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="javascript:void(0)" onclick="openBookingModal()">Book Consultation</a></li>
@@ -1723,65 +1099,60 @@
       </div>
       
       <div class="footer-links">
-        <h4>Our Services</h4>
+        <h4>Professional Areas</h4>
         <ul>
-          <li><a href="#services">Legal Services</a></li>
-          <li><a href="#services">IT Support</a></li>
-          <li><a href="#services">Web Development</a></li>
-          <li><a href="#services">Creative Services</a></li>
-          <li><a href="#services">Insurance</a></li>
+          <li><a href="#services">Legal Practice</a></li>
+          <li><a href="#projects">Technology Projects</a></li>
+          <li><a href="#media">Creative Works</a></li>
+          <li><a href="#media">Media Content</a></li>
         </ul>
       </div>
     </div>
     
     <div class="footer-bottom">
-      <p>&copy; 2025 Drushyasinchana. All rights reserved. | Made with ♥ by Drushyasinchana | Registered Advocate · Karnataka</p>
+      <p>&copy; 2025 Drushyasinchana. All rights reserved. | Murthy SNV, Registered Advocate — Karnataka Bar Council</p>
     </div>
   </footer>
 
   <!-- Booking Modal -->
   <div id="bookingModal" class="modal">
     <div class="modal-content">
-      <button class="modal-close" onclick="closeBookingModal()">
-        <i class="fas fa-times"></i>
-      </button>
+      <button class="modal-close" onclick="closeBookingModal()"><i class="fas fa-times"></i></button>
       <h3><i class="fas fa-calendar-alt" style="color: var(--primary-gold); margin-right: 0.5rem;"></i> Virtual Legal Consultation</h3>
-      <p>Schedule a meeting with SNV Murthy — Advocate & Multiservice Professional</p>
+      <p>Schedule a virtual consultation with Murthy SNV, Registered Advocate.</p>
       
-      <div style="background: var(--gradient-navy); color: var(--white); padding: 2rem; border-radius: 12px; margin: 2rem 0; text-align: center;">
-        <i class="fas fa-envelope-open-text" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.8;"></i>
-        <h4 style="margin-bottom: 1rem;">Book a Consultation</h4>
-        <p style="color: var(--light-cream); margin-bottom: 1.5rem; line-height: 1.7;">
-          Choose a convenient time slot for your virtual legal consultation.<br>
-          <strong>Available Slots:</strong> Mon-Fri, 7-8 PM | 8-9 PM | 9-10 PM IST
-        </p>
-        <a href="mailto:drushyasinchana@gmail.com?subject=Consultation%20Booking%20Request&body=Dear%20SNV%20Murthy,%0D%0A%0D%0AI%20would%20like%20to%20schedule%20a%20virtual%20legal%20consultation.%20Please%20let%20me%20know%20available%20time%20slots.%0D%0A%0D%0AMy%20Details:%0D%0AName:%20%0D%0APhone:%20%0D%0AService%20Required:%20%0D%0APreferred%20Date:%20%0D%0A%0D%0AThank%20you." 
-           class="btn-primary" 
-           style="display: inline-block; margin-top: 1rem;">
+      <div class="consultation-info">
+        <i class="fas fa-envelope-open-text"></i>
+        <h4>Book a Consultation</h4>
+        <p>Choose a convenient time slot for your virtual legal consultation.<br><strong>Available Slots:</strong> Mon-Fri, 7-8 PM | 8-9 PM | 9-10 PM IST</p>
+        <a href="mailto:drushyasinchana@gmail.com?subject=Virtual%20Legal%20Consultation%20Request&body=Dear%20Murthy%20SNV,%0D%0A%0D%0AI%20would%20like%20to%20schedule%20a%20virtual%20legal%20consultation.%20Please%20let%20me%20know%20available%20time%20slots.%0D%0A%0D%0AMy%20Details:%0D%0AName:%20%0D%0APhone:%20%0D%0ALegal%20Matter:%20%0D%0APreferred%20Date%20%26%20Time:%20%0D%0A%0D%0AThank%20you." class="btn-primary" style="display: inline-block; margin-top: 1rem;">
           <i class="fas fa-envelope"></i> Send Mail for Consultation
         </a>
       </div>
       
-      <div style="background: var(--light-cream); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary-gold);">
-        <h4 style="color: var(--dark-navy); margin-bottom: 0.75rem;"><i class="fas fa-info-circle" style="color: var(--primary-gold); margin-right: 0.5rem;"></i> What to Expect:</h4>
-        <ul style="list-style: none; color: var(--text-light);">
-          <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-gold); margin-right: 0.75rem;"></i> Professional guidance from the comfort of your home</li>
-          <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-gold); margin-right: 0.75rem;"></i> Quick response to all legal queries</li>
-          <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-gold); margin-right: 0.75rem;"></i> Confidential & secure consultation</li>
-          <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-gold); margin-right: 0.75rem;"></i> 27+ years of legal expertise</li>
+      <div class="consultation-slots">
+        <strong>Evening Slots Available:</strong>
+        <p>7:00-8:00 PM IST | 8:00-9:00 PM IST | 9:00-10:00 PM IST<br><small>Monday to Friday (excluding public holidays)</small></p>
+      </div>
+      
+      <div class="expectations-list">
+        <h4><i class="fas fa-info-circle" style="color: var(--primary-gold); margin-right: 0.5rem;"></i> What to Expect:</h4>
+        <ul>
+          <li><i class="fas fa-check"></i> Professional legal guidance from the comfort of your home</li>
+          <li><i class="fas fa-check"></i> Confidential & secure consultation</li>
+          <li><i class="fas fa-check"></i> 27+ years of legal expertise in Karnataka Judiciary</li>
+          <li><i class="fas fa-check"></i> Clear, practical advice tailored to your matter</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <!-- Success Message Modal -->
+  <!-- Success Modal -->
   <div id="successModal" class="modal">
-    <div class="modal-content" style="text-align: center; padding: 3rem;">
-      <div style="width: 80px; height: 80px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2.5rem;">
-        <i class="fas fa-check"></i>
-      </div>
-      <h3 style="color: var(--dark-navy); margin-bottom: 1rem;">Thank You!</h3>
-      <p style="color: var(--text-light); margin-bottom: 2rem;">Your message has been sent successfully. We'll get back to you shortly.</p>
+    <div class="modal-content success-modal-content">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h3>Thank You!</h3>
+      <p>Your enquiry has been sent successfully. We will respond to <strong><span id="successEmail"></span></strong> shortly.</p>
       <button onclick="closeSuccessModal()" class="btn-primary">Close</button>
     </div>
   </div>
@@ -1793,70 +1164,98 @@
       navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
     }
 
-    // Booking Modal
+    // Booking Modal Functions
     function openBookingModal() {
       document.getElementById('bookingModal').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
-
     function closeBookingModal() {
       document.getElementById('bookingModal').classList.remove('active');
       document.body.style.overflow = 'auto';
     }
 
-    // Success Modal
-    function openSuccessModal() {
+    // Success Modal Functions
+    function openSuccessModal(email) {
+      document.getElementById('successEmail').textContent = email;
       document.getElementById('successModal').classList.add('active');
     }
-
     function closeSuccessModal() {
       document.getElementById('successModal').classList.remove('active');
     }
 
-    // Form Submit Handler
-    function handleSubmit(e) {
+    // Set contact form subject based on project clicked
+    function setContactSubject(projectName) {
+      const subjectField = document.getElementById('subject');
+      if (subjectField) {
+        subjectField.value = projectName;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Form Submit Handler - Actually sends via mailto
+    function handleFormSubmit(e) {
       e.preventDefault();
-      // Simulate form submission
-      openSuccessModal();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value || 'Not provided';
+      const service = document.getElementById('service').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      
+      // Create mailto link with all form data
+      const mailtoLink = `mailto:drushyasinchana@gmail.com?subject=${encodeURIComponent(`Website Enquiry: ${subject}`)}&body=${encodeURIComponent(
+        `Dear Murthy SNV,\n\n` +
+        `I am writing to enquire about: ${service}\n\n` +
+        `My Details:\n` +
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Phone: ${phone}\n\n` +
+        `Enquiry Details:\n${message}\n\n` +
+        `Sent from: drushyasinchana.in\n` +
+        `Date: ${new Date().toLocaleString()}\n\n` +
+        `Thank you.`
+      )}`;
+      
+      // Open default email client
+      window.location.href = mailtoLink;
+      
+      // Show success modal
+      openSuccessModal(email);
+      
+      // Reset form
       e.target.reset();
     }
 
     // Close modals on outside click
     window.onclick = function(event) {
-      const bookingModal = document.getElementById('bookingModal');
-      const successModal = document.getElementById('successModal');
-      if (event.target === bookingModal) {
-        closeBookingModal();
-      }
-      if (event.target === successModal) {
-        closeSuccessModal();
+      if (event.target.classList.contains('modal')) {
+        event.target.classList.remove('active');
+        document.body.style.overflow = 'auto';
       }
     }
 
-    // YouTube Embed Error Detection
+    // YouTube Embed: Only show fallback if src is truly missing
     document.addEventListener('DOMContentLoaded', function() {
       const iframe = document.getElementById('youtube-short-film');
       const fallback = document.getElementById('embed-fallback');
-      
-      // Only show fallback if iframe src is truly empty or missing
       if (!iframe || !iframe.src || iframe.src === '') {
-        if (fallback) {
-          fallback.style.display = 'flex';
-        }
-        console.warn('YouTube iframe src is missing');
+        if (fallback) fallback.style.display = 'flex';
       }
     });
 
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
+      anchor.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Close mobile menu if open
+          const navLinks = document.querySelector('.nav-links');
+          if (window.innerWidth <= 968 && navLinks.style.display === 'flex') {
+            navLinks.style.display = 'none';
+          }
         }
       });
     });
