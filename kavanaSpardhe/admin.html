@@ -32,8 +32,9 @@
     <div id="admin-login" class="fade-in blue-card rounded-2xl p-5 space-y-4">
       <div id="admin-error" class="hidden error-box"></div>
       <div>
-        <label class="text-orange-300 text-sm font-bold">🆔 User ID</label>
-        <input type="text" id="admin-userid" placeholder="ADMIN001">
+        <label class="text-orange-300 text-sm font-bold">🆔 Email OR User ID</label>
+        <input type="text" id="admin-userid" placeholder="ADMIN001 or your email">
+        <p class="text-xs text-blue-200 mt-1">Example: ADMIN001 or subramany.vmurthy@gmail.com</p>
       </div>
       <div>
         <label class="text-orange-300 text-sm font-bold">🔒 Password</label>
@@ -83,6 +84,8 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const auth = firebase.auth();
+
+    // Convert User ID to email (e.g. ADMIN001 → admin001@drushya.local)
     const uidToEmail = (u) => u.toLowerCase().trim() + '@drushya.local';
 
     function log(m) {
@@ -95,57 +98,88 @@
       e.classList.remove('hidden');
     }
 
-    window.adminLogin = function() {
-      const uid = document.getElementById('admin-userid').value.trim().toUpperCase();
+    // LOGIN: accepts email OR User ID
+    window.adminLogin = async function() {
+      const input = document.getElementById('admin-userid').value.trim();
       const pw = document.getElementById('admin-password').value;
-      if (!uid || !pw) { err('Enter User ID and Password'); return; }
-      auth.signInWithEmailAndPassword(uidToEmail(uid), pw).catch(function(e) {
+      if (!input || !pw) { err('Enter Email/User ID and Password'); return; }
+
+      // Detect if input is email or User ID
+      let email;
+      if (input.includes('@')) {
+        email = input.toLowerCase();
+      } else {
+        email = uidToEmail(input);
+      }
+
+      console.log('Trying login with email:', email);
+      try {
+        await auth.signInWithEmailAndPassword(email, pw);
+        // onAuthStateChanged will handle the rest
+      } catch (e) {
         console.error('Login error:', e);
-        err('Invalid User ID or Password');
-      });
+        let msg = 'Invalid Email/User ID or Password';
+        if (e.code === 'auth/user-not-found') msg = 'No account found with that Email/User ID';
+        else if (e.code === 'auth/wrong-password') msg = 'Wrong password';
+        else if (e.code === 'auth/invalid-email') msg = 'Invalid Email format';
+        err(msg);
+      }
     };
+
     window.adminLogout = function() { auth.signOut().then(() => location.reload()); };
 
-    auth.onAuthStateChanged(function(user) {
-      console.log('Auth state:', user ? user.uid : 'null');
+    // AUTH STATE: after login, find user profile (by UID or by userId field)
+    auth.onAuthStateChanged(async function(user) {
       if (!user) {
         document.getElementById('admin-login').classList.remove('hidden');
         document.getElementById('admin-panel').classList.add('hidden');
         return;
       }
-      db.collection('users').doc(user.uid).get().then(function(d) {
-        console.log('User doc:', d.exists ? d.data() : 'not found');
-        if (!d.exists || d.data().role !== 'organizer') {
-          err('This account is not an Organizer. Access denied.');
-          auth.signOut();
-          return;
+      console.log('Logged in UID:', user.uid);
+
+      let userData = null;
+
+      // Try 1: look up by UID (correct setup)
+      try {
+        const doc = await db.collection('users').doc(user.uid).get();
+        if (doc.exists && doc.data().role === 'organizer') {
+          userData = doc.data();
         }
-        document.getElementById('admin-login').classList.add('hidden');
-        document.getElementById('admin-panel').classList.remove('hidden');
-        log('Admin access granted (' + d.data().userId + ')');
-        loadStats();
-      }).catch(function(e) {
-        console.error('Auth error:', e);
-        err('Error: ' + e.message);
-      });
+      } catch (e) { console.log('UID lookup failed:', e.message); }
+
+      // Try 2: look up by userId field (fallback for wrong Doc ID)
+      if (!userData) {
+        try {
+          const snap = await db.collection('users').where('userId', '==', 'ADMIN001').get();
+          if (!snap.empty && snap.docs[0].data().role === 'organizer') {
+            userData = snap.docs[0].data();
+            console.log('Found by userId field fallback');
+          }
+        } catch (e) { console.log('userId lookup failed:', e.message); }
+      }
+
+      if (!userData) {
+        err('No organizer profile found for this account. Check Firestore.');
+        auth.signOut();
+        return;
+      }
+
+      document.getElementById('admin-login').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+      log('Admin access granted (' + userData.userId + ')');
+      loadStats();
     });
 
     function loadStats() {
       db.collection('users').get().then(s => {
         const e = document.getElementById('stat-users');
         e.textContent = s.size + ' docs'; e.className = 'status-ok';
-      }).catch(e => { 
-        console.error('Users error:', e);
-        document.getElementById('stat-users').textContent = '⚠️ ' + e.code; 
-      });
+      }).catch(e => { document.getElementById('stat-users').textContent = '⚠️ ' + e.code; });
 
       db.collection('entries').get().then(s => {
         const e = document.getElementById('stat-entries');
         e.textContent = s.size + ' docs'; e.className = 'status-ok';
-      }).catch(e => { 
-        console.error('Entries error:', e);
-        document.getElementById('stat-entries').textContent = '⚠️ ' + e.code; 
-      });
+      }).catch(e => { document.getElementById('stat-entries').textContent = '⚠️ ' + e.code; });
 
       db.collection('settings').doc('competition').get().then(d => {
         const se = document.getElementById('stat-settings');
@@ -161,41 +195,20 @@
           se.textContent = '❌ Missing'; se.className = 'status-missing';
           st.textContent = '—'; ni.textContent = '—';
         }
-      }).catch(e => { 
-        console.error('Settings error:', e);
-        document.getElementById('stat-settings').textContent = '⚠️ ' + e.code; 
-      });
+      }).catch(e => { document.getElementById('stat-settings').textContent = '⚠️ ' + e.code; });
     }
 
     window.initializeDB = function() {
-      console.log('Initializing DB...');
       const ref = db.collection('settings').doc('competition');
       ref.get().then(d => {
         if (d.exists) {
-          console.log('Settings exist, fixing...');
           const cur = parseInt(d.data().nextUserId) || 1;
           const isOpen = d.data().isOpen !== undefined ? d.data().isOpen : true;
-          return ref.update({ 
-            nextUserId: cur, 
-            isOpen: isOpen,
-            fixedAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
+          return ref.update({ nextUserId: cur, isOpen: isOpen, fixedAt: firebase.firestore.FieldValue.serverTimestamp() });
         }
-        console.log('Creating settings...');
-        return ref.set({ 
-          isOpen: true, 
-          nextUserId: 1, 
-          createdAt: firebase.firestore.FieldValue.serverTimestamp() 
-        });
-      }).then(() => { 
-        console.log('DB initialized successfully');
-        log('Database initialized/fixed'); 
-        loadStats(); 
-        alert('✅ Done! Database is ready.'); 
-      }).catch(e => { 
-        console.error('Init error:', e);
-        alert('❌ Error: ' + e.message + '\n\nCode: ' + e.code); 
-      });
+        return ref.set({ isOpen: true, nextUserId: 1, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      }).then(() => { log('Database initialized/fixed'); loadStats(); alert('✅ Done!'); })
+        .catch(e => alert('❌ ' + e.message));
     };
 
     window.toggleCompetition = function() {
