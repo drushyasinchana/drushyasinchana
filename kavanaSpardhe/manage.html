@@ -2,65 +2,46 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;">
-  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manage Panel - DrushyaSinchana</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      font-family: 'Noto Sans Kannada', sans-serif;
-      background: linear-gradient(180deg, #0a2540 0%, #1a5276 40%, #2980b9 100%);
-      min-height: 100vh; color: white;
-      -webkit-user-select: none; user-select: none;
-    }
-    .blue-card {
-      background: linear-gradient(135deg, rgba(26, 82, 118, 0.9) 0%, rgba(41, 128, 185, 0.9) 100%);
-      border: 2px solid #f39c12;
-    }
+    body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540 0%, #1a5276 40%, #2980b9 100%); min-height: 100vh; color: white; }
+    .blue-card { background: linear-gradient(135deg, rgba(26, 82, 118, 0.9) 0%, rgba(41, 128, 185, 0.9) 100%); border: 2px solid #f39c12; }
     .btn-orange { background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%); color: #0a2540; font-weight: 700; }
     .btn-green { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; font-weight: 700; }
     .btn-red { background: linear-gradient(135deg, #c0392b, #e74c3c); color: white; font-weight: 700; }
     .btn-indigo { background: linear-gradient(135deg, #4f46e5, #6366f1); color: white; font-weight: 700; }
     .fade-in { animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    input, select, textarea {
-      background: rgba(10, 37, 64, 0.6); border: 2px solid #5dade2;
-      color: white; border-radius: 8px; padding: 10px; width: 100%;
-      -webkit-user-select: text; user-select: text;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: #f39c12; }
-    .entry-card {
-      background: rgba(10, 37, 64, 0.5); border-left: 4px solid #f39c12;
-      padding: 12px; border-radius: 8px; margin-bottom: 10px;
-    }
-    .status-submitted { border-left-color: #f39c12; }
-    .status-evaluated { border-left-color: #3498db; }
-    .status-approved { border-left-color: #2ecc71; }
-    .status-rejected { border-left-color: #e74c3c; }
+    input, select { background: rgba(10,37,64,0.6); border: 2px solid #5dade2; color: white; border-radius: 8px; padding: 10px; width: 100%; box-sizing: border-box; }
+    input:focus, select:focus { outline: none; border-color: #f39c12; }
+    select option { background: #0a2540; }
+    .entry-card { background: rgba(10,37,64,0.5); border-left: 4px solid #f39c12; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
+    .error-box { background: #dc2626; color: white; padding: 10px; border-radius: 8px; margin: 10px 0; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="max-w-2xl mx-auto min-h-screen px-4 py-6">
 
-    <!-- LOGIN VIEW -->
     <div id="login-view-m" class="fade-in">
       <div class="text-center mb-6">
-        <img src="logo.png" class="w-24 h-24 mx-auto object-contain" draggable="false">
+        <img src="logo.png" class="w-24 h-24 mx-auto object-contain">
         <h1 class="text-2xl font-bold text-orange-400 mt-2">👥 Manage Panel</h1>
         <p class="text-blue-200 text-sm">Evaluators • Judges • Organizers</p>
       </div>
       <div class="blue-card rounded-2xl p-5 space-y-4">
+        <div id="login-error-m" class="hidden error-box"></div>
         <form id="login-form-m">
           <div class="mb-3">
             <label class="text-orange-300 text-sm font-bold">🆔 User ID</label>
-            <input type="text" id="login-userid" placeholder="DS20240001" required autocomplete="username">
+            <input type="text" id="login-userid" placeholder="DS20240001 or ADMIN001" required>
           </div>
           <div class="mb-3">
             <label class="text-orange-300 text-sm font-bold">🔒 Password</label>
-            <input type="password" id="login-password" required autocomplete="current-password">
+            <input type="password" id="login-password" required>
           </div>
           <button type="submit" class="btn-orange w-full py-3 rounded-xl">🔐 Login</button>
         </form>
@@ -68,7 +49,6 @@
       </div>
     </div>
 
-    <!-- ACCESS DENIED -->
     <div id="denied-view" class="hidden fade-in">
       <div class="blue-card rounded-2xl p-6 text-center">
         <div class="text-6xl mb-3">🚫</div>
@@ -78,7 +58,6 @@
       </div>
     </div>
 
-    <!-- DASHBOARD -->
     <div id="dashboard-view-m" class="hidden fade-in space-y-4">
       <div class="blue-card rounded-2xl p-4 flex justify-between items-center">
         <div>
@@ -89,7 +68,6 @@
         <button onclick="doLogout()" class="text-red-400 border border-red-400 px-3 py-1 rounded-lg text-sm">Logout</button>
       </div>
 
-      <!-- ORGANIZER PANEL -->
       <div id="organizer-panel" class="hidden space-y-4">
         <div class="blue-card rounded-2xl p-4">
           <h3 class="text-orange-400 font-bold mb-3">🎛️ Competition Control</h3>
@@ -98,22 +76,20 @@
             <button onclick="toggleComp()" class="btn-orange px-4 py-2 rounded-lg text-sm">Toggle</button>
           </div>
         </div>
-
         <div class="blue-card rounded-2xl p-4">
           <h3 class="text-orange-400 font-bold mb-3">📋 All Entries</h3>
           <select id="filter-status" onchange="loadOrganizerEntries()" class="mb-3">
             <option value="all">All Status</option>
-            <option value="submitted">Submitted (Pending Evaluator)</option>
+            <option value="submitted">Submitted</option>
             <option value="evaluator_selected">Evaluator Selected</option>
             <option value="organizer_approved">Approved for Judges</option>
             <option value="rejected">Rejected</option>
           </select>
           <div id="org-entries-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
         </div>
-
         <div class="blue-card rounded-2xl p-4">
           <h3 class="text-orange-400 font-bold mb-3">👥 Manage User Roles</h3>
-          <input type="text" id="role-userid" placeholder="Enter User ID to change role" class="mb-2">
+          <input type="text" id="role-userid" placeholder="Enter User ID" class="mb-2">
           <select id="role-select" class="mb-2">
             <option value="contestant">Contestant</option>
             <option value="evaluator">Evaluator</option>
@@ -124,34 +100,168 @@
         </div>
       </div>
 
-      <!-- EVALUATOR PANEL -->
       <div id="evaluator-panel" class="hidden space-y-4">
         <div class="blue-card rounded-2xl p-4">
           <h3 class="text-orange-400 font-bold mb-3">📝 Entries to Evaluate</h3>
-          <p class="text-blue-200 text-xs mb-3">Only "submitted" entries appear here</p>
           <div id="eval-entries-list" class="space-y-2 max-h-[70vh] overflow-y-auto"></div>
         </div>
       </div>
 
-      <!-- JUDGE PANEL -->
       <div id="judge-panel" class="hidden space-y-4">
         <div class="blue-card rounded-2xl p-4">
           <h3 class="text-orange-400 font-bold mb-3">⚖️ Final Judging</h3>
-          <p class="text-blue-200 text-xs mb-3">Only "organizer_approved" entries appear here</p>
           <div id="judge-entries-list" class="space-y-2 max-h-[70vh] overflow-y-auto"></div>
         </div>
       </div>
-
     </div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/security.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/manage.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
+      authDomain: "drushyasinchana-7dd80.firebaseapp.com",
+      projectId: "drushyasinchana-7dd80",
+      storageBucket: "drushyasinchana-7dd80.firebasestorage.app",
+      messagingSenderId: "1067835046050",
+      appId: "1:1067835046050:web:31423b7cf955dcdcdf7ffb"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+    let currentUserData = null;
+    const uidToEmail = (u) => u.toLowerCase().trim() + '@drushya.local';
+
+    function showView(id) {
+      ['login-view-m','denied-view','dashboard-view-m'].forEach(v => {
+        const e = document.getElementById(v); if (e) e.classList.add('hidden');
+      });
+      const t = document.getElementById(id); if (t) t.classList.remove('hidden');
+    }
+
+    document.getElementById('login-form-m').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const uid = document.getElementById('login-userid').value.trim().toUpperCase();
+      const pw = document.getElementById('login-password').value;
+      if (!uid || !pw) { alert('Enter both'); return; }
+      const errEl = document.getElementById('login-error-m');
+      auth.signInWithEmailAndPassword(uidToEmail(uid), pw).then(() => {
+        errEl.classList.add('hidden');
+      }).catch(function(err) {
+        console.error(err);
+        let msg = 'Invalid User ID or Password';
+        if (err.code === 'auth/user-not-found') msg = 'User ID not found. Register first on main page.';
+        else if (err.code === 'auth/wrong-password') msg = 'Wrong password';
+        errEl.textContent = '❌ ' + msg; errEl.classList.remove('hidden');
+      });
+    });
+
+    window.doLogout = function() { auth.signOut().then(() => showView('login-view-m')); };
+
+    auth.onAuthStateChanged(function(user) {
+      if (!user) { showView('login-view-m'); return; }
+      db.collection('users').doc(user.uid).get().then(function(doc) {
+        if (!doc.exists) { auth.signOut(); showView('login-view-m'); return; }
+        currentUserData = { uid: user.uid };
+        const d = doc.data();
+        for (let k in d) if (d.hasOwnProperty(k)) currentUserData[k] = d[k];
+        const role = currentUserData.role;
+        if (role === 'contestant') { showView('denied-view'); return; }
+        document.getElementById('user-name').textContent = currentUserData.name;
+        document.getElementById('user-role').textContent = currentUserData.userId + ' • ' + (role||'').toUpperCase();
+        showView('dashboard-view-m');
+        ['organizer-panel','evaluator-panel','judge-panel'].forEach(p => document.getElementById(p).classList.add('hidden'));
+        if (role === 'organizer') { document.getElementById('organizer-panel').classList.remove('hidden'); loadOrganizerEntries(); loadCompStatus(); }
+        if (role === 'evaluator' || role === 'organizer') { document.getElementById('evaluator-panel').classList.remove('hidden'); loadEvaluatorEntries(); }
+        if (role === 'judge' || role === 'organizer') { document.getElementById('judge-panel').classList.remove('hidden'); loadJudgeEntries(); }
+      }).catch(e => { console.error(e); alert('Error: ' + e.message); });
+    });
+
+    function loadCompStatus() {
+      db.collection('settings').doc('competition').get().then(d => {
+        const el = document.getElementById('comp-status');
+        if (d.exists) el.textContent = d.data().isOpen ? '🟢 OPEN' : '🔴 CLOSED';
+      });
+    }
+    window.toggleComp = function() {
+      const ref = db.collection('settings').doc('competition');
+      ref.get().then(d => { if (!d.exists) return; return ref.update({ isOpen: !d.data().isOpen }); })
+        .then(() => { loadCompStatus(); alert('Updated'); }).catch(e => alert('❌ ' + e.message));
+    };
+
+    function loadOrganizerEntries() {
+      const filter = document.getElementById('filter-status').value;
+      db.collection('entries').get().then(snap => {
+        const c = document.getElementById('org-entries-list'); c.innerHTML = ''; let count = 0;
+        snap.forEach(ds => {
+          const e = ds.data();
+          if (filter !== 'all' && e.status !== filter) return;
+          count++;
+          const card = document.createElement('div'); card.className = 'entry-card';
+          card.innerHTML = '<div class="flex justify-between items-start mb-2"><div><p class="font-mono font-bold text-orange-400">' + (e.judgeCode||'—') + '</p><p class="text-sm text-white font-bold">' + (e.kavanaTitle||'') + '</p><p class="text-xs text-blue-200">' + (e.userId||'') + ' • ' + (e.district||'') + '</p></div><span class="text-xs bg-blue-900 px-2 py-1 rounded">' + (e.status||'') + '</span></div><p class="text-sm text-gray-200 mb-2">' + (e.kavanaText||'').substring(0,150) + '...</p><div class="flex space-x-2 flex-wrap">' +
+            (e.status === 'evaluator_selected' ? '<button onclick="approveEntry(\'' + ds.id + '\')" class="btn-green px-3 py-1 rounded text-xs">✓ Approve</button>' : '') +
+            (e.status !== 'rejected' ? '<button onclick="rejectEntry(\'' + ds.id + '\')" class="btn-red px-3 py-1 rounded text-xs">✗ Reject</button>' : '') +
+            '</div>';
+          c.appendChild(card);
+        });
+        if (count === 0) c.innerHTML = '<p class="text-blue-200 text-sm text-center py-4">No entries</p>';
+      });
+    }
+    window.approveEntry = function(id) { db.collection('entries').doc(id).update({ status: 'organizer_approved', updatedAt: firebase.firestore.FieldValue.serverTimestamp() }).then(() => loadOrganizerEntries()); };
+    window.rejectEntry = function(id) { const r = prompt('Reason:'); db.collection('entries').doc(id).update({ status: 'rejected', rejectionReason: r||'', updatedAt: firebase.firestore.FieldValue.serverTimestamp() }).then(() => loadOrganizerEntries()); };
+    window.changeRole = function() {
+      const tid = document.getElementById('role-userid').value.trim().toUpperCase();
+      const nr = document.getElementById('role-select').value;
+      if (!tid) { alert('Enter User ID'); return; }
+      db.collection('users').where('userId', '==', tid).get().then(s => {
+        if (s.empty) { alert('User not found'); return; }
+        return db.collection('users').doc(s.docs[0].id).update({ role: nr });
+      }).then(() => { alert('✅ ' + tid + ' → ' + nr); document.getElementById('role-userid').value = ''; })
+        .catch(e => alert('❌ ' + e.message));
+    };
+
+    function loadEvaluatorEntries() {
+      db.collection('entries').where('status', '==', 'submitted').get().then(snap => {
+        const c = document.getElementById('eval-entries-list'); c.innerHTML = ''; let count = 0;
+        snap.forEach(ds => {
+          count++; const e = ds.data();
+          const card = document.createElement('div'); card.className = 'entry-card';
+          card.innerHTML = '<div class="mb-2"><p class="font-mono font-bold text-orange-400">' + (e.judgeCode||'') + '</p><p class="text-sm text-white font-bold">' + (e.kavanaTitle||'') + '</p><p class="text-xs text-blue-200">' + (e.district||'') + '</p></div><p class="text-sm text-gray-200 mb-3" style="white-space:pre-wrap;">' + (e.kavanaText||'') + '</p><div class="space-y-2"><input type="text" id="eval-comment-' + ds.id + '" placeholder="Comment" class="text-sm"><div class="flex space-x-2"><button onclick="evalAction(\'' + ds.id + '\', \'evaluator_selected\')" class="btn-green flex-1 py-2 rounded text-sm">✓ Select</button><button onclick="evalAction(\'' + ds.id + '\', \'rejected\')" class="btn-red flex-1 py-2 rounded text-sm">✗ Reject</button></div></div>';
+          c.appendChild(card);
+        });
+        if (count === 0) c.innerHTML = '<p class="text-blue-200 text-sm text-center py-4">No entries to evaluate ✅</p>';
+      });
+    }
+    window.evalAction = function(id, ns) {
+      const ce = document.getElementById('eval-comment-' + id);
+      const comment = ce ? ce.value : '';
+      db.collection('entries').doc(id).update({ status: ns, evaluatorComment: comment, evaluatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+        .then(() => { loadEvaluatorEntries(); if (currentUserData && currentUserData.role === 'organizer') loadOrganizerEntries(); });
+    };
+
+    function loadJudgeEntries() {
+      db.collection('entries').where('status', '==', 'organizer_approved').get().then(snap => {
+        const c = document.getElementById('judge-entries-list'); c.innerHTML = ''; let count = 0;
+        snap.forEach(ds => {
+          count++; const e = ds.data();
+          const card = document.createElement('div'); card.className = 'entry-card';
+          card.innerHTML = '<div class="mb-2"><p class="font-mono font-bold text-orange-400">' + (e.judgeCode||'') + '</p><p class="text-sm text-white font-bold">' + (e.kavanaTitle||'') + '</p><p class="text-xs text-blue-200">' + (e.district||'') + '</p></div><p class="text-sm text-gray-200 mb-3" style="white-space:pre-wrap;">' + (e.kavanaText||'') + '</p><div class="space-y-2"><input type="number" id="score-' + ds.id + '" min="0" max="100" placeholder="Score (0-100)" class="text-sm"><input type="text" id="score-comment-' + ds.id + '" placeholder="Comment" class="text-sm"><button onclick="submitScore(\'' + ds.id + '\')" class="btn-indigo w-full py-2 rounded text-sm">Submit Score</button></div>';
+          c.appendChild(card);
+        });
+        if (count === 0) c.innerHTML = '<p class="text-blue-200 text-sm text-center py-4">No entries approved yet</p>';
+      });
+    }
+    window.submitScore = function(id) {
+      const se = document.getElementById('score-' + id);
+      const ce = document.getElementById('score-comment-' + id);
+      const score = parseInt(se.value);
+      const comment = ce ? ce.value : '';
+      if (isNaN(score) || score < 0 || score > 100) { alert('Enter valid score 0-100'); return; }
+      db.collection('entries').doc(id).update({ judgeScore: score, judgeComment: comment, status: 'final_selected', judgedAt: firebase.firestore.FieldValue.serverTimestamp(), judgedBy: currentUserData.userId })
+        .then(() => { alert('✅ Score ' + score); loadJudgeEntries(); if (currentUserData && currentUserData.role === 'organizer') loadOrganizerEntries(); });
+    };
+  </script>
 </body>
 </html>
