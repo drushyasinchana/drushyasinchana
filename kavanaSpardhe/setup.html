@@ -3,51 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>First Time Setup - DrushyaSinchana</title>
+  <title>Setup - DrushyaSinchana</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-    .card { background: #1e293b; padding: 2rem; border-radius: 1rem; border: 2px solid #f59e0b; max-width: 400px; width: 100%; }
-    input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #475569; background: #0f172a; color: white; }
-    button { width: 100%; padding: 12px; background: #f59e0b; color: black; font-weight: bold; border-radius: 5px; border: none; cursor: pointer; margin-top: 10px; }
-    button:disabled { background: #475569; cursor: not-allowed; }
-    .log { font-family: monospace; font-size: 12px; color: #94a3b8; margin-top: 20px; white-space: pre-wrap; }
-    .success { color: #10b981; font-weight: bold; }
-    .error { color: #ef4444; font-weight: bold; }
+    body{font-family:sans-serif;background:linear-gradient(180deg,#0a2540,#2980b9);min-height:100vh;color:#fff;display:flex;justify-content:center;align-items:center;padding:16px;}
+    .card{background:rgba(26,82,118,.9);border:2px solid #f39c12;border-radius:16px;padding:24px;max-width:420px;width:100%;}
+    input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:2px solid #5dade2;background:rgba(10,37,64,.6);color:#fff;box-sizing:border-box;}
+    button{width:100%;padding:12px;background:linear-gradient(135deg,#e67e22,#f39c12);color:#0a2540;font-weight:700;border:none;border-radius:8px;cursor:pointer;margin-top:8px;}
+    button:disabled{background:#475569;color:#94a3b8;cursor:not-allowed;}
+    .log{font-family:monospace;font-size:12px;color:#94a3b8;margin-top:16px;white-space:pre-wrap;max-height:200px;overflow:auto;}
+    .ok{color:#2ecc71;font-weight:bold;} .bad{color:#ef4444;font-weight:bold;}
+    .done{margin-top:16px;padding:14px;background:rgba(39,174,96,.25);border:2px solid #2ecc71;border-radius:10px;display:none;}
   </style>
 </head>
 <body>
-
   <div class="card">
-    <h1 class="text-2xl font-bold text-center mb-4 text-amber-500">🛠️ First Time Setup</h1>
-    <p class="text-sm text-gray-400 mb-4">This will create the database and your first Organizer account.</p>
-    
-    <div class="mb-4">
-      <label class="text-xs text-gray-400">Master Key (Hardcoded for setup)</label>
-      <input type="password" id="master-key" placeholder="Enter: MasterKey@123" value="MasterKey@123">
-    </div>
+    <h1 class="text-2xl font-bold text-center" style="color:#f39c12">🛠️ One‑Click Bootstrap</h1>
+    <p class="text-sm text-center" style="color:#85c1e9">Creates Admin login + Profile + Settings</p>
 
-    <div class="mb-4">
-      <label class="text-xs text-gray-400">New Admin Password (for future logins)</label>
-      <input type="password" id="new-admin-pass" placeholder="Choose a strong password" value="Admin@2024">
-    </div>
+    <label class="text-xs" style="color:#85c1e9">Master Key (protects this page)</label>
+    <input type="password" id="key" value="Boot#2024" placeholder="Boot#2024">
 
-    <button onclick="runSetup()" id="run-btn">🚀 Run Setup</button>
-    
-    <div id="status-log" class="log">Waiting...</div>
-    
-    <div id="final-creds" class="hidden mt-4 p-3 bg-green-900/50 rounded border border-green-500">
-      <p class="success text-center">✅ Setup Complete!</p>
-      <p class="text-sm mt-2">You can now login to <b>admin.html</b> with:</p>
-      <p class="text-sm font-mono mt-1">User ID: <b>ADMIN001</b></p>
-      <p class="text-sm font-mono">Password: <b id="display-pass">...</b></p>
+    <label class="text-xs" style="color:#85c1e9">Admin Password (you will use this on admin.html)</label>
+    <input type="password" id="pass" value="Admin@2024" placeholder="min 6 chars">
+
+    <button id="run" onclick="boot()">🚀 Run Bootstrap</button>
+    <div class="log" id="log">Ready.</div>
+
+    <div class="done" id="done">
+      <p class="ok">✅ Setup complete!</p>
+      <p class="text-sm mt-2">Go to <b>admin.html</b> and login with:</p>
+      <p class="font-mono">User ID: <b>ADMIN001</b></p>
+      <p class="font-mono">Password: <b id="shownPass">Admin@2024</b></p>
+      <a href="admin.html" style="display:inline-block;margin-top:10px;color:#f39c12;font-weight:bold">Open Admin Panel →</a>
     </div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-
   <script>
     const firebaseConfig = {
       apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
@@ -60,82 +54,58 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const auth = firebase.auth();
+    const ADMIN_EMAIL = "admin001@drushya.local"; // MUST match uidToEmail("ADMIN001")
 
-    function log(msg, type='') {
-      const el = document.getElementById('status-log');
-      el.innerHTML += `\n<span class="${type}">${msg}</span>`;
-    }
+    function log(m,c){const b=document.getElementById('log');b.innerHTML+='\n<span class="'+(c||'')+'">'+m+'</span>';b.scrollTop=b.scrollHeight;}
 
-    async function runSetup() {
-      const key = document.getElementById('master-key').value;
-      const newPass = document.getElementById('new-admin-pass').value;
-      const btn = document.getElementById('run-btn');
-
-      if (key !== 'MasterKey@123') {
-        log('❌ Wrong Master Key', 'error');
-        return;
-      }
-      if (newPass.length < 6) {
-        log('❌ Password too short (min 6 chars)', 'error');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = 'Running...';
-      log('Starting setup...');
-
-      try {
-        // 1. Create Settings Collection
-        log('1. Creating settings/competition...');
-        await db.collection('settings').doc('competition').set({
-          isOpen: true,
-          nextUserId: 2, // Start counting from 2 since ADMIN001 is 1
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        log('   ✅ Settings created', 'success');
-
-        // 2. Create Admin Auth User
-        log('2. Creating Admin Auth account...');
-        // We use a special email for the admin
-        const adminEmail = 'admin001@drushya.local'; 
-        let uid = null;
-        
-        try {
-          const cred = await auth.createUserWithEmailAndPassword(adminEmail, newPass);
-          uid = cred.user.uid;
-          log('   ✅ Auth user created', 'success');
-        } catch (e) {
-          if (e.code === 'auth/email-already-in-use') {
-            log('   ⚠️ User already exists, signing in...', 'error');
-            const cred = await auth.signInWithEmailAndPassword(adminEmail, newPass);
-            uid = cred.user.uid;
-          } else {
-            throw e;
-          }
+    async function boot(){
+      const key=document.getElementById('key').value;
+      const pass=document.getElementById('pass').value;
+      const btn=document.getElementById('run');
+      if(key!=='Boot#2024'){log('❌ Wrong master key','bad');return;}
+      if(pass.length<6){log('❌ Password too short','bad');return;}
+      btn.disabled=true;btn.textContent='Working...';
+      let uid=null;
+      try{
+        // 1) create OR sign-in the admin auth user (Auth needs no Firestore permission)
+        log('1. Creating admin auth user...');
+        try{
+          const c=await auth.createUserWithEmailAndPassword(ADMIN_EMAIL,pass);
+          uid=c.user.uid; log('   ✅ Auth user created','ok');
+        }catch(e){
+          if(e.code==='auth/email-already-in-use'){
+            log('   ℹ️ User exists, signing in...');
+            const c=await auth.signInWithEmailAndPassword(ADMIN_EMAIL,pass);
+            uid=c.user.uid; log('   ✅ Signed in','ok');
+          }else throw e;
         }
-
-        // 3. Create Admin User Document in Firestore
-        log('3. Creating Admin profile in database...');
+        // 2) now signed-in -> Firestore writes allowed by open rules
+        log('2. Writing admin profile (role: organizer)...');
         await db.collection('users').doc(uid).set({
-          userId: 'ADMIN001',
-          name: 'System Administrator',
-          mobile: '0000000000',
-          district: 'Headquarters',
-          role: 'organizer', // Crucial: gives access to admin panel
-          status: 'active',
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          userId:'ADMIN001', name:'System Administrator',
+          mobile:'0000000000', district:'HQ',
+          role:'organizer', status:'active',
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
         });
-        log('   ✅ Admin profile created with role: organizer', 'success');
-
-        // 4. Success
-        document.getElementById('display-pass').innerText = newPass;
-        document.getElementById('final-creds').classList.remove('hidden');
-        log('\n🎉 ALL DONE! You can now login to admin.html', 'success');
-
-      } catch (err) {
-        log('❌ ERROR: ' + err.message, 'error');
-        btn.disabled = false;
-        btn.innerText = 'Retry';
+        log('   ✅ Profile saved','ok');
+        log('3. Writing settings/competition...');
+        await db.collection('settings').doc('competition').set({
+          isOpen:true, nextUserId:1,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        log('   ✅ Settings saved','ok');
+        // 4) verify
+        const chk=await db.collection('users').doc(uid).get();
+        log('4. Verify role = '+chk.data().role, chk.data().role==='organizer'?'ok':'bad');
+        document.getElementById('shownPass').textContent=pass;
+        document.getElementById('done').style.display='block';
+        log('\n🎉 ALL GOOD. Now open admin.html','ok');
+      }catch(err){
+        console.error(err);
+        log('❌ '+err.code+' : '+err.message,'bad');
+        if(err.code==='auth/wrong-password') log('   → The user already exists with a DIFFERENT password. Either type that password above, OR go to Firebase Console → Authentication → delete admin001@drushya.local and run again.','bad');
+        if(err.code==='auth/operation-not-allowed') log('   → Enable Email/Password in Authentication → Sign-in method.','bad');
+        btn.disabled=false;btn.textContent='Retry';
       }
     }
   </script>
