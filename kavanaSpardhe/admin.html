@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;">
+  <meta name="referrer" content="no-referrer">
+  <title>Admin Panel - DrushyaSinchana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      background: linear-gradient(180deg, #0a2540 0%, #1a5276 40%, #2980b9 100%);
+      min-height: 100vh; color: white;
+      -webkit-user-select: none; user-select: none;
+    }
+    .blue-card {
+      background: linear-gradient(135deg, rgba(26, 82, 118, 0.9) 0%, rgba(41, 128, 185, 0.9) 100%);
+      border: 2px solid #f39c12;
+      box-shadow: 0 8px 32px rgba(243, 156, 18, 0.2);
+    }
+    .btn-orange { background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%); color: #0a2540; font-weight: 700; }
+    .btn-red { background: linear-gradient(135deg, #c0392b, #e74c3c); color: white; font-weight: 700; }
+    .btn-green { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; font-weight: 700; }
+    .fade-in { animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    input {
+      background: rgba(10, 37, 64, 0.6); border: 2px solid #5dade2;
+      color: white; border-radius: 10px; padding: 12px; width: 100%;
+      -webkit-user-select: text; user-select: text;
+    }
+    input:focus { outline: none; border-color: #f39c12; }
+    .status-ok { color: #2ecc71; }
+    .status-missing { color: #e74c3c; }
+  </style>
+</head>
+<body>
+  <div class="max-w-md mx-auto min-h-screen px-4 py-6">
+
+    <div class="text-center mb-6">
+      <img src="logo.png" class="w-24 h-24 mx-auto object-contain" draggable="false">
+      <h1 class="text-2xl font-bold text-orange-400 mt-2">🔐 Admin Panel</h1>
+      <p class="text-blue-200 text-sm">Database Management</p>
+    </div>
+
+    <div id="admin-login" class="fade-in">
+      <div class="blue-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-bold text-orange-300">Admin Access Only</h2>
+        <input type="password" id="admin-pass" placeholder="Enter admin password" autocomplete="current-password">
+        <button onclick="checkAdmin()" class="btn-orange w-full py-3 rounded-xl">Unlock</button>
+        <p class="text-xs text-blue-200 text-center">Default: Admin@2024</p>
+      </div>
+    </div>
+
+    <div id="admin-panel" class="hidden fade-in space-y-4">
+      <div class="blue-card rounded-2xl p-5">
+        <h3 class="text-orange-400 font-bold mb-3">📊 Database Status</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span>📁 users</span><span id="stat-users" class="status-missing">Checking...</span></div>
+          <div class="flex justify-between"><span>📁 entries</span><span id="stat-entries" class="status-missing">Checking...</span></div>
+          <div class="flex justify-between"><span>📁 settings/competition</span><span id="stat-settings" class="status-missing">Checking...</span></div>
+          <div class="flex justify-between"><span>🔓 Competition</span><span id="stat-status" class="status-missing">—</span></div>
+          <div class="flex justify-between"><span>🔢 Next User ID</span><span id="stat-nextid" class="text-white">—</span></div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <button onclick="initializeDB()" class="btn-green w-full py-3 rounded-xl">⚙️ Initialize Database</button>
+        <button onclick="toggleCompetition()" class="btn-orange w-full py-3 rounded-xl">🔄 Toggle Competition Open/Close</button>
+        <button onclick="resetCounter()" class="btn-red w-full py-3 rounded-xl">🔄 Reset User ID Counter</button>
+        <a href="manage.html" class="block text-center bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700">👥 Go to Manage Panel →</a>
+        <a href="index.html" class="block text-center text-blue-200 underline text-sm py-2">← Back to Home</a>
+      </div>
+
+      <div class="blue-card rounded-2xl p-4">
+        <h3 class="text-orange-400 font-bold text-sm mb-2">📝 Activity Log</h3>
+        <div id="log-box" class="text-xs text-blue-200 space-y-1 max-h-40 overflow-y-auto font-mono"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/security.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

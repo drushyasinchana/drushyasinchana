@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.tailwindcss.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://*.firebaseio.com https://*.googleapis.com;">
+  <meta name="referrer" content="no-referrer">
+  <title>ದೃಶ್ಯಸಿಂಚನ - ಕವನ ಸ್ಪರ್ಧೆ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans Kannada', sans-serif;
+      background: linear-gradient(180deg, #0a2540 0%, #1a5276 40%, #2980b9 100%);
+      min-height: 100vh; color: white;
+      -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+    }
+    .no-select { -webkit-user-select: none; user-select: none; }
+    .logo-glow { filter: drop-shadow(0 0 20px rgba(93, 173, 226, 0.6)); }
+    .blue-card {
+      background: linear-gradient(135deg, rgba(26, 82, 118, 0.85) 0%, rgba(41, 128, 185, 0.85) 100%);
+      border: 2px solid #f39c12;
+      box-shadow: 0 8px 32px rgba(243, 156, 18, 0.2);
+    }
+    .btn-orange {
+      background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+      color: #0a2540; font-weight: 700; transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+    }
+    .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(243, 156, 18, 0.6); }
+    .fade-in { animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .qr-frame {
+      background: white; padding: 12px; border-radius: 16px;
+      border: 3px solid #f39c12; box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    input, select, textarea {
+      background: rgba(10, 37, 64, 0.6); border: 2px solid #5dade2;
+      color: white; border-radius: 10px; padding: 12px; width: 100%;
+      -webkit-user-select: text; user-select: text;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.5); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #f39c12; box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.3); }
+    select option { background: #0a2540; color: white; }
+  </style>
+</head>
+<body>
+
+  <div class="max-w-md mx-auto min-h-screen px-4 py-6">
+
+    <!-- HOME VIEW -->
+    <div id="home-view" class="fade-in text-center space-y-6">
+      <div class="pt-4">
+        <img src="logo.png" alt="DrushyaSinchana" class="logo-glow w-40 h-40 mx-auto object-contain" draggable="false">
+        <p class="text-2xl font-bold text-white mt-2 tracking-wide">DrushyaSinchana</p>
+      </div>
+
+      <div class="blue-card rounded-2xl p-6">
+        <p class="text-orange-300 text-lg font-semibold">ದೃಶ್ಯಸಿಂಚನ ವತಿಯಿಂದ</p>
+        <h1 class="text-3xl font-black text-white mt-2 leading-tight">ರಾಜ್ಯ ಮಟ್ಟದ</h1>
+        <h1 class="text-4xl font-black text-orange-400 mt-1">ಕವನ ಸ್ಪರ್ಧೆ</h1>
+        <p class="text-blue-200 text-sm mt-3">📝 ಪ್ರಸಿದ್ಧ ಕವಿಗಳಿಂದ ವಿಜೇತರ ಆಯ್ಕೆ</p>
+        <p class="text-blue-200 text-sm">🎟️ ಪ್ರವೇಶ ಉಚಿತ</p>
+      </div>
+
+      <button onclick="showView('register-view')" class="btn-orange w-full py-4 rounded-2xl text-xl">📝 ಈಗಲೇ ನೋಂದಣಿ ಮಾಡಿ</button>
+      <button onclick="showView('login-view')" class="w-full py-3 text-orange-300 border border-orange-400 rounded-xl text-sm hover:bg-orange-400/10">🔐 ನಾನು ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದ್ದೇನೆ — ಲಾಗಿನ್</button>
+
+      <div class="blue-card rounded-2xl p-5 text-center">
+        <p class="text-orange-300 font-bold text-lg mb-3">📱 WhatsApp ಗ್ರೂಪ್</p>
+        <div class="qr-frame inline-block">
+          <img src="qr.png" alt="WhatsApp QR" class="w-40 h-40" draggable="false">
+        </div>
+        <p class="text-blue-200 text-sm mt-3">QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</p>
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="inline-block mt-3 text-orange-400 underline font-semibold">ನೇರ WhatsApp ಲಿಂಕ್ ತೆರೆಯಿರಿ →</a>
+      </div>
+    </div>
+
+    <!-- REGISTER VIEW -->
+    <div id="register-view" class="hidden fade-in space-y-4">
+      <h2 class="text-2xl font-bold text-orange-400 text-center">ಹೊಸ ನೋಂದಣಿ</h2>
+      <form id="register-form" class="blue-card rounded-2xl p-5 space-y-4">
+        <div>
+          <label class="text-orange-300 text-sm font-bold">👤 ಪೂರ್ಣ ಹೆಸರು</label>
+          <input type="text" id="reg-name" placeholder="ನಿಮ್ಮ ಹೆಸರು" required autocomplete="name">
+        </div>
+        <div>
+          <label class="text-orange-300 text-sm font-bold">📱 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+          <input type="tel" id="reg-mobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕೆಗಳು" required autocomplete="tel">
+        </div>
+        <div>
+          <label class="text-orange-300 text-sm font-bold">📍 ಜಿಲ್ಲೆ</label>
+          <select id="reg-district" required>
+            <option value="">ಆಯ್ಕೆಮಾಡಿ</option>
+            <option>ಬಾಗಲಕೋಟೆ</option><option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option><option>ಬೆಂಗಳೂರು ನಗರ</option>
+            <option>ಬೆಳಗಾವಿ</option><option>ಬಳ್ಳಾರಿ</option><option>ಬೀದರ್</option><option>ಚಾಮರಾಜನಗರ</option>
+            <option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option><option>ಚಿಕ್ಕಮಗಳೂರು</option><option>ಚಿತ್ರದುರ್ಗ</option><option>ದಕ್ಷಿಣ ಕನ್ನಡ</option>
+            <option>ದಾವಣಗೆರೆ</option><option>ಧಾರವಾಡ</option><option>ಗದಗ</option><option>ಹಾಸನ</option><option>ಹಾವೇರಿ</option>
+            <option>ಕಲಬುರಗಿ</option><option>ಕೊಡಗು</option><option>ಕೋಲಾರ</option><option>ಕೊಪ್ಪಳ</option><option>ಮಂಡ್ಯ</option>
+            <option>ಮೈಸೂರು</option><option>ರಾಯಚೂರು</option><option>ರಾಮನಗರ</option><option>ಶಿವಮೊಗ್ಗ</option><option>ತುಮಕೂರು</option>
+            <option>ಉಡುಪಿ</option><option>ಉತ್ತರ ಕನ್ನಡ</option><option>ವಿಜಯಪುರ</option><option>ಯಾದಗಿರಿ</option><option>ವಿಜಯನಗರ</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-orange-300 text-sm font-bold">🔒 ಪಾಸ್‌ವರ್ಡ್</label>
+          <input type="password" id="reg-password" minlength="6" placeholder="ಕನಿಷ್ಠ 6 ಅಕ್ಷರ" required autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn-orange w-full py-3 rounded-xl">✅ ನೋಂದಣಿ ಮಾಡಿ</button>
+        <button type="button" onclick="showView('home-view')" class="w-full py-2 text-blue-200 text-sm">← ಹಿಂದಕ್ಕೆ</button>
+      </form>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <div id="login-view" class="hidden fade-in space-y-4">
+      <h2 class="text-2xl font-bold text-orange-400 text-center">ಲಾಗಿನ್</h2>
+      <form id="login-form" class="blue-card rounded-2xl p-5 space-y-4">
+        <div>
+          <label class="text-orange-300 text-sm font-bold">🆔 User ID</label>
+          <input type="text" id="login-userid" placeholder="DS20240001" required autocomplete="username">
+        </div>
+        <div>
+          <label class="text-orange-300 text-sm font-bold">🔒 ಪಾಸ್‌ವರ್ಡ್</label>
+          <input type="password" id="login-password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-orange w-full py-3 rounded-xl">🔐 ಲಾಗಿನ್</button>
+        <button type="button" onclick="showView('home-view')" class="w-full py-2 text-blue-200 text-sm">← ಹಿಂದಕ್ಕೆ</button>
+      </form>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboard-view" class="hidden fade-in space-y-4">
+      <div class="blue-card rounded-2xl p-4 flex justify-between items-center">
+        <div>
+          <p class="text-orange-300 text-xs">User ID</p>
+          <h2 id="dash-name" class="text-xl font-bold text-white">—</h2>
+          <p id="dash-district" class="text-sm text-blue-200">—</p>
+          <p id="dash-mobile" class="text-xs text-blue-200">—</p>
+        </div>
+        <button onclick="handleLogout()" class="text-red-400 border border-red-400 px-3 py-1 rounded-lg text-sm">Logout</button>
+      </div>
+
+      <div id="status-banner" class="blue-card rounded-xl p-4 text-center font-bold"></div>
+
+      <div id="submission-form-container" class="hidden space-y-4">
+        <form id="kavana-form" class="blue-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-xl font-bold text-orange-400">📜 ಕವನ ಸಲ್ಲಿಕೆ</h3>
+          <input type="text" id="kavana-title" placeholder="ಕವನದ ಶೀರ್ಷಿಕೆ" required>
+          <textarea id="kavana-text" rows="7" placeholder="ಕನ್ನಡ ಯೂನಿಕೋಡ್‌ನಲ್ಲಿ ಕವನ ಪೇಸ್ಟ್ ಮಾಡಿ..." required></textarea>
+          
+          <div class="border-t border-orange-400/30 pt-3 space-y-2">
+            <p class="text-orange-300 font-bold text-sm">📋 ಪ್ರಕಟಣೆ ಒಪ್ಪಿಗೆ</p>
+            <label class="flex items-start space-x-2 bg-blue-900/40 p-3 rounded-lg">
+              <input type="radio" name="permission" value="yes" class="mt-1" required>
+              <span class="text-sm">ಹೌದು — ಜಿಲ್ಲಾ ದಿನಪತ್ರಿಕೆ ಮತ್ತು 'ಕವನ ಸಂಕಲನ' ಪುಸ್ತಕದಲ್ಲಿ ಪ್ರಕಟಿಸಲು ಒಪ್ಪಿಗೆ</span>
+            </label>
+            <label class="flex items-start space-x-2 bg-blue-900/40 p-3 rounded-lg">
+              <input type="radio" name="permission" value="no" class="mt-1">
+              <span class="text-sm">ಇಲ್ಲ</span>
+            </label>
+          </div>
+
+          <label class="flex items-start space-x-2 bg-blue-900/40 p-3 rounded-lg">
+            <input type="checkbox" id="check-original" class="mt-1" required>
+            <span class="text-sm">ಇದು ನನ್ನ ಸ್ವರಚಿತ ಕವನ, AI ಬಳಸಿಲ್ಲ</span>
+          </label>
+
+          <button type="submit" class="btn-orange w-full py-3 rounded-xl">📤 ಕವನ ಸಲ್ಲಿಸಿ</button>
+        </form>
+      </div>
+
+      <div id="receipt-container" class="hidden blue-card rounded-2xl p-6 text-center">
+        <div class="text-5xl mb-3">✅</div>
+        <h3 class="text-2xl font-bold text-orange-400">ಯಶಸ್ವಿ ಸಲ್ಲಿಕೆ!</h3>
+        <div class="bg-blue-900/60 rounded-xl p-4 mt-4 border-2 border-orange-400">
+          <p class="text-blue-200 text-sm">ನಿಮ್ಮ User ID:</p>
+          <p id="receipt-userid" class="text-2xl font-mono font-bold text-orange-400">—</p>
+          <p class="text-blue-200 text-sm mt-3">Judge Code:</p>
+          <p id="receipt-code" class="text-2xl font-mono font-bold text-white">—</p>
+        </div>
+        <p class="text-blue-200 text-xs mt-4">⚠️ ಈ ವಿವರಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಇರಿಸಿಕೊಳ್ಳಿ</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  <div id="loading" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+    <div class="blue-card p-5 rounded-xl flex items-center space-x-3">
+      <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-400"></div>
+      <span class="text-orange-300 font-bold">ನಿರೀಕ್ಷಿಸಿ...</span>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK (for older browser support) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <!-- App Scripts (organized) -->
+  <script src="js/config.js"></script>
+  <script src="js/security.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
