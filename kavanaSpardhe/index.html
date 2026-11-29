@@ -23,6 +23,7 @@
     .info-box  { background:#1e40af; padding:12px; border-radius:8px; margin-bottom:12px; }
     .hidden { display:none !important; }
     .lbl { color:#f39c12; font-size:.85rem; font-weight:700; margin-bottom:4px; display:block; }
+    .hint { color:#93c5fd; font-size:.75rem; margin-top:2px; }
   </style>
 </head>
 <body>
@@ -51,14 +52,27 @@
     <div id="register-view" class="hidden fade-in space-y-4">
       <h2 class="text-2xl font-bold text-orange-400 text-center">ಹೊಸ ನೋಂದಣಿ</h2>
       <div id="reg-error" class="hidden error-box"></div>
-      <div id="reg-info" class="hidden info-box"></div>
       <form id="register-form" class="blue-card rounded-2xl p-5 space-y-4">
-        <div><label class="lbl">👤 ಪೂರ್ಣ ಹೆಸರು</label><input type="text" id="reg-name" placeholder="ಉದಾ: Venkatesh Murthy" required></div>
-        <div><label class="lbl">🔤 Initials (ಐಚ್ಛಿಕ - ಬಿಟ್ಟರೆ ಸ್ವಯಂ)</label><input type="text" id="reg-initials" placeholder="ಉದಾ: VM" maxlength="4"></div>
-        <div><label class="lbl">📱 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label><input type="tel" id="reg-mobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕೆಗಳು" required></div>
-        <div><label class="lbl">📍 ಜಿಲ್ಲೆ</label>
-          <select id="reg-district" required><option value="">ಆಯ್ಕೆಮಾಡಿ</option>
-            <option>ಬಾಗಲಕೋಟೆ</option><option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option><option>ಬೆಂಗಳೂರು ನಗರ</option><option>ಬೆಳಗಾವಿ</option><option>ಬಳ್ಳಾರಿ</option><option>ಬೀದರ್</option><option>ಚಾಮರಾಜನಗರ</option><option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option><option>ಚಿಕ್ಕಮಗಳೂರು</option><option>ಚಿತ್ರದುರ್ಗ</option><option>ದಕ್ಷಿಣ ಕನ್ನಡ</option><option>ದಾವಣಗೆರೆ</option><option>ಧಾರವಾಡ</option><option>ಗದಗ</option><option>ಹಾಸನ</option><option>ಹಾವೇರಿ</option><option>ಕಲಬುರಗಿ</option><option>ಕೊಡಗು</option><option>ಕೋಲಾರ</option><option>ಕೊಪ್ಪಳ</option><option>ಮಂಡ್ಯ</option><option>ಮೈಸೂರು</option><option>ರಾಯಚೂರು</option><option>ರಾಮನಗರ</option><option>ಶಿವಮೊಗ್ಗ</option><option>ತುಮಕೂರು</option><option>ಉಡುಪಿ</option><option>ಉತ್ತರ ಕನ್ನಡ</option><option>ವಿಜಯಪುರ</option><option>ಯಾದಗಿರಿ</option><option>ವಿಜಯನಗರ</option>
+        <div>
+          <label class="lbl">👤 ಪೂರ್ಣ ಹೆಸರು (ಕೊನೆಯಲ್ಲಿ ಅಕ್ಷರಗಳು ಸೇರಿಸಿ)</label>
+          <input type="text" id="reg-name" placeholder="ಉದಾ: Venkatesh Murthy VM" required>
+          <p class="hint">💡 ಹೆಸರು ಬರೆದ ನಂತರ ಕೊನೆಯಲ್ಲಿ ನಿಮ್ಮ ಅಕ್ಷರಗಳನ್ನು ಸೇರಿಸಿ (ಉದಾ: VM, SNV)</p>
+        </div>
+        <div>
+          <label class="lbl">📱 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+          <input type="tel" id="reg-mobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕೆಗಳು" required>
+        </div>
+        <div>
+          <label class="lbl">📍 ಜಿಲ್ಲೆ</label>
+          <select id="reg-district" required>
+            <option value="">ಆಯ್ಕೆಮಾಡಿ</option>
+            <option>ಬಾಗಲಕೋಟೆ</option><option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option><option>ಬೆಂಗಳೂರು ನಗರ</option>
+            <option>ಬೆಳಗಾವಿ</option><option>ಬಳ್ಳಾರಿ</option><option>ಬೀದರ್</option><option>ಚಾಮರಾಜನಗರ</option>
+            <option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option><option>ಚಿಕ್ಕಮಗಳೂರು</option><option>ಚಿತ್ರದುರ್ಗ</option><option>ದಕ್ಷಿಣ ಕನ್ನಡ</option>
+            <option>ದಾವಣಗೆರೆ</option><option>ಧಾರವಾಡ</option><option>ಗದಗ</option><option>ಹಾಸನ</option><option>ಹಾವೇರಿ</option>
+            <option>ಕಲಬುರಗಿ</option><option>ಕೊಡಗು</option><option>ಕೋಲಾರ</option><option>ಕೊಪ್ಪಳ</option><option>ಮಂಡ್ಯ</option>
+            <option>ಮೈಸೂರು</option><option>ರಾಯಚೂರು</option><option>ರಾಮನಗರ</option><option>ಶಿವಮೊಗ್ಗ</option><option>ತುಮಕೂರು</option>
+            <option>ಉಡುಪಿ</option><option>ಉತ್ತರ ಕನ್ನಡ</option><option>ವಿಜಯಪುರ</option><option>ಯಾದಗಿರಿ</option><option>ವಿಜಯನಗರ</option>
           </select>
         </div>
         <button type="submit" class="btn-orange w-full py-3 rounded-xl">✅ ನೋಂದಣಿ ಮಾಡಿ</button>
@@ -127,7 +141,7 @@
     function toggleLoading(s){ const e=document.getElementById('loading'); if(e) s?e.classList.remove('hidden'):e.classList.add('hidden'); }
     function box(id,msg,cls){ const e=document.getElementById(id); if(e){e.textContent=msg;e.className=cls;e.classList.remove('hidden');} }
 
-    // Build UserID: Drushya + 1st&3rd name letter + 1st&5th&9th mobile digit
+    // Build UserID: Drushya + 1st&3rd letter of name + 1st&5th&9th digit of mobile
     function buildBaseId(name, mobile){
       const letters = name.replace(/\s+/g,'').toUpperCase();
       const L1 = letters[0]||'X', L3 = letters[2]||letters[letters.length-1]||'X';
@@ -139,7 +153,7 @@
       for(let i=0;i<40;i++){
         const snap = await db.collection('users').where('userId','==',candidate).get();
         if(snap.empty) return candidate;
-        candidate = base + Math.floor(10+Math.random()*90); // append 2 digits on collision
+        candidate = base + Math.floor(10+Math.random()*90);
       }
       return base + Date.now().toString().slice(-3);
     }
@@ -152,41 +166,59 @@
       } else showView('home-view');
     });
 
-    // REGISTER
+    // REGISTER — Fixed: read settings AFTER auth creation to avoid permission error
     document.getElementById('register-form').addEventListener('submit', async (e)=>{
       e.preventDefault();
       document.getElementById('reg-error').classList.add('hidden');
-      document.getElementById('reg-info').classList.add('hidden');
       const name=document.getElementById('reg-name').value.trim();
-      let initials=document.getElementById('reg-initials').value.trim().toUpperCase();
       const mobile=document.getElementById('reg-mobile').value.trim();
       const district=document.getElementById('reg-district').value;
       if(!/^[0-9]{10}$/.test(mobile)){ box('reg-error','10 ಅಂಕೆಗಳ ಮೊಬೈಲ್ ನಮೂದಿಸಿ','error-box'); return; }
-      if(!initials){ initials = name.split(/\s+/).map(w=>w[0]||'').join('').slice(0,3).toUpperCase(); }
-      const displayName = name + ' ' + initials;   // name first, initials at end
+      if(name.length<3){ box('reg-error','ಹೆಸರು ತುಂಬಾ ಚಿಕ್ಕದಾಗಿದೆ','error-box'); return; }
 
       toggleLoading(true);
       try{
-        const s = await db.collection('settings').doc('competition').get();
-        const isOpen = s.exists ? s.data().isOpen : false;
-        const compId = s.exists ? (s.data().activeCompetitionId||'COMP-2024-01') : 'COMP-2024-01';
-        if(!isOpen){ toggleLoading(false); box('reg-error','⏳ ಸ್ಪರ್ಧೆ ಈಗ ಮುಚ್ಚಿದೆ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.','error-box'); return; }
-
-        const dup = await db.collection('users').where('mobile','==',mobile).get();
-        if(!dup.empty){ toggleLoading(false); box('reg-error','ಈ ಮೊಬೈಲ್ ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದೆ','error-box'); return; }
-
+        // Step 1: Create auth user FIRST (so we're signed in)
         const userId = await makeUniqueUserId(buildBaseId(name,mobile));
         const cred = await auth.createUserWithEmailAndPassword(uidToEmail(userId), COMMON_PASS);
-        await db.collection('users').doc(cred.user.uid).set({
-          userId, name:displayName, initials, mobile, district,
+        const uid = cred.user.uid;
+
+        // Step 2: NOW read settings (we're signed in, so rules allow it)
+        const s = await db.collection('settings').doc('competition').get();
+        const isOpen = s.exists ? s.data().isOpen : true;
+        const compId = s.exists ? (s.data().activeCompetitionId||'COMP-2024-01') : 'COMP-2024-01';
+
+        if(!isOpen){
+          // Competition closed — delete the auth user we just created
+          await cred.user.delete();
+          toggleLoading(false);
+          box('reg-error','⏳ ಸ್ಪರ್ಧೆ ಈಗ ಮುಚ್ಚಿದೆ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.','error-box');
+          return;
+        }
+
+        // Step 3: Check duplicate mobile
+        const dup = await db.collection('users').where('mobile','==',mobile).get();
+        if(!dup.empty){
+          await cred.user.delete();
+          toggleLoading(false);
+          box('reg-error','ಈ ಮೊಬೈಲ್ ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದೆ','error-box');
+          return;
+        }
+
+        // Step 4: Save profile
+        await db.collection('users').doc(uid).set({
+          userId, name, mobile, district,
           competitionId:compId, role:'contestant', status:'active',
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+
         toggleLoading(false);
         alert('✅ ನೋಂದಣಿ ಯಶಸ್ವಿ!\n\nUser ID: '+userId+'\nPassword: '+COMMON_PASS+'\n\n⚠️ ಇವುಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ.');
       }catch(err){
         toggleLoading(false);
-        let m=err.message; if(err.code==='auth/email-already-in-use') m='User ID ಘರ್ಷಣೆ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
+        let m=err.message;
+        if(err.code==='auth/email-already-in-use') m='User ID ಘರ್ಷಣೆ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
+        else if(err.code==='permission-denied') m='ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ — Admin ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಿ';
         box('reg-error','❌ '+m,'error-box');
       }
     });
