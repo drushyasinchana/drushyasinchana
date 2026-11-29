@@ -7,9 +7,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg,#0a2540 0%,#1a5276 40%,#2980b9 100%); min-height:100vh; color:#fff; }
-    .logo-glow { filter: drop-shadow(0 0 18px rgba(93,173,226,.6)); }
-    .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85)); border:2px solid #f39c12; box-shadow:0 8px 28px rgba(243,156,18,.18); }
+    body { font-family:'Noto Sans Kannada',sans-serif; background:linear-gradient(180deg,#0a2540,#1a5276 40%,#2980b9); min-height:100vh; color:#fff; }
+    .logo-glow { filter:drop-shadow(0 0 18px rgba(93,173,226,.6)); }
+    .blue-card { background:linear-gradient(135deg,rgba(26,82,118,.85),rgba(41,128,185,.85)); border:2px solid #f39c12; }
     .btn-orange { background:linear-gradient(135deg,#e67e22,#f39c12); color:#0a2540; font-weight:700; transition:all .25s; }
     .btn-orange:hover { transform:translateY(-2px); }
     .fade-in { animation:fadeIn .45s ease; }
@@ -20,7 +20,6 @@
     input:focus,select:focus,textarea:focus { outline:none; border-color:#f39c12; }
     select option { background:#0a2540; color:#fff; }
     .error-box { background:#dc2626; padding:12px; border-radius:8px; margin-bottom:12px; }
-    .info-box  { background:#1e40af; padding:12px; border-radius:8px; margin-bottom:12px; }
     .hidden { display:none !important; }
     .lbl { color:#f39c12; font-size:.85rem; font-weight:700; margin-bottom:4px; display:block; }
     .hint { color:#93c5fd; font-size:.75rem; margin-top:2px; }
@@ -48,15 +47,15 @@
       </div>
     </div>
 
-    <!-- REGISTER -->
+    <!-- REGISTER (NO initials field) -->
     <div id="register-view" class="hidden fade-in space-y-4">
       <h2 class="text-2xl font-bold text-orange-400 text-center">ಹೊಸ ನೋಂದಣಿ</h2>
       <div id="reg-error" class="hidden error-box"></div>
       <form id="register-form" class="blue-card rounded-2xl p-5 space-y-4">
         <div>
-          <label class="lbl">👤 ಪೂರ್ಣ ಹೆಸರು (ಕೊನೆಯಲ್ಲಿ ಅಕ್ಷರಗಳು ಸೇರಿಸಿ)</label>
+          <label class="lbl">👤 ಪೂರ್ಣ ಹೆಸರು</label>
           <input type="text" id="reg-name" placeholder="ಉದಾ: Venkatesh Murthy VM" required>
-          <p class="hint">💡 ಹೆಸರು ಬರೆದ ನಂತರ ಕೊನೆಯಲ್ಲಿ ನಿಮ್ಮ ಅಕ್ಷರಗಳನ್ನು ಸೇರಿಸಿ (ಉದಾ: VM, SNV)</p>
+          <p class="hint">💡 ಹೆಸರು ಬರೆದು ಕೊನೆಯಲ್ಲಿ ನಿಮ್ಮ ಅಕ್ಷರಗಳನ್ನು ಸೇರಿಸಿ (ಉದಾ: VM, SNV)</p>
         </div>
         <div>
           <label class="lbl">📱 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
@@ -134,6 +133,7 @@
     const db = firebase.firestore(), auth = firebase.auth();
     const COMMON_PASS = "drushyA@1234";
     const uidToEmail = (u) => u.toLowerCase().trim() + '@drushya.local';
+    let registrationInProgress = false;   // guard against the auth-listener logging us out mid-registration
 
     const DISTRICT_CODES = {"ಬೆಂಗಳೂರು ನಗರ":"BLR","ಮೈಸೂರು":"MYS","ಧಾರವಾಡ":"DHR","ಹಾವೇರಿ":"HAV","ಬೆಳಗಾವಿ":"BEL","ಕಲಬುರಗಿ":"KLB","ಬಳ್ಳಾರಿ":"BAL","ರಾಯಚೂರು":"RYC","ಗದಗ":"GAD","ಚಿಕ್ಕಮಗಳೂರು":"CKM","ಶಿವಮೊಗ್ಗ":"SMG","ತುಮಕೂರು":"TMK","ದಕ್ಷಿಣ ಕನ್ನಡ":"DK","ಉಡುಪಿ":"UDP","ಉತ್ತರ ಕನ್ನಡ":"UK","ಕೊಡಗು":"KDG","ಹಾಸನ":"HAS","ಚಾಮರಾಜನಗರ":"CHM","ಮಂಡ್ಯ":"MND","ಚಿತ್ರದುರ್ಗ":"CTD","ದಾವಣಗೆರೆ":"DVG","ಚಿಕ್ಕಬಳ್ಳಾಪುರ":"CBP","ಕೋಲಾರ":"KLR","ಕೊಪ್ಪಳ":"KPL","ಬಾಗಲಕೋಟೆ":"BAG","ಬೀದರ್":"BID","ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ":"BGR","ರಾಮನಗರ":"RMN","ಯಾದಗಿರಿ":"YDG","ವಿಜಯಪುರ":"VJP","ವಿಜಯನಗರ":"VJN"};
 
@@ -141,32 +141,24 @@
     function toggleLoading(s){ const e=document.getElementById('loading'); if(e) s?e.classList.remove('hidden'):e.classList.add('hidden'); }
     function box(id,msg,cls){ const e=document.getElementById(id); if(e){e.textContent=msg;e.className=cls;e.classList.remove('hidden');} }
 
-    // Build UserID: Drushya + 1st&3rd letter of name + 1st&5th&9th digit of mobile
+    // UserID = Drushya + 1st&3rd letter of name + 1st&5th&9th digit of mobile  (NO Firestore read)
     function buildBaseId(name, mobile){
       const letters = name.replace(/\s+/g,'').toUpperCase();
       const L1 = letters[0]||'X', L3 = letters[2]||letters[letters.length-1]||'X';
       const M1 = mobile[0]||'0', M5 = mobile[4]||'0', M9 = mobile[8]||'0';
       return 'Drushya'+L1+L3+M1+M5+M9;
     }
-    async function makeUniqueUserId(base){
-      let candidate = base;
-      for(let i=0;i<40;i++){
-        const snap = await db.collection('users').where('userId','==',candidate).get();
-        if(snap.empty) return candidate;
-        candidate = base + Math.floor(10+Math.random()*90);
-      }
-      return base + Date.now().toString().slice(-3);
-    }
 
     auth.onAuthStateChanged(async (user)=>{
-      if(user){
+      if (registrationInProgress) return;            // let the submit handler finish
+      if (user) {
         const d = await db.collection('users').doc(user.uid).get();
-        if(d.exists){ const u=d.data(); if(u.role&&u.role!=='contestant'){location.href='manage.html';return;} loadDashboard(user.uid,u); }
+        if (d.exists) { const u=d.data(); if (u.role && u.role!=='contestant'){ location.href='manage.html'; return; } loadDashboard(user.uid,u); }
         else auth.signOut();
       } else showView('home-view');
     });
 
-    // REGISTER — Fixed: read settings AFTER auth creation to avoid permission error
+    // REGISTER — sign-in FIRST, then read (works with your open rules, unchanged)
     document.getElementById('register-form').addEventListener('submit', async (e)=>{
       e.preventDefault();
       document.getElementById('reg-error').classList.add('hidden');
@@ -177,48 +169,56 @@
       if(name.length<3){ box('reg-error','ಹೆಸರು ತುಂಬಾ ಚಿಕ್ಕದಾಗಿದೆ','error-box'); return; }
 
       toggleLoading(true);
+      registrationInProgress = true;
+      let cred=null;
       try{
-        // Step 1: Create auth user FIRST (so we're signed in)
-        const userId = await makeUniqueUserId(buildBaseId(name,mobile));
-        const cred = await auth.createUserWithEmailAndPassword(uidToEmail(userId), COMMON_PASS);
+        // 1) create auth user with a generated id; retry with suffix on collision (no pre-signin reads)
+        let candidate = buildBaseId(name,mobile);
+        for(let i=0;i<30;i++){
+          try { cred = await auth.createUserWithEmailAndPassword(uidToEmail(candidate), COMMON_PASS); break; }
+          catch(err){
+            if(err.code==='auth/email-already-in-use'){ candidate = buildBaseId(name,mobile)+Math.floor(10+Math.random()*90); continue; }
+            throw err;
+          }
+        }
+        if(!cred){ throw new Error('could not generate unique id'); }
         const uid = cred.user.uid;
+        const userId = candidate;
 
-        // Step 2: NOW read settings (we're signed in, so rules allow it)
+        // 2) NOW signed-in -> reads allowed
         const s = await db.collection('settings').doc('competition').get();
         const isOpen = s.exists ? s.data().isOpen : true;
         const compId = s.exists ? (s.data().activeCompetitionId||'COMP-2024-01') : 'COMP-2024-01';
 
-        if(!isOpen){
-          // Competition closed — delete the auth user we just created
-          await cred.user.delete();
-          toggleLoading(false);
-          box('reg-error','⏳ ಸ್ಪರ್ಧೆ ಈಗ ಮುಚ್ಚಿದೆ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.','error-box');
-          return;
-        }
-
-        // Step 3: Check duplicate mobile
         const dup = await db.collection('users').where('mobile','==',mobile).get();
-        if(!dup.empty){
+
+        if(!isOpen || !dup.empty){
+          // rollback: delete the just-created auth user, sign out
+          registrationInProgress = false;
           await cred.user.delete();
+          await auth.signOut();
           toggleLoading(false);
-          box('reg-error','ಈ ಮೊಬೈಲ್ ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದೆ','error-box');
+          box('reg-error', !isOpen ? '⏳ ಸ್ಪರ್ಧೆ ಈಗ ಮುಚ್ಚಿದೆ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.' : 'ಈ ಮೊಬೈಲ್ ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದೆ', 'error-box');
           return;
         }
 
-        // Step 4: Save profile
+        // 3) write profile
         await db.collection('users').doc(uid).set({
           userId, name, mobile, district,
           competitionId:compId, role:'contestant', status:'active',
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
 
+        registrationInProgress = false;
         toggleLoading(false);
         alert('✅ ನೋಂದಣಿ ಯಶಸ್ವಿ!\n\nUser ID: '+userId+'\nPassword: '+COMMON_PASS+'\n\n⚠️ ಇವುಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ.');
+        loadDashboard(uid, {userId,name,mobile,district,competitionId:compId,role:'contestant'});
       }catch(err){
+        registrationInProgress = false;
         toggleLoading(false);
+        try{ if(cred && cred.user){ await cred.user.delete(); await auth.signOut(); } }catch(_){}
         let m=err.message;
         if(err.code==='auth/email-already-in-use') m='User ID ಘರ್ಷಣೆ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
-        else if(err.code==='permission-denied') m='ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ — Admin ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಿ';
         box('reg-error','❌ '+m,'error-box');
       }
     });
