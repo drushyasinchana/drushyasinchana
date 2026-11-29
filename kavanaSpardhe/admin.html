@@ -1,208 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel - DrushyaSinchana</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body{font-family:'Noto Sans Kannada',sans-serif;background:linear-gradient(180deg,#0a2540,#1a5276 40%,#2980b9);min-height:100vh;color:#fff;}
-    .blue-card{background:linear-gradient(135deg,rgba(26,82,118,.9),rgba(41,128,185,.9));border:2px solid #f39c12;}
-    .btn-orange{background:linear-gradient(135deg,#e67e22,#f39c12);color:#0a2540;font-weight:700;}
-    .btn-red{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;font-weight:700;}
-    .btn-green{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;font-weight:700;}
-    .btn-indigo{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;font-weight:700;}
-    .fade-in{animation:fadeIn .4s ease;}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-    input{background:rgba(10,37,64,.6);border:2px solid #5dade2;color:#fff;border-radius:10px;padding:12px;width:100%;box-sizing:border-box;}
-    input:focus{outline:none;border-color:#f39c12;}
-    .status-ok{color:#2ecc71}.status-missing{color:#e74c3c}
-    .error-box{background:#dc2626;color:#fff;padding:10px;border-radius:8px;margin:10px 0;}
-    .success-box{background:#16a34a;color:#fff;padding:10px;border-radius:8px;margin:10px 0;}
-    .hidden{display:none!important;}
-    .lbl{color:#f39c12;font-size:.85rem;font-weight:700;margin-bottom:4px;display:block;}
-    .cred{font-family:monospace;background:rgba(10,37,64,.7);padding:8px;border-radius:6px;margin:4px 0;}
-  </style>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        input { background: #0f172a; border: 1px solid #475569; color: white; padding: 8px; border-radius: 4px; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+        button { background: #f59e0b; color: black; font-weight: bold; padding: 10px; border-radius: 4px; border: none; cursor: pointer; width: 100%; }
+        .hidden { display: none; }
+    </style>
 </head>
-<body>
-  <div class="max-w-md mx-auto min-h-screen px-4 py-6">
-    <div class="text-center mb-6"><img src="logo.png" class="w-24 h-24 mx-auto object-contain"><h1 class="text-2xl font-bold text-orange-400 mt-2">🔐 Admin Panel</h1><p class="text-blue-200 text-sm">Organizer Access Only</p></div>
+<body class="p-4 max-w-md mx-auto">
 
-    <!-- LOGIN -->
-    <div id="admin-login" class="fade-in blue-card rounded-2xl p-5 space-y-4">
-      <div id="admin-error" class="hidden error-box"></div>
-      <div><label class="lbl">🆔 Email OR User ID</label><input type="text" id="admin-userid" placeholder="ADMIN001"></div>
-      <div><label class="lbl">🔒 Password</label><input type="password" id="admin-password" value="drushyA@1234"></div>
-      <button onclick="adminLogin()" class="btn-orange w-full py-3 rounded-xl">Unlock</button>
-      <a href="index.html" class="block text-center text-blue-200 underline text-sm">← Back to Home</a>
+    <!-- Login View -->
+    <div id="login-view" class="card">
+        <h2 class="text-xl font-bold mb-4 text-orange-400">Admin Login</h2>
+        <div id="error-msg" class="text-red-500 text-sm mb-2 hidden"></div>
+        <input type="text" id="login-id" placeholder="User ID (e.g. ADMIN001)">
+        <input type="password" id="login-pass" placeholder="Password">
+        <button onclick="doLogin()">Login</button>
+        <p class="text-xs text-gray-500 mt-2 text-center">Default: ADMIN001 / drushyA@1234</p>
     </div>
 
-    <!-- PANEL -->
-    <div id="admin-panel" class="hidden fade-in space-y-4">
-
-      <!-- STATS -->
-      <div class="blue-card rounded-2xl p-5"><h3 class="text-orange-400 font-bold mb-3">📊 Database Status</h3>
-        <div class="space-y-2 text-sm">
-          <div class="flex justify-between"><span>📁 competitions</span><span id="stat-comps" class="status-missing">—</span></div>
-          <div class="flex justify-between"><span>👥 users</span><span id="stat-users" class="status-missing">—</span></div>
-          <div class="flex justify-between"><span>📝 entries</span><span id="stat-entries" class="status-missing">—</span></div>
-          <div class="flex justify-between"><span>🟢 Open Comp</span><span id="stat-open" class="text-white">—</span></div>
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="hidden">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold text-orange-400">Dashboard</h2>
+            <button onclick="doLogout()" class="w-auto bg-red-600 text-white px-3 py-1 text-sm">Logout</button>
         </div>
-      </div>
 
-      <!-- INITIALIZE -->
-      <div class="blue-card rounded-2xl p-5 space-y-3">
-        <h3 class="text-orange-400 font-bold">⚙️ First-Time Setup</h3>
-        <p class="text-xs text-blue-200">Creates competition + 4 staff accounts (Admin, Organizer, Evaluator, Judge)</p>
-        <div id="init-msg" class="hidden"></div>
-        <div><label class="lbl">Competition ID</label><input type="text" id="init-compid" placeholder="COMP-2026-01" value="COMP-2026-01"></div>
-        <div><label class="lbl">Competition Title</label><input type="text" id="init-title" placeholder="ರಾಜ್ಯ ಮಟ್ಟದ ಕವನ ಸ್ಪರ್ಧೆ 2026" value="ರಾಜ್ಯ ಮಟ್ಟದ ಕವನ ಸ್ಪರ್ಧೆ 2026"></div>
-        <button onclick="initializeAll()" id="init-btn" class="btn-green w-full py-3 rounded-xl">🚀 Run Initialization</button>
-        <div id="cred-box" class="hidden text-xs"></div>
-      </div>
+        <div class="card">
+            <h3 class="font-bold mb-2">Competition Status</h3>
+            <div id="comp-status" class="text-sm text-gray-300">Loading...</div>
+            <button onclick="toggleComp()" class="mt-2 bg-blue-600 text-white">Toggle Open/Close</button>
+        </div>
 
-      <!-- COMPETITIONS LIST -->
-      <div class="blue-card rounded-2xl p-5">
-        <h3 class="text-orange-400 font-bold mb-3">🗂️ Competitions</h3>
-        <div id="comp-list" class="space-y-2"></div>
-        <button onclick="addCompetition()" class="btn-indigo w-full py-2 rounded-lg text-sm mt-3">➕ Add Competition</button>
-      </div>
-
-      <!-- PASSWORD RESET -->
-      <div class="blue-card rounded-2xl p-5 space-y-3">
-        <h3 class="text-orange-400 font-bold">🔑 Reset Password</h3>
-        <div id="reset-msg" class="hidden"></div>
-        <div><label class="lbl">User ID</label><input type="text" id="reset-userid" placeholder="ADMIN001"></div>
-        <div><label class="lbl">New Password (blank = common)</label><input type="text" id="reset-newpass" placeholder="drushyA@1234"></div>
-        <button onclick="resetUserPassword()" class="btn-red w-full py-2 rounded-lg text-sm">🔁 Reset</button>
-      </div>
-
-      <div class="space-y-3">
-        <a href="manage.html" class="block text-center bg-indigo-600 text-white font-bold py-3 rounded-xl">👥 Manage Panel →</a>
-        <button onclick="adminLogout()" class="w-full py-2 text-red-400 border border-red-400 rounded-xl text-sm">Logout</button>
-      </div>
-      <div class="blue-card rounded-2xl p-4"><h3 class="text-orange-400 font-bold text-sm mb-2">📝 Log</h3><div id="log-box" class="text-xs text-blue-200 space-y-1 max-h-40 overflow-y-auto font-mono"></div></div>
+        <div class="card">
+            <h3 class="font-bold mb-2">Stats</h3>
+            <div id="stats" class="text-sm text-gray-300">Loading...</div>
+        </div>
     </div>
-  </div>
 
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-  <script>
-    const firebaseConfig={apiKey:"AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",authDomain:"drushyasinchana-7dd80.firebaseapp.com",projectId:"drushyasinchana-7dd80",storageBucket:"drushyasinchana-7dd80.firebasestorage.app",messagingSenderId:"1067835046050",appId:"1:1067835046050:web:31423b7cf955dcdcdf7ffb"};
-    firebase.initializeApp(firebaseConfig);
-    const db=firebase.firestore(),auth=firebase.auth();
-    const COMMON_PASS="drushyA@1234";
-    const uidToEmail=u=>u.toLowerCase().trim()+'@drushya.local';
-    let initializing=false;
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
+            authDomain: "drushyasinchana-7dd80.firebaseapp.com",
+            projectId: "drushyasinchana-7dd80",
+            storageBucket: "drushyasinchana-7dd80.firebasestorage.app",
+            messagingSenderId: "1067835046050",
+            appId: "1:1067835046050:web:31423b7cf955dcdcdf7ffb"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
 
-    firebase.initializeApp(firebaseConfig,'ResetApp');
-    const resetAuth=firebase.app('ResetApp').auth();
+        // Check login state
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                // Look for user in 'users' collection
+                const doc = await db.collection('users').doc('ADMIN001').get(); // Simplified for admin
+                // In a real app, you'd query by authUid, but for admin panel, we know it's ADMIN001
+                
+                // Better check: find any user with this authUid
+                const snap = await db.collection('users').where('authUid', '==', user.uid).get();
+                
+                if (!snap.empty && snap.docs[0].data().role === 'organizer') {
+                    document.getElementById('login-view').classList.add('hidden');
+                    document.getElementById('dashboard-view').classList.remove('hidden');
+                    loadStats();
+                } else {
+                    showError("No organizer profile found. Run setup.html first.");
+                    auth.signOut();
+                }
+            } else {
+                document.getElementById('login-view').classList.remove('hidden');
+                document.getElementById('dashboard-view').classList.add('hidden');
+            }
+        });
 
-    const STAFF=[
-      {userId:'ADMIN001',name:'System Administrator',role:'organizer'},
-      {userId:'ORG001',name:'Competition Organizer',role:'organizer'},
-      {userId:'EVAL001',name:'Evaluator One',role:'evaluator'},
-      {userId:'JUDGE001',name:'Judge One',role:'judge'}
-    ];
-
-    function log(m){const b=document.getElementById('log-box');b.innerHTML='<div>['+new Date().toLocaleTimeString()+'] '+m+'</div>'+b.innerHTML;}
-    function err(m){const e=document.getElementById('admin-error');e.textContent='❌ '+m;e.classList.remove('hidden');}
-    function initMsg(m,ok){const e=document.getElementById('init-msg');e.textContent=m;e.className=ok?'success-box':'error-box';e.classList.remove('hidden');}
-    function resetMsg(m,ok){const e=document.getElementById('reset-msg');e.textContent=m;e.className=ok?'success-box':'error-box';e.classList.remove('hidden');}
-
-    window.adminLogin=async function(){
-      const input=document.getElementById('admin-userid').value.trim();
-      const pw=document.getElementById('admin-password').value;
-      if(!input||!pw){err('Enter credentials');return;}
-      const email=input.includes('@')?input.toLowerCase():uidToEmail(input);
-      try{await auth.signInWithEmailAndPassword(email,pw);}
-      catch(e){err('Invalid — run Initialize first');}
-    };
-    window.adminLogout=()=>auth.signOut().then(()=>location.reload());
-
-    auth.onAuthStateChanged(async user=>{
-      if(initializing)return;
-      if(!user){document.getElementById('admin-login').classList.remove('hidden');document.getElementById('admin-panel').classList.add('hidden');return;}
-      const p=await db.collection('users').where('authUid','==',user.uid).limit(1).get();
-      if(p.empty||p.docs[0].data().role!=='organizer'){err('No organizer profile');auth.signOut();return;}
-      document.getElementById('admin-login').classList.add('hidden');
-      document.getElementById('admin-panel').classList.remove('hidden');
-      log('Admin: '+p.docs[0].data().userId);
-      loadStats();loadCompetitions();
-    });
-
-    function loadStats(){
-      db.collection('competitions').get().then(s=>{const e=document.getElementById('stat-comps');e.textContent=s.size+' comps';e.className='status-ok';const o=s.docs.find(d=>d.data().isOpen);document.getElementById('stat-open').textContent=o?o.id:'none';}).catch(e=>document.getElementById('stat-comps').textContent='⚠️ '+e.code);
-      db.collection('users').get().then(s=>{const e=document.getElementById('stat-users');e.textContent=s.size+' docs';e.className='status-ok';}).catch(e=>document.getElementById('stat-users').textContent='⚠️ '+e.code);
-      db.collection('entries').get().then(s=>{const e=document.getElementById('stat-entries');e.textContent=s.size+' docs';e.className='status-ok';}).catch(e=>document.getElementById('stat-entries').textContent='⚠️ '+e.code);
-    }
-
-    async function ensureAuth(userId){
-      const email=uidToEmail(userId);
-      try{const c=await auth.createUserWithEmailAndPassword(email,COMMON_PASS);return c.user.uid;}
-      catch(e){if(e.code==='auth/email-already-in-use'){const c=await auth.signInWithEmailAndPassword(email,COMMON_PASS);return c.user.uid;}throw e;}
-    }
-
-    window.initializeAll=async function(){
-      const compId=document.getElementById('init-compid').value.trim();
-      const title=document.getElementById('init-title').value.trim()||'Kavana Spardhe';
-      if(!compId){initMsg('Enter Competition ID',false);return;}
-      const btn=document.getElementById('init-btn');btn.disabled=true;btn.textContent='Working...';
-      initializing=true;
-      try{
-        const adminUid=await ensureAuth('ADMIN001');
-        await db.collection('competitions').doc(compId).set({competitionId:compId,title,isOpen:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-        log('✅ competition '+compId);
-
-        for(const s of STAFF){
-          const uid=await ensureAuth(s.userId);
-          await db.collection('users').doc(s.userId).set({
-            userId:s.userId,authUid:uid,name:s.name,mobile:'0000000000',district:'HQ',
-            role:s.role,competitionId:compId,status:'active',
-            createdAt:firebase.firestore.FieldValue.serverTimestamp()
-          },{merge:true});
-          log('✅ '+s.userId+' ('+s.role+')');
+        function doLogin() {
+            const id = document.getElementById('login-id').value;
+            const pass = document.getElementById('login-pass').value;
+            // For simplicity, we assume admin is always admin001@drushya.local
+            // If you want dynamic login, you'd query DB for the email first.
+            const email = id.toLowerCase() + '@drushya.local'; 
+            
+            auth.signInWithEmailAndPassword(email, pass).catch(e => {
+                showError("Login failed: " + e.message);
+            });
         }
 
-        await auth.signInWithEmailAndPassword(uidToEmail('ADMIN001'),COMMON_PASS);
-        initializing=false;btn.disabled=false;btn.textContent='🚀 Run Initialization';
-        initMsg('✅ Done! Staff logins below.',true);
-        document.getElementById('cred-box').classList.remove('hidden');
-        document.getElementById('cred-box').innerHTML='<p class="text-orange-300 font-bold mb-1">🔑 Password: '+COMMON_PASS+'</p>'+
-          STAFF.map(s=>'<div class="cred">'+s.userId+' → '+s.role+'</div>').join('');
-        loadStats();loadCompetitions();
-      }catch(e){
-        initializing=false;btn.disabled=false;btn.textContent='🚀 Run Initialization';
-        initMsg('❌ '+e.code+' : '+e.message,false);log('Init error: '+e.message);
-      }
-    };
+        function doLogout() { auth.signOut(); }
 
-    function loadCompetitions(){
-      db.collection('competitions').orderBy('createdAt','desc').get().then(s=>{
-        const c=document.getElementById('comp-list');c.innerHTML='';
-        if(s.empty){c.innerHTML='<p class="text-blue-200 text-sm">None yet.</p>';return;}
-        s.forEach(d=>{
-          const x=d.data();
-          const row=document.createElement('div');row.className='comp-row';
-          row.style.cssText='background:rgba(10,37,64,.5);border-left:4px solid #f39c12;padding:12px;border-radius:8px;margin-bottom:8px;';
-          row.innerHTML='<div class="flex justify-between items-center mb-2"><span class="font-mono font-bold text-orange-400">'+d.id+'</span><span class="text-xs px-2 py-1 rounded '+(x.isOpen?'bg-green-700':'bg-red-700')+'">'+(x.isOpen?'OPEN':'CLOSED')+'</span></div>'+
-            '<input type="text" data-id="'+d.id+'" class="title-in mb-2 text-sm" value="'+(x.title||'')+'">'+
-            '<div class="flex space-x-2"><button onclick="toggleComp(\''+d.id+'\')" class="btn-orange flex-1 py-1 rounded text-xs">🔄 Toggle</button><button onclick="saveTitle(\''+d.id+'\')" class="btn-indigo flex-1 py-1 rounded text-xs">💾 Save</button></div>';
-          c.appendChild(row);
-        });
-      }).catch(e=>{document.getElementById('comp-list').innerHTML='<p class="text-red-400 text-sm">⚠️ '+e.code+'</p>';});
-    }
+        function showError(msg) {
+            const el = document.getElementById('error-msg');
+            el.innerText = msg;
+            el.classList.remove('hidden');
+        }
 
-    window.toggleComp=function(id){db.collection('competitions').doc(id).get().then(d=>db.collection('competitions').doc(id).update({isOpen:!d.data().isOpen})).then(()=>{loadCompetitions();loadStats();log('Toggled '+id);}).catch(e=>initMsg('❌ '+e.message,false));};
-    window.saveTitle=function(id){const inp=document.querySelector('.title-in[data-id="'+id+'"]');db.collection('competitions').doc(id).update({title:inp.value}).then(()=>{log('Title saved '+id);initMsg('✅ Saved',true);}).catch(e=>initMsg('❌ '+e.message,false));};
-    window.addCompetition=function(){const id=prompt('Competition ID:','COMP-2026-02');if(!id)return;const t=prompt('Title:','New Spardhe')||'New';db.collection('competitions').doc(id).set({competitionId:id,title:t,isOpen:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{loadCompetitions();loadStats();log('Added '+id);});};
+        async function loadStats() {
+            const compSnap = await db.collection('competitions').limit(1).get();
+            let compInfo = "No competition found.";
+            if (!compSnap.empty) {
+                const d = compSnap.docs[0].data();
+                compInfo = `ID: ${compSnap.docs[0].id} | Open: ${d.isOpen ? 'YES' : 'NO'}`;
+            }
+            document.getElementById('comp-status').innerText = compInfo;
 
-    window.resetUserPassword=async function(){
-      const t=document.getElementById('reset-userid').value.trim();const np=document.getElementById('reset-newpass').value.trim()||COMMON_PASS;
-      if(!t){resetMsg('Enter User ID',false);return;}
-      try{await resetAuth.signInWithEmailAndPassword(uidToEmail(t),COMMON_PASS);await resetAuth.currentUser.updatePassword(np);await resetAuth.signOut();resetMsg('✅ Reset '+t,true);log('Reset '+t);}
-      catch(e){resetMsg('❌ '+e.code,false);}
-    };
-  </script>
+            const userCount = (await db.collection('users').get()).size;
+            const entryCount = (await db.collection('entries').get()).size;
+            document.getElementById('stats').innerText = `Users: ${userCount} | Entries: ${entryCount}`;
+        }
+
+        async function toggleComp() {
+            const snap = await db.collection('competitions').limit(1).get();
+            if (!snap.empty) {
+                const ref = snap.docs[0].ref;
+                const current = snap.docs[0].data().isOpen;
+                await ref.update({ isOpen: !current });
+                loadStats();
+            }
+        }
+    </script>
 </body>
 </html>
