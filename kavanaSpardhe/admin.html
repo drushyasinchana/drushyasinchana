@@ -1,70 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel - DrushyaSinchana</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540 0%, #1a5276 40%, #2980b9 100%); min-height: 100vh; color: white; }
-    .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.9) 0%, rgba(41,128,185,.9) 100%); border: 2px solid #f39c12; }
-    .btn-orange { background: linear-gradient(135deg,#e67e22,#f39c12); color:#0a2540; font-weight:700; }
-    .btn-red { background: linear-gradient(135deg,#c0392b,#e74c3c); color:white; font-weight:700; }
-    .btn-green { background: linear-gradient(135deg,#27ae60,#2ecc71); color:white; font-weight:700; }
-    .fade-in { animation: fadeIn .4s ease; }
-    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
-    input { background: rgba(10,37,64,.6); border:2px solid #5dade2; color:white; border-radius:10px; padding:12px; width:100%; box-sizing:border-box; }
-    input:focus { outline:none; border-color:#f39c12; }
-    .status-ok{color:#2ecc71} .status-missing{color:#e74c3c}
-    .error-box{background:#dc2626;color:white;padding:10px;border-radius:8px;margin:10px 0}
+    body{font-family:'Noto Sans Kannada',sans-serif;background:linear-gradient(180deg,#0a2540,#1a5276 40%,#2980b9);min-height:100vh;color:#fff;}
+    .blue-card{background:linear-gradient(135deg,rgba(26,82,118,.9),rgba(41,128,185,.9));border:2px solid #f39c12;}
+    .btn-orange{background:linear-gradient(135deg,#e67e22,#f39c12);color:#0a2540;font-weight:700;}
+    .btn-red{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;font-weight:700;}
+    .btn-green{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;font-weight:700;}
+    .btn-indigo{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;font-weight:700;}
+    .fade-in{animation:fadeIn .4s ease;}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    input{background:rgba(10,37,64,.6);border:2px solid #5dade2;color:#fff;border-radius:10px;padding:12px;width:100%;box-sizing:border-box;}
+    input:focus{outline:none;border-color:#f39c12;}
+    .status-ok{color:#2ecc71}.status-missing{color:#e74c3c}
+    .error-box{background:#dc2626;color:#fff;padding:10px;border-radius:8px;margin:10px 0}
+    .success-box{background:#16a34a;color:#fff;padding:10px;border-radius:8px;margin:10px 0}
     .hidden{display:none!important}
+    .lbl{color:#f39c12;font-size:.85rem;font-weight:700;margin-bottom:4px;display:block;}
   </style>
 </head>
 <body>
   <div class="max-w-md mx-auto min-h-screen px-4 py-6">
-    <div class="text-center mb-6">
-      <img src="logo.png" class="w-24 h-24 mx-auto object-contain">
-      <h1 class="text-2xl font-bold text-orange-400 mt-2">🔐 Admin Panel</h1>
-      <p class="text-blue-200 text-sm">Organizer Access Only</p>
-    </div>
+    <div class="text-center mb-6"><img src="logo.png" class="w-24 h-24 mx-auto object-contain"><h1 class="text-2xl font-bold text-orange-400 mt-2">🔐 Admin Panel</h1><p class="text-blue-200 text-sm">Organizer Access Only</p></div>
 
     <div id="admin-login" class="fade-in blue-card rounded-2xl p-5 space-y-4">
       <div id="admin-error" class="hidden error-box"></div>
-      <div>
-        <label class="text-orange-300 text-sm font-bold">🆔 Email OR User ID</label>
-        <input type="text" id="admin-userid" placeholder="subramany.vmurthy@gmail.com">
-      </div>
-      <div>
-        <label class="text-orange-300 text-sm font-bold">🔒 Password</label>
-        <input type="password" id="admin-password">
-      </div>
+      <div><label class="lbl">🆔 Email OR User ID</label><input type="text" id="admin-userid" placeholder="subramany.vmurthy@gmail.com"></div>
+      <div><label class="lbl">🔒 Password</label><input type="password" id="admin-password"></div>
       <button onclick="adminLogin()" class="btn-orange w-full py-3 rounded-xl">Unlock</button>
       <a href="index.html" class="block text-center text-blue-200 underline text-sm">← Back to Home</a>
     </div>
 
     <div id="admin-panel" class="hidden fade-in space-y-4">
-      <div class="blue-card rounded-2xl p-5">
-        <h3 class="text-orange-400 font-bold mb-3">📊 Database Status</h3>
+      <!-- STATUS -->
+      <div class="blue-card rounded-2xl p-5"><h3 class="text-orange-400 font-bold mb-3">📊 Database Status</h3>
         <div class="space-y-2 text-sm">
           <div class="flex justify-between"><span>📁 users</span><span id="stat-users" class="status-missing">—</span></div>
           <div class="flex justify-between"><span>📁 entries</span><span id="stat-entries" class="status-missing">—</span></div>
           <div class="flex justify-between"><span>📁 settings/competition</span><span id="stat-settings" class="status-missing">—</span></div>
-          <div class="flex justify-between"><span>🔓 Competition</span><span id="stat-status" class="status-missing">—</span></div>
-          <div class="flex justify-between"><span>🔢 Next User ID</span><span id="stat-nextid" class="text-white">—</span></div>
+          <div class="flex justify-between"><span>🆔 Active Competition</span><span id="stat-compid" class="text-white">—</span></div>
+          <div class="flex justify-between"><span>🔓 Status</span><span id="stat-status" class="status-missing">—</span></div>
         </div>
       </div>
-      <div class="space-y-3">
+
+      <!-- COMPETITION CONTROL -->
+      <div class="blue-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-orange-400 font-bold">🎛️ Competition Control</h3>
+        <div id="comp-msg" class="hidden"></div>
+        <div><label class="lbl">Competition ID</label><input type="text" id="comp-id-input" placeholder="COMP-2024-01"></div>
+        <button onclick="saveCompId()" class="btn-indigo w-full py-2 rounded-lg text-sm">💾 Save Competition ID</button>
+        <button onclick="toggleCompetition()" class="btn-orange w-full py-3 rounded-xl">🔄 Toggle Open / Close</button>
         <button onclick="initializeDB()" class="btn-green w-full py-3 rounded-xl">⚙️ Initialize / Fix Database</button>
-        <button onclick="toggleCompetition()" class="btn-orange w-full py-3 rounded-xl">🔄 Toggle Competition Open/Close</button>
-        <button onclick="resetCounter()" class="btn-red w-full py-3 rounded-xl">🔢 Reset User ID Counter</button>
+      </div>
+
+      <!-- PASSWORD RESET -->
+      <div class="blue-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-orange-400 font-bold">🔑 Reset User Password</h3>
+        <div id="reset-msg" class="hidden"></div>
+        <p class="text-xs text-blue-200">Works because all users share the common password. Enter the user's User ID.</p>
+        <div><label class="lbl">Target User ID</label><input type="text" id="reset-userid" placeholder="DrushyaVn951"></div>
+        <div><label class="lbl">New Password (blank = common)</label><input type="text" id="reset-newpass" placeholder="drushyA@1234"></div>
+        <button onclick="resetUserPassword()" class="btn-red w-full py-2 rounded-lg text-sm">🔁 Reset Password</button>
+      </div>
+
+      <div class="space-y-3">
         <a href="manage.html" class="block text-center bg-indigo-600 text-white font-bold py-3 rounded-xl">👥 Manage Panel →</a>
         <button onclick="adminLogout()" class="w-full py-2 text-red-400 border border-red-400 rounded-xl text-sm">Logout</button>
       </div>
-      <div class="blue-card rounded-2xl p-4">
-        <h3 class="text-orange-400 font-bold text-sm mb-2">📝 Activity Log</h3>
-        <div id="log-box" class="text-xs text-blue-200 space-y-1 max-h-40 overflow-y-auto font-mono"></div>
-      </div>
+      <div class="blue-card rounded-2xl p-4"><h3 class="text-orange-400 font-bold text-sm mb-2">📝 Activity Log</h3><div id="log-box" class="text-xs text-blue-200 space-y-1 max-h-40 overflow-y-auto font-mono"></div></div>
     </div>
   </div>
 
@@ -72,93 +78,83 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
-      authDomain: "drushyasinchana-7dd80.firebaseapp.com",
-      projectId: "drushyasinchana-7dd80",
-      storageBucket: "drushyasinchana-7dd80.firebasestorage.app",
-      messagingSenderId: "1067835046050",
-      appId: "1:1067835046050:web:31423b7cf955dcdcdf7ffb"
-    };
+    const firebaseConfig = { apiKey:"AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU", authDomain:"drushyasinchana-7dd80.firebaseapp.com", projectId:"drushyasinchana-7dd80", storageBucket:"drushyasinchana-7dd80.firebasestorage.app", messagingSenderId:"1067835046050", appId:"1:1067835046050:web:31423b7cf955dcdcdf7ffb" };
     firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-    const auth = firebase.auth();
-    const uidToEmail = (u) => u.toLowerCase().trim() + '@drushya.local';
+    const db = firebase.firestore(), auth = firebase.auth();
+    const COMMON_PASS = "drushyA@1234";
+    const uidToEmail = (u)=>u.toLowerCase().trim()+'@drushya.local';
+    // SECOND app = separate session so we never log the admin out
+    firebase.initializeApp(firebaseConfig,'ResetApp');
+    const resetAuth = firebase.app('ResetApp').auth();
 
     function log(m){const b=document.getElementById('log-box');b.innerHTML='<div>['+new Date().toLocaleTimeString()+'] '+m+'</div>'+b.innerHTML;}
     function err(m){const e=document.getElementById('admin-error');e.textContent='❌ '+m;e.classList.remove('hidden');}
+    function compMsg(m,ok){const e=document.getElementById('comp-msg');e.textContent=m;e.className=ok?'success-box':'error-box';e.classList.remove('hidden');}
+    function resetMsg(m,ok){const e=document.getElementById('reset-msg');e.textContent=m;e.className=ok?'success-box':'error-box';e.classList.remove('hidden');}
 
-    window.adminLogin = async function(){
+    window.adminLogin=async function(){
       const input=document.getElementById('admin-userid').value.trim();
       const pw=document.getElementById('admin-password').value;
-      if(!input||!pw){err('Enter Email/User ID and Password');return;}
-      const email = input.includes('@') ? input.toLowerCase() : uidToEmail(input);
+      if(!input||!pw){err('Enter credentials');return;}
+      const email=input.includes('@')?input.toLowerCase():uidToEmail(input);
       try{ await auth.signInWithEmailAndPassword(email,pw); }
-      catch(e){
-        let msg='Invalid Email/User ID or Password';
-        if(e.code==='auth/user-not-found')msg='No account with that Email/User ID';
-        else if(e.code==='auth/wrong-password')msg='Wrong password';
-        err(msg);
-      }
+      catch(e){ let m='Invalid credentials'; if(e.code==='auth/user-not-found')m='No account'; else if(e.code==='auth/wrong-password')m='Wrong password'; err(m); }
     };
-    window.adminLogout=function(){auth.signOut().then(()=>location.reload());};
+    window.adminLogout=()=>auth.signOut().then(()=>location.reload());
 
-    // ---- TRIPLE-FALLBACK PROFILE LOOKUP ----
-    auth.onAuthStateChanged(async function(user){
+    auth.onAuthStateChanged(async (user)=>{
       if(!user){document.getElementById('admin-login').classList.remove('hidden');document.getElementById('admin-panel').classList.add('hidden');return;}
-      console.log('Logged in UID:',user.uid);
       let profile=null;
-
-      // Try 1: by UID
-      try{ const d=await db.collection('users').doc(user.uid).get(); if(d.exists&&d.data().role==='organizer') profile=d.data(); }catch(e){}
-
-      // Try 2: by userId field (exact + case variants)
-      if(!profile){
-        for(const v of ['ADMIN001','Admin001','admin001']){
-          try{ const s=await db.collection('users').where('userId','==',v).get();
-               if(!s.empty&&s.docs[0].data().role==='organizer'){profile=s.docs[0].data();break;} }catch(e){}
-        }
-      }
-
-      // Try 3: by role (ultimate safety net — finds ANY organizer doc)
-      if(!profile){
-        try{ const s=await db.collection('users').where('role','==','organizer').get();
-             if(!s.empty) profile=s.docs[0].data(); }catch(e){}
-      }
-
-      if(!profile){ err('No organizer profile found. Set a users doc with role:"organizer".'); auth.signOut(); return; }
-
+      try{const d=await db.collection('users').doc(user.uid).get();if(d.exists&&d.data().role==='organizer')profile=d.data();}catch(e){}
+      if(!profile){try{const s=await db.collection('users').where('role','==','organizer').get();if(!s.empty)profile=s.docs[0].data();}catch(e){}}
+      if(!profile){err('No organizer profile. Set role:"organizer" on a users doc.');auth.signOut();return;}
       document.getElementById('admin-login').classList.add('hidden');
       document.getElementById('admin-panel').classList.remove('hidden');
-      log('Admin access granted ('+(profile.userId||'organizer')+')');
+      log('Admin access ('+(profile.userId||'organizer')+')');
       loadStats();
     });
 
     function loadStats(){
-      db.collection('users').get().then(s=>{const e=document.getElementById('stat-users');e.textContent=s.size+' docs';e.className='status-ok';}).catch(e=>{document.getElementById('stat-users').textContent='⚠️ '+e.code;});
-      db.collection('entries').get().then(s=>{const e=document.getElementById('stat-entries');e.textContent=s.size+' docs';e.className='status-ok';}).catch(e=>{document.getElementById('stat-entries').textContent='⚠️ '+e.code;});
+      db.collection('users').get().then(s=>{const e=document.getElementById('stat-users');e.textContent=s.size+' docs';e.className='status-ok';}).catch(e=>document.getElementById('stat-users').textContent='⚠️ '+e.code);
+      db.collection('entries').get().then(s=>{const e=document.getElementById('stat-entries');e.textContent=s.size+' docs';e.className='status-ok';}).catch(e=>document.getElementById('stat-entries').textContent='⚠️ '+e.code);
       db.collection('settings').doc('competition').get().then(d=>{
-        const se=document.getElementById('stat-settings'),st=document.getElementById('stat-status'),ni=document.getElementById('stat-nextid');
-        if(d.exists){const x=d.data();se.textContent='✅ Exists';se.className='status-ok';st.textContent=x.isOpen?'🟢 OPEN':'🔴 CLOSED';st.className=x.isOpen?'status-ok':'status-missing';ni.textContent=parseInt(x.nextUserId)||1;}
-        else{se.textContent='❌ Missing';se.className='status-missing';st.textContent='—';ni.textContent='—';}
-      }).catch(e=>{document.getElementById('stat-settings').textContent='⚠️ '+e.code;});
+        const se=document.getElementById('stat-settings'),ci=document.getElementById('stat-compid'),st=document.getElementById('stat-status'),inp=document.getElementById('comp-id-input');
+        if(d.exists){const x=d.data();se.textContent='✅ Exists';se.className='status-ok';ci.textContent=x.activeCompetitionId||'—';inp.value=x.activeCompetitionId||'';st.textContent=x.isOpen?'🟢 OPEN':'🔴 CLOSED';st.className=x.isOpen?'status-ok':'status-missing';}
+        else{se.textContent='❌ Missing';ci.textContent='—';st.textContent='—';}
+      }).catch(e=>document.getElementById('stat-settings').textContent='⚠️ '+e.code);
     }
 
-    window.initializeDB=function(){
-      const ref=db.collection('settings').doc('competition');
-      ref.get().then(d=>{
-        if(d.exists){const cur=parseInt(d.data().nextUserId)||1;const isOpen=d.data().isOpen!==undefined?d.data().isOpen:true;return ref.update({nextUserId:cur,isOpen:isOpen,fixedAt:firebase.firestore.FieldValue.serverTimestamp()});}
-        return ref.set({isOpen:true,nextUserId:1,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-      }).then(()=>{log('DB initialized/fixed');loadStats();alert('✅ Done!');}).catch(e=>alert('❌ '+e.message));
+    window.saveCompId=function(){
+      const id=document.getElementById('comp-id-input').value.trim();
+      if(!id){compMsg('Enter an ID',false);return;}
+      db.collection('settings').doc('competition').set({activeCompetitionId:id}, {merge:true})
+        .then(()=>{compMsg('✅ Competition ID saved',true);loadStats();log('CompID='+id);})
+        .catch(e=>compMsg('❌ '+e.message,false));
     };
     window.toggleCompetition=function(){
       const ref=db.collection('settings').doc('competition');
-      ref.get().then(d=>{if(!d.exists){alert('Initialize first');return;}return ref.update({isOpen:!d.data().isOpen});}).then(()=>{log('Toggled');loadStats();}).catch(e=>alert('❌ '+e.message));
+      ref.get().then(d=>{if(!d.exists){alert('Initialize first');return;}return ref.update({isOpen:!d.data().isOpen});})
+        .then(()=>{compMsg('✅ Toggled',true);loadStats();log('Toggled');}).catch(e=>compMsg('❌ '+e.message,false));
     };
-    window.resetCounter=function(){
-      const v=prompt('New counter number:','1');if(!v)return;const n=parseInt(v);
-      if(isNaN(n)||n<1){alert('Invalid');return;}
-      db.collection('settings').doc('competition').update({nextUserId:n}).then(()=>{log('Counter='+n);loadStats();}).catch(e=>alert('❌ '+e.message));
+    window.initializeDB=function(){
+      db.collection('settings').doc('competition').set({isOpen:true,activeCompetitionId:'COMP-2024-01'}, {merge:true})
+        .then(()=>{compMsg('✅ Database ready',true);loadStats();log('DB init/fixed');}).catch(e=>compMsg('❌ '+e.message,false));
+    };
+
+    // RESET PASSWORD via second session (admin session untouched)
+    window.resetUserPassword=async function(){
+      const targetId=document.getElementById('reset-userid').value.trim();
+      const newPass=document.getElementById('reset-newpass').value.trim()||COMMON_PASS;
+      if(!targetId){resetMsg('Enter User ID',false);return;}
+      try{
+        await resetAuth.signInWithEmailAndPassword(uidToEmail(targetId), COMMON_PASS); // common pw lets us sign in as them
+        await resetAuth.currentUser.updatePassword(newPass);
+        await resetAuth.signOut();
+        resetMsg('✅ Password reset for '+targetId,true); log('Reset pw '+targetId);
+      }catch(e){
+        let m='Could not reset'; if(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential')m='User not reachable with common password'; else if(e.code==='auth/user-not-found')m='User ID not found';
+        resetMsg('❌ '+m,false);
+      }
     };
   </script>
 </body>
