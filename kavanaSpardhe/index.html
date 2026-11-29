@@ -2,257 +2,112 @@
 <html lang="kn">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ದೃಶ್ಯಸಿಂಚನ - ಕವನ ಸ್ಪರ್ಧೆ</title>
+<title>ದೃಶ್ಯಸಿಂಚನ - ಸ್ಪರ್ಧೆ ನಿಯಮಗಳು</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 body{font-family:'Noto Sans Kannada',sans-serif;background:linear-gradient(180deg,#0a2540,#1a5276 40%,#2980b9);min-height:100vh;color:#fff}
 .logo-glow{filter:drop-shadow(0 0 18px rgba(93,173,226,.6))}
 .blue-card{background:linear-gradient(135deg,rgba(26,82,118,.85),rgba(41,128,185,.85));border:2px solid #f39c12}
-.btn-orange{background:linear-gradient(135deg,#e67e22,#f39c12);color:#0a2540;font-weight:700;transition:all .25s}
-.btn-orange:hover{transform:translateY(-2px)}
 .fade-in{animation:fadeIn .45s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .qr-frame{background:#fff;padding:12px;border-radius:16px;border:3px solid #f39c12}
-input,select,textarea{background:rgba(10,37,64,.6);border:2px solid #5dade2;color:#fff;border-radius:10px;padding:12px;width:100%;box-sizing:border-box}
-input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#f39c12}
-select option{background:#0a2540;color:#fff}
-.error-box{background:#dc2626;padding:12px;border-radius:8px;margin-bottom:12px}
-.hidden{display:none!important}
-.lbl{color:#f39c12;font-size:.85rem;font-weight:700;margin-bottom:4px;display:block}
-.hint{color:#93c5fd;font-size:.75rem;margin-top:2px}
-.poem-box{background:rgba(10,37,64,.5);border:1px solid #5dade2;border-radius:10px;padding:14px;white-space:pre-wrap;font-family:'Noto Sans Kannada',serif}
+.rule-box{background:rgba(10,37,64,.5);border-left:4px solid #f39c12;padding:14px;margin-bottom:12px;border-radius:8px}
+.rule-title{color:#f39c12;font-weight:700;font-size:1.1rem;margin-bottom:8px}
 </style>
 </head>
 <body>
 <div class="max-w-md mx-auto min-h-screen px-4 py-6">
 
-  <!-- HOME -->
-  <div id="home-view" class="fade-in text-center space-y-6">
+  <div class="fade-in text-center space-y-6">
+    
+    <!-- TOP HEADER (Cleaned up) -->
     <div class="pt-2"><img src="logo.png" class="logo-glow w-40 h-40 mx-auto object-contain"></div>
     <div class="blue-card rounded-2xl p-6">
       <p class="text-orange-300 text-lg font-semibold">ದೃಶ್ಯಸಿಂಚನ ವತಿಯಿಂದ</p>
       <h1 class="text-3xl font-black mt-2">ರಾಜ್ಯ ಮಟ್ಟದ</h1>
       <h1 class="text-4xl font-black text-orange-400 mt-1">ಕವನ ಸ್ಪರ್ಧೆ</h1>
-      <p class="text-blue-200 text-sm mt-3">📝 ಪ್ರಸಿದ್ಧ ಕವಿಗಳಿಂದ ವಿಜೇತರ ಆಯ್ಕೆ</p>
-      <p class="text-blue-200 text-sm">🎟️ ಪ್ರವೇಶ ಉಚಿತ</p>
+      <p class="text-yellow-300 text-sm mt-4 font-bold">⏳ ನೋಂದಣಿ ಶೀಘ್ರದಲ್ಲೇ ಆರಂಭವಾಗಲಿದೆ</p>
     </div>
-    <button onclick="showView('register-view')" class="btn-orange w-full py-4 rounded-2xl text-xl">📝 ಈಗಲೇ ನೋಂದಣಿ</button>
-    <button onclick="showView('login-view')" class="w-full py-3 text-orange-300 border border-orange-400 rounded-xl text-sm">🔐 ಲಾಗಿನ್</button>
+
+    <!-- RULES SECTION -->
+    <div class="blue-card rounded-2xl p-5 text-left space-y-3">
+      <h2 class="text-2xl font-bold text-orange-400 text-center mb-4">📋 ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು</h2>
+      
+      <!-- Free Entry moved here -->
+      <div class="rule-box">
+        <div class="rule-title">🎟️ ಪ್ರವೇಶ</div>
+        <p class="text-sm text-blue-100">ಪ್ರವೇಶ ಉಚಿತ</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">📝 ಕವನ ರಚನೆ</div>
+        <p class="text-sm text-blue-100">ಹಾಸ್ಯಭರಿತ 6 ಸಾಲುಗಳುಳ್ಳ ಹನಿಗವನಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">🔐 ನೋಂದಣಿ</div>
+        <p class="text-sm text-blue-100">ನೋಂದಣಿಯಾದವರು ಮಾತ್ರ ಕವನ ಸಲ್ಲಿಸಬಹುದು</p>
+        <p class="text-sm text-blue-100 mt-1">ಸ್ಥಳೀಯ ದಿನಪತ್ರಿಕೆ ಹಾಗೂ ಕವನಸಂಕಲನ ಪುಸ್ತಕದಲ್ಲಿ ಪ್ರಕಟಿಸಲು ನೋಂದಣಿ ಸಮಯದಲ್ಲೇ ತಮ್ಮ ಅನುಮತಿ ಕೋರಲಾಗುವುದು</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">⚠️ ಮುಖ್ಯ ನಿಯಮಗಳು</div>
+        <ul class="text-sm text-blue-100 space-y-1 list-disc pl-4">
+          <li>ಒಬ್ಬರಿಗೆ ಒಂದೇ ಅವಕಾಶ</li>
+          <li>ಸ್ವರಚಿತ ಕವನ</li>
+          <li>ಕೃತಿ ಚೌರ್ಯ ಸಲ್ಲದು</li>
+          <li>AI ಬಳಸಿ ರಚಿಸುವಂತಿಲ್ಲ</li>
+        </ul>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">🚨 ವಿಶೇಷ ಸೂಚನೆ</div>
+        <p class="text-sm text-blue-100">ಯಾವುದೇ ನಿಯಮ ಉಲ್ಲಂಘಿಸಿದ್ದಲ್ಲಿ ನಿಮ್ಮ ಕವನವನ್ನು ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸುವುದಿಲ್ಲ</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">🔄 ವಿಮರ್ಶೆ ಪ್ರಕ್ರಿಯೆ</div>
+        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧಿಗಳ ಕವನಗಳನ್ನು ಒಂದು ಜಿಲ್ಲೆಯ ಕವನವನ್ನು ಮತ್ತೊಂದು ಜಿಲ್ಲೆಯ ಸ್ಪರ್ಧಿಗಳು ವಿಮರ್ಶಿಸುತ್ತಾರೆ</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">💻 ಆನ್ಲೈನ್ ಸ್ಪರ್ಧೆ</div>
+        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧೆಯು ಆನ್ಲೈನ್ ಮೂಲಕ ನಡೆಯಲಿದೆ, ವಾಟ್ಸಪ್ ನಲ್ಲಿ ಅಲ್ಲ</p>
+        <p class="text-sm text-blue-100 mt-1">ಕವನಗಳನ್ನು ಸ್ಪರ್ಧಿಯ ವಿವರಗಳನ್ನು ಸಲ್ಲಿಸದೆ ವಿಮರ್ಶೆಗೆ ಹಾಗೂ ತೀರ್ಪಿಗಾಗಿ ತೆರೆಯಲಾಗುವುದು</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">⚖️ ತೀರ್ಪು</div>
+        <p class="text-sm text-blue-100">ತೀರ್ಪುಗಾರರ ಆಯ್ಕೆಯೇ ಅಂತಿಮ</p>
+        <p class="text-sm text-blue-100 mt-1">ಅಂತಿಮ ತೀರ್ಪುಗಾರರು ಪ್ರಸಿದ್ಧ ಸಾಹಿತಿಗಳು ಹಾಗೂ ಕವಿಗಳಾಗಿರುತ್ತಾರೆ, ಅವರ ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ತೀರ್ಪಿನವರೆಗೂ ಗೌಪ್ಯವಾಗಿಡಲಾಗುವುದು</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">🤝 ಉದ್ದೇಶ</div>
+        <p class="text-sm text-blue-100">ಇದು ದೃಶ್ಯಸಿಂಚನದ ವತಿಯಿಂದ ಸಾಹಿತ್ಯಾಸಕ್ತಿಯಿಂದ ಪಾಲ್ಗೊಳ್ಳುವವರ ಗೌರವಪೂರ್ವಕ ಬೆಂಬಲಕ್ಕಾಗಿ ನಡೆಸಲಾಗುತ್ತಿದೆ, ವ್ಯವಹಾರಿಕವಾಗಿ ಅಲ್ಲ</p>
+        <p class="text-sm text-blue-100 mt-1">ಎಲ್ಲರ ಸಹಕಾರ ಅಗತ್ಯ</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">✨ ಪಾರದರ್ಶಕತೆ</div>
+        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧೆಯು ಸಂಪೂರ್ಣ ತಾಂತ್ರಿಕವಾಗಿ ಹಾಗೂ ಪಾರದರ್ಶಕವಾಗಿ ನಡೆಸಲಾಗುವುದು</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-title">🏆 ಬಹುಮಾನ</div>
+        <p class="text-sm text-blue-100">ವಿಜೇತರಿಗೆ ಪ್ರಶಸ್ತಿ ಪತ್ರ ಹಾಗೂ ಬಹುಮಾನ ನೀಡಲಾಗುವುದು</p>
+      </div>
+    </div>
+
+    <!-- WHATSAPP SECTION (Button removed) -->
     <div class="blue-card rounded-2xl p-5 text-center">
       <p class="text-orange-300 font-bold text-lg mb-3">📱 WhatsApp ಚಾನೆಲ್</p>
       <div class="qr-frame inline-block"><img src="qr.png" class="w-40 h-40"></div>
-      <a href="https://tinyurl.com/sv53xdkp" target="_blank" class="block mt-3 text-orange-400 underline font-semibold">WhatsApp ಚಾನೆಲ್ →</a>
-      <a href="about.html" class="block mt-2 text-blue-200 underline text-sm">📋 ಸ್ಪರ್ಧೆ ನಿಯಮಗಳು ನೋಡಿ</a>
-    </div>
-  </div>
-
-  <!-- REGISTER -->
-  <div id="register-view" class="hidden fade-in space-y-4">
-    <h2 class="text-2xl font-bold text-orange-400 text-center">ಹೊಸ ನೋಂದಣಿ</h2>
-    <div id="reg-error" class="hidden error-box"></div>
-    <form id="register-form" class="blue-card rounded-2xl p-5 space-y-4">
-      <div>
-        <label class="lbl">👤 ಪೂರ್ಣ ಹೆಸರು</label>
-        <input type="text" id="reg-name" placeholder="ಉದಾ: Venkatesh Murthy VM" required>
-        <p class="hint">💡 ಹೆಸರು ಬರೆದು ಕೊನೆಯಲ್ಲಿ ನಿಮ್ಮ ಅಕ್ಷರಗಳನ್ನು ಸೇರಿಸಿ (ಉದಾ: VM, SNV)</p>
-      </div>
-      <div><label class="lbl">📱 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label><input type="tel" id="reg-mobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕೆಗಳು" required></div>
-      <div><label class="lbl">📍 ಜಿಲ್ಲೆ</label>
-        <select id="reg-district" required><option value="">ಆಯ್ಕೆಮಾಡಿ</option>
-          <option>ಬಾಗಲಕೋಟೆ</option><option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option><option>ಬೆಂಗಳೂರು ನಗರ</option><option>ಬೆಳಗಾವಿ</option><option>ಬಳ್ಳಾರಿ</option><option>ಬೀದರ್</option><option>ಚಾಮರಾಜನಗರ</option><option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option><option>ಚಿಕ್ಕಮಗಳೂರು</option><option>ಚಿತ್ರದುರ್ಗ</option><option>ದಕ್ಷಿಣ ಕನ್ನಡ</option><option>ದಾವಣಗೆರೆ</option><option>ಧಾರವಾಡ</option><option>ಗದಗ</option><option>ಹಾಸನ</option><option>ಹಾವೇರಿ</option><option>ಕಲಬುರಗಿ</option><option>ಕೊಡಗು</option><option>ಕೋಲಾರ</option><option>ಕೊಪ್ಪಳ</option><option>ಮಂಡ್ಯ</option><option>ಮೈಸೂರು</option><option>ರಾಯಚೂರು</option><option>ರಾಮನಗರ</option><option>ಶಿವಮೊಗ್ಗ</option><option>ತುಮಕೂರು</option><option>ಉಡುಪಿ</option><option>ಉತ್ತರ ಕನ್ನಡ</option><option>ವಿಜಯಪುರ</option><option>ಯಾದಗಿರಿ</option><option>ವಿಜಯನಗರ</option>
-        </select>
-      </div>
-      <button type="submit" class="btn-orange w-full py-3 rounded-xl">✅ ನೋಂದಣಿ ಮಾಡಿ</button>
-      <button type="button" onclick="showView('home-view')" class="w-full py-2 text-blue-200 text-sm">← ಹಿಂದಕ್ಕೆ</button>
-    </form>
-  </div>
-
-  <!-- LOGIN -->
-  <div id="login-view" class="hidden fade-in space-y-4">
-    <h2 class="text-2xl font-bold text-orange-400 text-center">ಲಾಗಿನ್</h2>
-    <div id="login-error" class="hidden error-box"></div>
-    <form id="login-form" class="blue-card rounded-2xl p-5 space-y-4">
-      <div><label class="lbl">🆔 User ID</label><input type="text" id="login-userid" placeholder="DrushyaMR266" required></div>
-      <div><label class="lbl">🔒 ಪಾಸ್‌ವರ್ಡ್</label><input type="password" id="login-password" value="drushyA@1234" required></div>
-      <button type="submit" class="btn-orange w-full py-3 rounded-xl">🔐 ಲಾಗಿನ್</button>
-      <button type="button" onclick="showView('home-view')" class="w-full py-2 text-blue-200 text-sm">← ಹಿಂದಕ್ಕೆ</button>
-    </form>
-  </div>
-
-  <!-- DASHBOARD -->
-  <div id="dashboard-view" class="hidden fade-in space-y-4">
-    <div class="blue-card rounded-2xl p-4 space-y-2">
-      <div class="flex justify-between items-center">
-        <div>
-          <p class="text-orange-300 text-xs">User ID</p>
-          <h2 id="dash-userid" class="text-2xl font-bold text-orange-400 font-mono">—</h2>
-        </div>
-        <button onclick="handleLogout()" class="text-red-400 border border-red-400 px-3 py-1 rounded-lg text-sm">Logout</button>
-      </div>
-      <div class="border-t border-orange-400/30 pt-2">
-        <p class="text-blue-200 text-sm">👤 <span id="dash-name">—</span></p>
-        <p class="text-blue-200 text-sm">📍 <span id="dash-district">—</span></p>
-      </div>
-    </div>
-    <div id="status-banner" class="blue-card rounded-xl p-4 text-center font-bold"></div>
-
-    <div id="submission-form-container" class="hidden space-y-4">
-      <form id="kavana-form" class="blue-card rounded-2xl p-5 space-y-4">
-        <h3 class="text-xl font-bold text-orange-400">📜 ಕವನ ಸಲ್ಲಿಕೆ</h3>
-        <input type="text" id="kavana-title" placeholder="ಕವನದ ಶೀರ್ಷಿಕೆ" required>
-        <textarea id="kavana-text" rows="7" placeholder="ಕನ್ನಡ ಯೂನಿಕೋಡ್‌ನಲ್ಲಿ ಕವನ ಪೇಸ್ಟ್ ಮಾಡಿ..." required></textarea>
-        <div class="border-t border-orange-400/30 pt-3 space-y-2">
-          <p class="text-orange-300 font-bold text-sm">📋 ಪ್ರಕಟಣೆ ಒಪ್ಪಿಗೆ</p>
-          <label class="flex items-start space-x-2 bg-blue-900/40 p-3 rounded-lg"><input type="radio" name="permission" value="yes" class="mt-1" required><span class="text-sm">ಹೌದು — ದಿನಪತ್ರಿಕೆ ಮತ್ತು 'ಕವನ ಸಂಕಲನ' ಪುಸ್ತಕದಲ್ಲಿ ಪ್ರಕಟಿಸಲು ಒಪ್ಪಿಗೆ</span></label>
-          <label class="flex items-start space-x-2 bg-blue-900/40 p-3 rounded-lg"><input type="radio" name="permission" value="no" class="mt-1"><span class="text-sm">ಇಲ್ಲ</span></label>
-        </div>
-        <label class="flex items-start space-x-2 bg-blue-900/40 p-3 rounded-lg"><input type="checkbox" id="check-original" class="mt-1" required><span class="text-sm">ಇದು ನನ್ನ ಸ್ವರಚಿತ ಕವನ, AI ಬಳಸಿಲ್ಲ</span></label>
-        <button type="submit" class="btn-orange w-full py-3 rounded-xl">📤 ಕವನ ಸಲ್ಲಿಸಿ</button>
-      </form>
+      <a href="https://tinyurl.com/sv53xdkp" target="_blank" class="block mt-3 text-orange-400 underline font-semibold">WhatsApp ಚಾನೆಲ್ ತೆರೆಯಿರಿ →</a>
     </div>
 
-    <div id="receipt-container" class="hidden blue-card rounded-2xl p-6 text-center space-y-4">
-      <div class="text-5xl">✅</div>
-      <h3 class="text-2xl font-bold text-orange-400">ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ</h3>
-      <div class="bg-blue-900/60 rounded-xl p-4 border-2 border-orange-400">
-        <p class="text-blue-200 text-sm">ನಿಮ್ಮ User ID:</p>
-        <p id="receipt-userid" class="text-2xl font-mono font-bold text-orange-400">—</p>
-        <p class="text-blue-200 text-xs mt-2">🔒 ತೀರ್ಪುಗಾರರ ಕೋಡ್ ಗೋಪ್ಯವಾಗಿಡಲಾಗಿದೆ</p>
-      </div>
-      <div class="text-left">
-        <p class="text-orange-300 font-bold text-sm mb-1">📜 ನಿಮ್ಮ ಸಲ್ಲಿಸಿದ ಕವನ</p>
-        <p id="view-poem-title" class="font-bold text-white mb-2">—</p>
-        <div id="view-poem-text" class="poem-box text-sm">—</div>
-      </div>
-    </div>
   </div>
 </div>
-
-<div id="loading" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50"><div class="blue-card p-5 rounded-xl flex items-center space-x-3"><div class="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-400"></div><span class="text-orange-300 font-bold">ನಿರೀಕ್ಷಿಸಿ...</span></div></div>
-
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",authDomain:"drushyasinchana-7dd80.firebaseapp.com",projectId:"drushyasinchana-7dd80",storageBucket:"drushyasinchana-7dd80.firebasestorage.app",messagingSenderId:"1067835046050",appId:"1:1067835046050:web:31423b7cf955dcdcdf7ffb"};
-firebase.initializeApp(firebaseConfig);
-const db=firebase.firestore(),auth=firebase.auth();
-const COMMON_PASS="drushyA@1234";
-const uidToEmail=u=>u.toLowerCase().trim()+'@drushya.local';
-let registrationInProgress=false;
-
-const DISTRICT_CODES={"ಬೆಂಗಳೂರು ನಗರ":"BLR","ಮೈಸೂರು":"MYS","ಧಾರವಾಡ":"DHR","ಹಾವೇರಿ":"HAV","ಬೆಳಗಾವಿ":"BEL","ಕಲಬುರಗಿ":"KLB","ಬಳ್ಳಾರಿ":"BAL","ರಾಯಚೂರು":"RYC","ಗದಗ":"GAD","ಚಿಕ್ಕಮಗಳೂರು":"CKM","ಶಿವಮೊಗ್ಗ":"SMG","ತುಮಕೂರು":"TMK","ದಕ್ಷಿಣ ಕನ್ನಡ":"DK","ಉಡುಪಿ":"UDP","ಉತ್ತರ ಕನ್ನಡ":"UK","ಕೊಡಗು":"KDG","ಹಾಸನ":"HAS","ಚಾಮರಾಜನಗರ":"CHM","ಮಂಡ್ಯ":"MND","ಚಿತ್ರದುರ್ಗ":"CTD","ದಾವಣಗೆರೆ":"DVG","ಚಿಕ್ಕಬಳ್ಳಾಪುರ":"CBP","ಕೋಲಾರ":"KLR","ಕೊಪ್ಪಳ":"KPL","ಬಾಗಲಕೋಟೆ":"BAG","ಬೀದರ್":"BID","ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ":"BGR","ರಾಮನಗರ":"RMN","ಯಾದಗಿರಿ":"YDG","ವಿಜಯಪುರ":"VJP","ವಿಜಯನಗರ":"VJN"};
-
-function showView(id){['home-view','register-view','login-view','dashboard-view'].forEach(v=>{const e=document.getElementById(v);if(e)e.classList.add('hidden');});const t=document.getElementById(id);if(t){t.classList.remove('hidden');window.scrollTo(0,0);}}
-function toggleLoading(s){const e=document.getElementById('loading');if(e)s?e.classList.remove('hidden'):e.classList.add('hidden');}
-function box(id,msg,cls){const e=document.getElementById(id);if(e){e.textContent=msg;e.className=cls;e.classList.remove('hidden');}}
-
-function buildBaseId(name,mobile){const L=name.replace(/\s+/g,'').toUpperCase();const l1=L[0]||'X',l3=L[2]||L[L.length-1]||'X';return 'Drushya'+l1+l3+(mobile[0]||'0')+(mobile[4]||'0')+(mobile[8]||'0');}
-
-function getActiveComp(){return db.collection('competitions').where('isOpen','==',true).limit(1).get().then(s=>s.empty?null:{id:s.docs[0].id,...s.docs[0].data()});}
-
-function findMyProfile(uid){return db.collection('users').where('authUid','==',uid).limit(1).get().then(s=>s.empty?null:{...s.docs[0].data(),_ref:s.docs[0].ref});}
-
-auth.onAuthStateChanged(async user=>{
-  if(registrationInProgress)return;
-  if(!user){showView('home-view');return;}
-  const p=await findMyProfile(user.uid);
-  if(!p){showView('home-view');return;}
-  if(p.role&&p.role!=='contestant'){location.href='manage.html';return;}
-  loadDashboard(user.uid,p);
-});
-
-document.getElementById('register-form').addEventListener('submit',async e=>{
-  e.preventDefault();
-  document.getElementById('reg-error').classList.add('hidden');
-  const name=document.getElementById('reg-name').value.trim();
-  const mobile=document.getElementById('reg-mobile').value.trim();
-  const district=document.getElementById('reg-district').value;
-  if(!/^[0-9]{10}$/.test(mobile)){box('reg-error','10 ಅಂಕೆಗಳ ಮೊಬೈಲ್ ನಮೂದಿಸಿ','error-box');return;}
-  if(name.length<3){box('reg-error','ಹೆಸರು ತುಂಬಾ ಚಿಕ್ಕದಾಗಿದೆ','error-box');return;}
-  toggleLoading(true);registrationInProgress=true;
-  let cred=null,userId=null;
-  try{
-    let cand=buildBaseId(name,mobile);
-    for(let i=0;i<30;i++){try{cred=await auth.createUserWithEmailAndPassword(uidToEmail(cand),COMMON_PASS);userId=cand;break;}catch(err){if(err.code==='auth/email-already-in-use'){cand=buildBaseId(name,mobile)+Math.floor(10+Math.random()*90);continue;}throw err;}}
-    if(!cred)throw new Error('unique id failed');
-    const uid=cred.user.uid;
-    const comp=await getActiveComp();
-    if(!comp){await cred.user.delete();await auth.signOut();registrationInProgress=false;toggleLoading(false);box('reg-error','⏳ ಸ್ಪರ್ಧೆ ಈಗ ಮುಚ್ಚಿದೆ.','error-box');return;}
-    const dup=await db.collection('users').where('mobile','==',mobile).get();
-    if(!dup.empty){await cred.user.delete();await auth.signOut();registrationInProgress=false;toggleLoading(false);box('reg-error','ಈ ಮೊಬೈಲ್ ಈಗಾಗಲೇ ನೋಂದಣಿಯಾಗಿದೆ','error-box');return;}
-    await db.collection('users').doc(userId).set({
-      userId,authUid:uid,name,mobile,district,
-      competitionId:comp.id,role:'contestant',status:'active',
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    registrationInProgress=false;toggleLoading(false);
-    alert('✅ ನೋಂದಣಿ ಯಶಸ್ವಿ!\n\nUser ID: '+userId+'\nPassword: '+COMMON_PASS+'\n\n⚠️ ಇವುಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ.');
-    loadDashboard(uid,{userId,name,mobile,district,competitionId:comp.id,role:'contestant'});
-  }catch(err){
-    registrationInProgress=false;toggleLoading(false);
-    try{if(cred&&cred.user){await cred.user.delete();await auth.signOut();}}catch(_){}
-    let m=err.message;if(err.code==='auth/email-already-in-use')m='User ID ಘರ್ಷಣೆ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
-    box('reg-error','❌ '+m,'error-box');
-  }
-});
-
-document.getElementById('login-form').addEventListener('submit',async e=>{
-  e.preventDefault();document.getElementById('login-error').classList.add('hidden');
-  const userId=document.getElementById('login-userid').value.trim();const pw=document.getElementById('login-password').value;
-  toggleLoading(true);
-  try{await auth.signInWithEmailAndPassword(uidToEmail(userId),pw);}
-  catch(err){toggleLoading(false);let m='ತಪ್ಪಾದ User ID ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್';if(err.code==='auth/user-not-found')m='User ID ಕಂಡುಬಂದಿಲ್ಲ. ಸರಿಯಾದ User ID ನಮೂದಿಸಿ.';else if(err.code==='auth/wrong-password')m='ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್';box('login-error','❌ '+m,'error-box');}
-});
-
-function loadDashboard(uid,u){
-  document.getElementById('dash-userid').textContent=u.userId;
-  document.getElementById('dash-name').textContent=u.name;
-  document.getElementById('dash-district').textContent=u.district;
-  getActiveComp().then(comp=>{
-    const b=document.getElementById('status-banner');
-    if(!comp){b.innerHTML='⏳ ಸ್ಪರ್ಧೆ ಮುಚ್ಚಿದೆ';b.className='blue-card rounded-xl p-4 text-center font-bold text-blue-200';document.getElementById('submission-form-container').classList.add('hidden');}
-    else{b.innerHTML='✅ ಸ್ಪರ್ಧೆ ತೆರೆದಿದೆ ('+comp.id+')';b.className='blue-card rounded-xl p-4 text-center font-bold text-orange-400';}
-    return db.collection('entries').where('authUid','==',uid).limit(1).get();
-  }).then(es=>{
-    if(!es.empty){
-      const ed=es.docs[0].data();
-      document.getElementById('submission-form-container').classList.add('hidden');
-      document.getElementById('receipt-container').classList.remove('hidden');
-      document.getElementById('receipt-userid').textContent=ed.userId;
-      document.getElementById('view-poem-title').textContent=ed.kavanaTitle;
-      document.getElementById('view-poem-text').textContent=ed.kavanaText;
-    }else{
-      document.getElementById('receipt-container').classList.add('hidden');
-      const open=document.getElementById('status-banner').innerHTML.indexOf('ತೆರೆದಿದೆ')>-1;
-      document.getElementById('submission-form-container').classList.toggle('hidden',!open);
-    }
-  }).then(()=>showView('dashboard-view')).catch(e=>alert('Error: '+e.message));
-}
-
-window.handleLogout=()=>auth.signOut().then(()=>showView('home-view'));
-
-document.getElementById('kavana-form').addEventListener('submit',async e=>{
-  e.preventDefault();const user=auth.currentUser;if(!user)return;
-  const title=document.getElementById('kavana-title').value.trim();const text=document.getElementById('kavana-text').value;
-  const perm=document.querySelector('input[name="permission"]:checked');const orig=document.getElementById('check-original').checked;
-  if(!perm){alert('ಪ್ರಕಟಣೆ ಒಪ್ಪಿಗೆ ಆಯ್ಕೆಮಾಡಿ');return;}if(!orig){alert('ಸ್ವರಚಿತ ಘೋಷಣೆ ಒಪ್ಪಿಕೊಳ್ಳಿ');return;}
-  if(!/[\u0C80-\u0CFF]/.test(text)){alert('ಕನ್ನಡ ಯೂನಿಕೋಡ್ ಬಳಸಿ');return;}if(/[a-zA-Z]/.test(text)){alert('ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರ ಬಳಸಬೇಡಿ');return;}
-  toggleLoading(true);
-  const p=await findMyProfile(user.uid);const comp=await getActiveComp();
-  const code=DISTRICT_CODES[p.district]||'GEN';const judgeCode='DS-'+code+'-'+Math.floor(100+Math.random()*900);
-  try{
-    await db.collection('entries').doc(p.userId).set({
-      userId:p.userId,authUid:user.uid,participantName:p.name,district:p.district,
-      competitionId:comp.id,kavanaTitle:title,kavanaText:text,judgeCode,
-      agreedToPublish:perm.value==='yes',isOriginalWork:orig,
-      status:'submitted',submittedAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    toggleLoading(false);alert('✅ ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!');loadDashboard(user.uid,p);
-  }catch(err){toggleLoading(false);alert('❌ '+err.message);}
-});
-</script>
 </body>
 </html>
