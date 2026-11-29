@@ -1,28 +1,58 @@
 <!DOCTYPE html>
 <html lang="kn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:;">
+<meta name="referrer" content="no-referrer">
 <title>ದೃಶ್ಯಸಿಂಚನ - ಸ್ಪರ್ಧೆ ನಿಯಮಗಳು</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-body{font-family:'Noto Sans Kannada',sans-serif;background:linear-gradient(180deg,#0a2540,#1a5276 40%,#2980b9);min-height:100vh;color:#fff}
-.logo-glow{filter:drop-shadow(0 0 18px rgba(93,173,226,.6))}
-.blue-card{background:linear-gradient(135deg,rgba(26,82,118,.85),rgba(41,128,185,.85));border:2px solid #f39c12}
-.fade-in{animation:fadeIn .45s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.qr-frame{background:#fff;padding:12px;border-radius:16px;border:3px solid #f39c12}
-.rule-box{background:rgba(10,37,64,.5);border-left:4px solid #f39c12;padding:14px;margin-bottom:12px;border-radius:8px}
-.rule-title{color:#f39c12;font-weight:700;font-size:1.1rem;margin-bottom:8px}
+  body {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9);
+    min-height: 100vh;
+    color: #fff;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  .selectable {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .logo-glow { filter: drop-shadow(0 0 18px rgba(93,173,226,.6)); }
+  .blue-card {
+    background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85));
+    border: 2px solid #f39c12;
+  }
+  .fade-in { animation: fadeIn .45s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .qr-frame { background: #fff; padding: 12px; border-radius: 16px; border: 3px solid #f39c12; }
+  .rule-box {
+    background: rgba(10,37,64,.5);
+    border-left: 4px solid #f39c12;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+  }
+  .rule-title { color: #f39c12; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+  .no-drag { -webkit-user-drag: none; user-drag: none; }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
 <div class="max-w-md mx-auto min-h-screen px-4 py-6">
 
   <div class="fade-in text-center space-y-6">
-    
-    <!-- TOP HEADER (Cleaned up) -->
-    <div class="pt-2"><img src="logo.png" class="logo-glow w-40 h-40 mx-auto object-contain"></div>
+
+    <!-- HEADER -->
+    <div class="pt-2">
+      <img src="logo.png" alt="Logo" class="logo-glow w-40 h-40 mx-auto object-contain no-drag" draggable="false">
+    </div>
     <div class="blue-card rounded-2xl p-6">
       <p class="text-orange-300 text-lg font-semibold">ದೃಶ್ಯಸಿಂಚನ ವತಿಯಿಂದ</p>
       <h1 class="text-3xl font-black mt-2">ರಾಜ್ಯ ಮಟ್ಟದ</h1>
@@ -30,11 +60,10 @@ body{font-family:'Noto Sans Kannada',sans-serif;background:linear-gradient(180de
       <p class="text-yellow-300 text-sm mt-4 font-bold">⏳ ನೋಂದಣಿ ಶೀಘ್ರದಲ್ಲೇ ಆರಂಭವಾಗಲಿದೆ</p>
     </div>
 
-    <!-- RULES SECTION -->
+    <!-- RULES -->
     <div class="blue-card rounded-2xl p-5 text-left space-y-3">
       <h2 class="text-2xl font-bold text-orange-400 text-center mb-4">📋 ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು</h2>
-      
-      <!-- Free Entry moved here -->
+
       <div class="rule-box">
         <div class="rule-title">🎟️ ಪ್ರವೇಶ</div>
         <p class="text-sm text-blue-100">ಪ್ರವೇಶ ಉಚಿತ</p>
@@ -67,25 +96,21 @@ body{font-family:'Noto Sans Kannada',sans-serif;background:linear-gradient(180de
       </div>
 
       <div class="rule-box">
-        <div class="rule-title">🔄 ವಿಮರ್ಶೆ ಪ್ರಕ್ರಿಯೆ</div>
-        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧಿಗಳ ಕವನಗಳನ್ನು ಒಂದು ಜಿಲ್ಲೆಯ ಕವನವನ್ನು ಮತ್ತೊಂದು ಜಿಲ್ಲೆಯ ಸ್ಪರ್ಧಿಗಳು ವಿಮರ್ಶಿಸುತ್ತಾರೆ</p>
-      </div>
-
-      <div class="rule-box">
         <div class="rule-title">💻 ಆನ್ಲೈನ್ ಸ್ಪರ್ಧೆ</div>
-        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧೆಯು ಆನ್ಲೈನ್ ಮೂಲಕ ನಡೆಯಲಿದೆ, ವಾಟ್ಸಪ್ ನಲ್ಲಿ ಅಲ್ಲ</p>
-        <p class="text-sm text-blue-100 mt-1">ಕವನಗಳನ್ನು ಸ್ಪರ್ಧಿಯ ವಿವರಗಳನ್ನು ಸಲ್ಲಿಸದೆ ವಿಮರ್ಶೆಗೆ ಹಾಗೂ ತೀರ್ಪಿಗಾಗಿ ತೆರೆಯಲಾಗುವುದು</p>
+        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧೆಗಾಗಿ ಕವನಗಳನ್ನು ಆನ್ಲೈನ್ ಮೂಲಕ ಸಲ್ಲಿಸಬೇಕಾಗುತ್ತದೆ ವಾಟ್ಸಪ್ ನಲ್ಲಿ ಅಲ್ಲ</p>
+        <p class="text-sm text-blue-100 mt-1">ಸ್ಪರ್ಧಿಗಳ ವಿವರಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ಕವನಗಳನ್ನು ತೀರ್ಪುಗಾರರಿಗೆ ಕಳುಹಿಸಲಾಗುವುದು</p>
       </div>
 
       <div class="rule-box">
         <div class="rule-title">⚖️ ತೀರ್ಪು</div>
         <p class="text-sm text-blue-100">ತೀರ್ಪುಗಾರರ ಆಯ್ಕೆಯೇ ಅಂತಿಮ</p>
-        <p class="text-sm text-blue-100 mt-1">ಅಂತಿಮ ತೀರ್ಪುಗಾರರು ಪ್ರಸಿದ್ಧ ಸಾಹಿತಿಗಳು ಹಾಗೂ ಕವಿಗಳಾಗಿರುತ್ತಾರೆ, ಅವರ ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ತೀರ್ಪಿನವರೆಗೂ ಗೌಪ್ಯವಾಗಿಡಲಾಗುವುದು</p>
+        <p class="text-sm text-blue-100 mt-1">ಪ್ರಸಿದ್ಧ ಸಾಹಿತಿಗಳು ಹಾಗೂ ಕವಿಗಳು ತೀರ್ಪುಗಾರರಾಗಿರುತ್ತಾರೆ, ಅವರ ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ತೀರ್ಪಿನವರೆಗೂ ಗೌಪ್ಯವಾಗಿಡಲಾಗುವುದು</p>
       </div>
 
       <div class="rule-box">
         <div class="rule-title">🤝 ಉದ್ದೇಶ</div>
-        <p class="text-sm text-blue-100">ಇದು ದೃಶ್ಯಸಿಂಚನದ ವತಿಯಿಂದ ಸಾಹಿತ್ಯಾಸಕ್ತಿಯಿಂದ ಪಾಲ್ಗೊಳ್ಳುವವರ ಗೌರವಪೂರ್ವಕ ಬೆಂಬಲಕ್ಕಾಗಿ ನಡೆಸಲಾಗುತ್ತಿದೆ, ವ್ಯವಹಾರಿಕವಾಗಿ ಅಲ್ಲ</p>
+        <p class="text-sm text-blue-100">ಇದು ದೃಶ್ಯಸಿಂಚನದ ವತಿಯಿಂದ ಸಾಹಿತ್ಯಾಸಕ್ತಿಯಿಂದ ನಡೆಸಲಾಗುತ್ತಿದೆ.</p>
+        <p class="text-sm text-blue-100 mt-1">ಸ್ಪರ್ಧಿಗಳ ಸಾಹಿತ್ಯಾಸಕ್ತಿಗೆ ಬೆಂಬಲ ನೀಡುವುದಷ್ಟೇ ಉದ್ದೇಶ ಹಣಕಾಸಿನ ವ್ಯವಹಾರ ಇರುವುದಿಲ್ಲ</p>
         <p class="text-sm text-blue-100 mt-1">ಎಲ್ಲರ ಸಹಕಾರ ಅಗತ್ಯ</p>
       </div>
 
@@ -100,14 +125,72 @@ body{font-family:'Noto Sans Kannada',sans-serif;background:linear-gradient(180de
       </div>
     </div>
 
-    <!-- WHATSAPP SECTION (Button removed) -->
+    <!-- WHATSAPP -->
     <div class="blue-card rounded-2xl p-5 text-center">
       <p class="text-orange-300 font-bold text-lg mb-3">📱 WhatsApp ಚಾನೆಲ್</p>
-      <div class="qr-frame inline-block"><img src="qr.png" class="w-40 h-40"></div>
-      <a href="https://tinyurl.com/sv53xdkp" target="_blank" class="block mt-3 text-orange-400 underline font-semibold">WhatsApp ಚಾನೆಲ್ ತೆರೆಯಿರಿ →</a>
+      <div class="qr-frame inline-block">
+        <img src="qr.png" alt="QR" class="w-40 h-40 no-drag" draggable="false">
+      </div>
+      <a href="https://tinyurl.com/sv53xdkp" target="_blank" rel="noopener" class="block mt-3 text-orange-400 underline font-semibold selectable">WhatsApp ಚಾನೆಲ್ ತೆರೆಯಿರಿ →</a>
     </div>
 
   </div>
 </div>
+
+<!-- ANTI-HACKING SCRIPT -->
+<script>
+(function() {
+  'use strict';
+
+  // 1. Disable right-click
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    return false;
+  });
+
+  // 2. Disable keyboard shortcuts
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.keyCode === 80)) { e.preventDefault(); return false; }
+  });
+
+  // 3. Disable drag
+  document.addEventListener('dragstart', function(e) {
+    e.preventDefault();
+    return false;
+  });
+
+  // 4. DevTools detection
+  var threshold = 160;
+  setInterval(function() {
+    var widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    var heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      console.clear();
+      console.log('%c⚠️ Developer tools detected.', 'color: red; font-size: 16px; font-weight: bold;');
+    }
+  }, 1000);
+
+  // 5. Anti-iframe (clickjacking protection)
+  if (window.top !== window.self) {
+    window.top.location = window.self.location;
+  }
+
+  // 6. Disable copy/cut except on links
+  document.body.addEventListener('copy', function(e) {
+    if (!e.target.closest('a')) e.preventDefault();
+  });
+  document.body.addEventListener('cut', function(e) {
+    if (!e.target.closest('a')) e.preventDefault();
+  });
+
+})();
+</script>
+
 </body>
 </html>
