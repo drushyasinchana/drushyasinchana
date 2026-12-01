@@ -4,151 +4,433 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://*.firebaseio.com https://*.googleapis.com https://*.google.com;">
 <meta name="referrer" content="no-referrer">
-<title>ದೃಶ್ಯಸಿಂಚನ - ಸ್ಪರ್ಧೆ ನಿಯಮಗಳು</title>
+<title>ದೃಶ್ಯಸಿಂಚನ - ಕವನ ಸ್ಪರ್ಧೆ</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body {
-    font-family: 'Noto Sans Kannada', sans-serif;
-    background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9);
-    min-height: 100vh;
-    color: #fff;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-  }
-  .selectable {
-    -webkit-user-select: text;
-    user-select: text;
-  }
+  body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9); min-height: 100vh; color: #fff; -webkit-user-select: none; user-select: none; }
+  .selectable { -webkit-user-select: text; user-select: text; }
   .logo-glow { filter: drop-shadow(0 0 18px rgba(93,173,226,.6)); }
-  .blue-card {
-    background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85));
-    border: 2px solid #f39c12;
-  }
+  .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85)); border: 2px solid #f39c12; }
+  .btn-orange { background: linear-gradient(135deg, #e67e22, #f39c12); color: #0a2540; font-weight: 700; transition: all .25s; }
+  .btn-orange:hover { transform: translateY(-2px); }
   .fade-in { animation: fadeIn .45s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  .qr-frame { background: #fff; padding: 12px; border-radius: 16px; border: 3px solid #f39c12; }
-  .rule-box {
-    background: rgba(10,37,64,.5);
-    border-left: 4px solid #f39c12;
-    padding: 14px;
-    margin-bottom: 12px;
-    border-radius: 8px;
-  }
-  .rule-title { color: #f39c12; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+  input, select, textarea { background: rgba(10,37,64,.6); border: 2px solid #5dade2; color: #fff; border-radius: 10px; padding: 12px; width: 100%; box-sizing: border-box; -webkit-user-select: text; user-select: text; font-size: 1rem; }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.5); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #f39c12; }
+  select option { background: #0a2540; color: #fff; }
+  .error-box { background: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+  .hidden { display: none !important; }
+  .lbl { color: #f39c12; font-size: 1rem; font-weight: 700; margin-bottom: 4px; display: block; }
+  .poem-box { background: rgba(10,37,64,.5); border: 1px solid #5dade2; border-radius: 10px; padding: 14px; white-space: pre-wrap; font-family: 'Noto Sans Kannada', serif; font-size: 1.1rem; line-height: 1.6; }
   .no-drag { -webkit-user-drag: none; user-drag: none; }
+  .consent-row { display: flex; align-items: flex-start; gap: 8px; background: rgba(10,37,64,.5); padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; }
+  .consent-row input[type="radio"], .consent-row input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; margin-top: 2px; accent-color: #f39c12; }
+  .consent-text { font-size: 0.8rem; line-height: 1.3; color: #e0f2fe; }
+  .rules-box { background: rgba(10,37,64,.5); border: 1px solid #f39c12; border-radius: 10px; padding: 12px; margin: 10px 0; }
+  .rules-title { color: #f39c12; font-weight: 700; font-size: .95rem; }
+  .rules-list { font-size: .85rem; color: #e0f2fe; line-height: 1.5; }
+  .rules-list li { margin-bottom: 4px; padding-left: 4px; }
+  .toggle-btn { background: none; border: none; color: #f39c12; cursor: pointer; font-size: .8rem; font-weight: 700; }
+  .toggle-btn:hover { text-decoration: underline; }
+  .line-counter { color: #f39c12; font-size: .8rem; font-weight: 700; text-align: right; margin-top: 4px; }
+  .line-counter.over { color: #ef4444; }
+  /* Home detailed rules */
+  .home-rule-box { background: rgba(10,37,64,.5); border-left: 4px solid #f39c12; padding: 12px; margin-bottom: 10px; border-radius: 8px; }
+  .home-rule-title { color: #f39c12; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .home-rule-text { font-size: .85rem; color: #e0f2fe; line-height: 1.4; }
+  .home-rule-text ul { list-style: disc; padding-left: 18px; margin-top: 4px; }
+  .home-rule-text li { margin-bottom: 3px; }
+  .wa-icon { display: inline-block; vertical-align: middle; margin-right: 6px; }
 </style>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;">
 
 <div class="max-w-md mx-auto min-h-screen px-4 py-6">
 
-  <div class="fade-in text-center space-y-6">
+  <!-- LOGO (always at top) -->
+  <div class="text-center mb-4">
+    <img src="logo.png" alt="Logo" class="logo-glow w-28 h-28 mx-auto object-contain no-drag" draggable="false">
+  </div>
 
-    <!-- HEADER -->
-    <div class="pt-2">
-      <img src="logo.png" alt="Logo" class="logo-glow w-40 h-40 mx-auto object-contain no-drag" draggable="false">
-    </div>
-    <div class="blue-card rounded-2xl p-6">
+  <!-- HOME VIEW -->
+  <div id="home-view" class="fade-in space-y-4">
+    <!-- Title Card -->
+    <div class="blue-card rounded-2xl p-6 text-center">
       <p class="text-orange-300 text-lg font-semibold">ದೃಶ್ಯಸಿಂಚನ ವತಿಯಿಂದ</p>
-      <h1 class="text-3xl font-black mt-2">ರಾಜ್ಯ ಮಟ್ಟದ</h1>
       <h1 class="text-4xl font-black text-orange-400 mt-1">ಕವನ ಸ್ಪರ್ಧೆ</h1>
-      <p class="text-yellow-300 text-sm mt-4 font-bold">⏳ ನೋಂದಣಿ ಶೀಘ್ರದಲ್ಲೇ ಆರಂಭವಾಗಲಿದೆ</p>
     </div>
 
-    <!-- RULES -->
-    <div class="blue-card rounded-2xl p-5 text-left space-y-3">
-      <h2 class="text-2xl font-bold text-orange-400 text-center mb-4">📋 ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು</h2>
+    <!-- Action Buttons 
+    <a href="register.html" class="btn-orange w-full py-4 rounded-2xl text-xl text-center block">📝 ಈಗಲೇ ನೋಂದಾಯಿಸಿ</a> 
+    <a href="login.html" class="block w-full py-3 text-orange-300 border border-orange-400 rounded-xl text-sm text-center">🔐 ಲಾಗಿನ್</a>  -->
 
-      <div class="rule-box">
-        <div class="rule-title">🎟️ ಪ್ರವೇಶ</div>
-        <p class="text-sm text-blue-100">ಪ್ರವೇಶ ಉಚಿತ</p>
+    <!-- Collapsible Detailed Rules -->
+    <div class="rules-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="rules-title" style="font-size:1rem;">📋 ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು</span>
+        <button type="button" class="toggle-btn" id="home-rules-toggle" onclick="toggleHomeRules()">more &gt;&gt;</button>
       </div>
+      <div id="home-rules-content" class="hidden">
 
-      <div class="rule-box">
-        <div class="rule-title">📝 ಕವನ ರಚನೆ</div>
-        <p class="text-sm text-blue-100">ಹಾಸ್ಯಭರಿತ 6 ಸಾಲುಗಳುಳ್ಳ ಹನಿಗವನಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ</p>
-      </div>
+        <div class="home-rule-box">
+          <div class="home-rule-title">🎟️ ಪ್ರವೇಶ</div>
+          <div class="home-rule-text">ಪ್ರವೇಶ ಉಚಿತ</div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">🔐 ನೋಂದಣಿ</div>
-        <p class="text-sm text-blue-100">ನೋಂದಣಿಯಾದವರು ಮಾತ್ರ ಕವನ ಸಲ್ಲಿಸಬಹುದು</p>
-        <p class="text-sm text-blue-100 mt-1">ಸ್ಥಳೀಯ ದಿನಪತ್ರಿಕೆ ಹಾಗೂ ಕವನಸಂಕಲನ ಪುಸ್ತಕದಲ್ಲಿ ಪ್ರಕಟಿಸಲು ನೋಂದಣಿ ಸಮಯದಲ್ಲೇ ತಮ್ಮ ಅನುಮತಿ ಕೋರಲಾಗುವುದು</p>
-      </div>
+        <div class="home-rule-box">
+          <div class="home-rule-title">📝 ಕವನ ರಚನೆ</div>
+          <div class="home-rule-text">ಹಾಸ್ಯಭರಿತ 6 ಸಾಲುಗಳುಳ್ಳ ಹನಿಗವನಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ</div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">⚠️ ಮುಖ್ಯ ನಿಯಮಗಳು</div>
-        <ul class="text-sm text-blue-100 space-y-1 list-disc pl-4">
-          <li>ಒಬ್ಬರಿಗೆ ಒಂದೇ ಅವಕಾಶ</li>
-          <li>ಸ್ವರಚಿತ ಕವನ</li>
-          <li>ಕೃತಿ ಚೌರ್ಯ ಸಲ್ಲದು</li>
-          <li>AI ಬಳಸಿ ರಚಿಸುವಂತಿಲ್ಲ</li>
-        </ul>
-      </div>
+        <div class="home-rule-box">
+          <div class="home-rule-title">🔐 ನೋಂದಣಿ</div>
+          <div class="home-rule-text">
+            <p>ನೋಂದಣಿಯಾದವರು ಮಾತ್ರ ಕವನ ಸಲ್ಲಿಸಬಹುದು</p>
+            <p class="mt-1">ಸ್ಥಳೀಯ ದಿನಪತ್ರಿಕೆ ಹಾಗೂ ಕವನಸಂಕಲನ ಪುಸ್ತಕದಲ್ಲಿ ಪ್ರಕಟಿಸಲು ನೋಂದಣಿ ಸಮಯದಲ್ಲೇ ತಮ್ಮ ಅನುಮತಿ ಕೋರಲಾಗುವುದು</p>
+          </div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">🚨 ವಿಶೇಷ ಸೂಚನೆ</div>
-        <p class="text-sm text-blue-100">ಯಾವುದೇ ನಿಯಮ ಉಲ್ಲಂಘಿಸಿದ್ದಲ್ಲಿ ನಿಮ್ಮ ಕವನವನ್ನು ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸುವುದಿಲ್ಲ</p>
-      </div>
+        <!-- REPLACED: ಮುಖ್ಯ ನಿಯಮಗಳು with short bullet list -->
+        <div class="home-rule-box">
+          <div class="home-rule-title">⚠️ ಕವನದ ನಿಯಮಗಳು</div>
+          <div class="home-rule-text">
+            <ul>
+              <li>ಕವನವು <b>ಸ್ವರಚಿತ</b>ವಾಗಿರಬೇಕು</li>
+              <li><b>ಕೃತಿಚೌರ್ಯ ಸಲ್ಲದು</b></li>
+              <li><b>AI ಬಳಸಿ ರಚಿಸುವಂತಿಲ್ಲ</b></li>
+              <li><b>ಅಶ್ಲೀಲ ಪದಗಳನ್ನು ಬಳಸುವಂತಿಲ್ಲ</b></li>
+              <li>ಯಾವುದೇ <b>ವ್ಯಕ್ತಿ, ಧರ್ಮ ಅಥವಾ ರಾಜಕೀಯ ಪಕ್ಷ</b>ದ ವಿರುದ್ಧ ಇರಬಾರದು</li>
+              <li>ಹಾಸ್ಯಭರಿತ 6 ಸಾಲುಗಳ ಹನಿಗವನ ಮಾತ್ರ</li>
+              <li style="color:#f87171; font-weight:700;">⚠️ಯಾವುದೇ ನಿಯಮ ಉಲ್ಲಂಘಿಸಿದಲ್ಲಿ ಕವನವನ್ನು ತಿರಸ್ಕೃತಗೊಳಿಸಲಾಗುವುದು</li>
+            </ul>
+          </div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">💻 ಆನ್ಲೈನ್ ಸ್ಪರ್ಧೆ</div>
-        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧೆಗಾಗಿ ಕವನಗಳನ್ನು ಆನ್ಲೈನ್ ಮೂಲಕ ಸಲ್ಲಿಸಬೇಕಾಗುತ್ತದೆ ವಾಟ್ಸಪ್ ನಲ್ಲಿ ಅಲ್ಲ</p>
-        <p class="text-sm text-blue-100 mt-1">ಸ್ಪರ್ಧಿಗಳ ವಿವರಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ಕವನಗಳನ್ನು ತೀರ್ಪುಗಾರರಿಗೆ ಕಳುಹಿಸಲಾಗುವುದು</p>
-      </div>
+        <div class="home-rule-box">
+          <div class="home-rule-title">💻 ಆನ್ಲೈನ್ ಸ್ಪರ್ಧೆ</div>
+          <div class="home-rule-text">
+            <p>ಸ್ಪರ್ಧೆಗಾಗಿ ಕವನಗಳನ್ನು ಆನ್ಲೈನ್ ಮೂಲಕ ಸಲ್ಲಿಸಬೇಕಾಗುತ್ತದೆ ವಾಟ್ಸಪ್ ನಲ್ಲಿ ಅಲ್ಲ</p>
+            <p class="mt-1">ಸ್ಪರ್ಧಿಗಳ ವಿವರಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ಕವನಗಳನ್ನು ತೀರ್ಪುಗಾರರಿಗೆ ಕಳುಹಿಸಲಾಗುವುದು</p>
+          </div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">⚖️ ತೀರ್ಪು</div>
-        <p class="text-sm text-blue-100">ತೀರ್ಪುಗಾರರ ಆಯ್ಕೆಯೇ ಅಂತಿಮ</p>
-        <p class="text-sm text-blue-100 mt-1">ಪ್ರಸಿದ್ಧ ಸಾಹಿತಿಗಳು ಹಾಗೂ ಕವಿಗಳು ತೀರ್ಪುಗಾರರಾಗಿರುತ್ತಾರೆ, ಅವರ ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ತೀರ್ಪಿನವರೆಗೂ ಗೌಪ್ಯವಾಗಿಡಲಾಗುವುದು</p>
-      </div>
+        <div class="home-rule-box">
+          <div class="home-rule-title">⚖️ ತೀರ್ಪು</div>
+          <div class="home-rule-text">
+            <p>ತೀರ್ಪುಗಾರರ ಆಯ್ಕೆಯೇ ಅಂತಿಮ</p>
+            <p class="mt-1">ಪ್ರಸಿದ್ಧ ಸಾಹಿತಿಗಳು ಹಾಗೂ ಕವಿಗಳು ತೀರ್ಪುಗಾರರಾಗಿರುತ್ತಾರೆ, ಅವರ ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ತೀರ್ಪಿನವರೆಗೂ ಗೌಪ್ಯವಾಗಿಡಲಾಗುವುದು</p>
+          </div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">🤝 ಉದ್ದೇಶ</div>
-        <p class="text-sm text-blue-100">ಇದು ದೃಶ್ಯಸಿಂಚನದ ವತಿಯಿಂದ ಸಾಹಿತ್ಯಾಸಕ್ತಿಯಿಂದ ನಡೆಸಲಾಗುತ್ತಿದೆ.</p>
-        <p class="text-sm text-blue-100 mt-1">ಸ್ಪರ್ಧಿಗಳ ಸಾಹಿತ್ಯಾಸಕ್ತಿಗೆ ಬೆಂಬಲ ನೀಡುವುದಷ್ಟೇ ಉದ್ದೇಶ ಹಣಕಾಸಿನ ವ್ಯವಹಾರ ಇರುವುದಿಲ್ಲ</p>
-        <p class="text-sm text-blue-100 mt-1">ಎಲ್ಲರ ಸಹಕಾರ ಅಗತ್ಯ</p>
-      </div>
+        <div class="home-rule-box">
+          <div class="home-rule-title">🤝 ಉದ್ದೇಶ</div>
+          <div class="home-rule-text">
+            <p>ಇದು ದೃಶ್ಯಸಿಂಚನದ ವತಿಯಿಂದ ಸಾಹಿತ್ಯಾಸಕ್ತಿಯಿಂದ ನಡೆಸಲಾಗುತ್ತಿದೆ.</p>
+            <p class="mt-1">ಸ್ಪರ್ಧಿಗಳ ಸಾಹಿತ್ಯಾಸಕ್ತಿಗೆ ಬೆಂಬಲ ನೀಡುವುದಷ್ಟೇ ಉದ್ದೇಶ ಹಣಕಾಸಿನ ವ್ಯವಹಾರ ಇರುವುದಿಲ್ಲ</p>
+            <p class="mt-1">ಎಲ್ಲರ ಸಹಕಾರ ಅಗತ್ಯ</p>
+          </div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">✨ ಪಾರದರ್ಶಕತೆ</div>
-        <p class="text-sm text-blue-100">ಸ್ಪರ್ಧೆಯು ಸಂಪೂರ್ಣ ತಾಂತ್ರಿಕವಾಗಿ ಹಾಗೂ ಪಾರದರ್ಶಕವಾಗಿ ನಡೆಸಲಾಗುವುದು</p>
-      </div>
+        <div class="home-rule-box">
+          <div class="home-rule-title">✨ ಪಾರದರ್ಶಕತೆ</div>
+          <div class="home-rule-text">ಸ್ಪರ್ಧೆಯು ಸಂಪೂರ್ಣ ತಾಂತ್ರಿಕವಾಗಿ ಹಾಗೂ ಪಾರದರ್ಶಕವಾಗಿ ನಡೆಸಲಾಗುವುದು</div>
+        </div>
 
-      <div class="rule-box">
-        <div class="rule-title">🏆 ಬಹುಮಾನ</div>
-        <p class="text-sm text-blue-100">ವಿಜೇತರಿಗೆ ಪ್ರಶಸ್ತಿ ಪತ್ರ ಹಾಗೂ ಬಹುಮಾನ ನೀಡಲಾಗುವುದು</p>
+        <div class="home-rule-box">
+          <div class="home-rule-title">🏆 ಬಹುಮಾನ</div>
+          <div class="home-rule-text">ವಿಜೇತರಿಗೆ ಪ್ರಶಸ್ತಿ ಪತ್ರ ಹಾಗೂ ಬಹುಮಾನ ನೀಡಲಾಗುವುದು</div>
+        </div>
+
       </div>
     </div>
 
-    <!-- WHATSAPP -->
-    <div class="blue-card rounded-2xl p-5 text-center">
-      <p class="text-orange-300 font-bold text-lg mb-3">📱 WhatsApp ಚಾನೆಲ್</p>
-      <div class="qr-frame inline-block">
-        <img src="qr.png" alt="QR" class="w-40 h-40 no-drag" draggable="false">
+    <!-- WhatsApp (with logo + "to join" text + group link) -->
+    <div class="blue-card rounded-2xl p-5 text-center space-y-3">
+      <p class="text-orange-300 font-bold text-lg">
+        <svg class="wa-icon" width="22" height="22" viewBox="0 0 32 32" fill="#25D366" xmlns="http://www.w3.org/2000/svg"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7L2 30l7.1-1.8c2 1.1 4.3 1.7 6.6 1.7 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A11.4 11.4 0 0 1 4.5 16C4.5 9.7 9.7 4.5 16 4.5S27.5 9.7 27.5 16 22.3 27.5 16 27.5zm6.3-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.1-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.4-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.6.7.2 1.4.2 1.9.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
+        WhatsApp ಚಾನೆಲ್‌ಗೆ ಸೇರಲು
+      </p>
+      <a href="https://tinyurl.com/sv53xdkp" target="_blank" rel="noopener" class="block text-orange-400 underline font-semibold selectable">Channel →</a>
+
+      <div class="border-t border-orange-400/30 pt-3">
+        <a href="https://tinyurl.com/52bfm9p8" target="_blank" rel="noopener" class="block text-green-400 underline font-semibold selectable">
+          <svg class="wa-icon" width="18" height="18" viewBox="0 0 32 32" fill="#25D366" xmlns="http://www.w3.org/2000/svg"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7L2 30l7.1-1.8c2 1.1 4.3 1.7 6.6 1.7 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A11.4 11.4 0 0 1 4.5 16C4.5 9.7 9.7 4.5 16 4.5S27.5 9.7 27.5 16 22.3 27.5 16 27.5zm6.3-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.1-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.4-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.6.7.2 1.4.2 1.9.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
+          https://tinyurl.com/52bfm9p8
+        </a>
+        <p class="text-yellow-300 text-sm font-bold mt-1">ತಾತ್ಕಾಲಿಕವಾಗಿ ಗ್ರೂಪ್ ಸೇರಲು ಈ ಲಿಂಕ್ ಬಳಸಿ 👆🏼</p>
       </div>
-      <a href="https://tinyurl.com/sv53xdkp" target="_blank" rel="noopener" class="block mt-3 text-orange-400 underline font-semibold selectable">WhatsApp ಚಾನೆಲ್ ತೆರೆಯಿರಿ →</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="hidden fade-in space-y-4">
+    <div class="blue-card rounded-2xl p-4 space-y-2">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-orange-300 text-xs">User ID</p>
+          <h2 id="dash-userid" class="text-2xl font-bold text-orange-400 font-mono">—</h2>
+        </div>
+        <button onclick="handleLogout()" class="text-red-400 border border-red-400 px-3 py-1 rounded-lg text-sm">Logout</button>
+      </div>
+      <div class="border-t border-orange-400/30 pt-2 flex justify-between items-center">
+        <p class="text-blue-200 text-sm">👤 <span id="dash-name">—</span></p>
+        <p class="text-blue-200 text-sm">📍 <span id="dash-district">—</span></p>
+      </div>
     </div>
 
+    <!-- Submission Form -->
+    <div id="submission-form-container" class="hidden space-y-4">
+      <form id="kavana-form" class="blue-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-lg font-bold text-orange-400">📜 ಕವನ ಸಲ್ಲಿಕೆ (⚠️ ಕನ್ನಡ ಅಕ್ಷರಗಳಲ್ಲಿ ಮಾತ್ರ)</h3>
+        <div>
+          <label class="lbl" style="font-size:1.1rem;">ಕವನದ ಶೀರ್ಷಿಕೆ</label>
+          <input type="text" id="kavana-title" placeholder="ಶೀರ್ಷಿಕೆ ಇಲ್ಲಿ copy-paste ಮಾಡಿ" required>
+        </div>
+        <div>
+          <label class="lbl" style="font-size:1.1rem;">ಕವನ (6 ಸಾಲುಗಳು)</label>
+          <textarea id="kavana-text" rows="6" placeholder="WhatsApp ಅಥವಾ ಇತರ ಆ್ಯಪ್‌ನಿಂದ ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿದ ಶೀರ್ಷಿಕೆ ಮತ್ತು ಕವನ ಇಲ್ಲಿ paste ಮಾಡಿ" required></textarea>
+          <div class="line-counter" id="line-counter">ಸಾಲುಗಳು: 0 / 6</div>
+        </div>
+
+        <div class="rules-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="rules-title">📋 ಕವನದ ನಿಯಮಗಳು</span>
+            <button type="button" class="toggle-btn" id="rules-toggle" onclick="toggleRules()">more &gt;&gt;</button>
+          </div>
+          <div id="rules-content" class="hidden">
+            <ul class="rules-list" style="list-style: disc; padding-left: 20px; margin-top: 8px;">
+              <li>ಕವನವು <b>ಸ್ವರಚಿತ</b>ವಾಗಿರಬೇಕು</li>
+              <li><b>ಕೃತಿಚೌರ್ಯ ಸಲ್ಲದು</b></li>
+              <li><b>AI ಬಳಸಿ ರಚಿಸುವಂತಿಲ್ಲ</b></li>
+              <li><b>ಅಶ್ಲೀಲ ಪದಗಳನ್ನು ಬಳಸುವಂತಿಲ್ಲ</b></li>
+              <li>ಯಾವುದೇ <b>ವ್ಯಕ್ತಿ, ಧರ್ಮ ಅಥವಾ ರಾಜಕೀಯ ಪಕ್ಷ</b>ದ ವಿರುದ್ಧ ಇರಬಾರದು</li>
+              <li>ಹಾಸ್ಯಭರಿತ 6 ಸಾಲುಗಳ ಹನಿಗವನ ಮಾತ್ರ</li>
+              <li style="color:#f87171; font-weight:700;">⚠️ ನಿಯಮ ಉಲ್ಲಂಘಿಸಿದಲ್ಲಿ ಕವನವನ್ನು ತಿರಸ್ಕೃತಗೊಳಿಸಲಾಗುವುದು</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-orange-400/30 pt-2">
+          <p class="text-orange-300 font-bold text-xs mb-1">📋 ಒಪ್ಪಿಗೆ</p>
+          <label class="consent-row">
+            <input type="radio" name="permission" value="yes" required>
+            <span class="consent-text">ಹೌದು — ದಿನಪತ್ರಿಕೆ ಮತ್ತು 'ಕವನ ಸಂಕಲನ' ಪುಸ್ತಕದಲ್ಲಿ ಪ್ರಕಟಿಸಲು ಒಪ್ಪಿಗೆ</span>
+          </label>
+          <label class="consent-row">
+            <input type="radio" name="permission" value="no">
+            <span class="consent-text">ಇಲ್ಲ</span>
+          </label>
+          <label class="consent-row">
+            <input type="checkbox" id="check-original" required>
+            <span class="consent-text">ಮೇಲಿನ ನಿಯಮಗಳನ್ನು ಓದಿದ್ದೇನೆ, ಒಪ್ಪಿಕೊಳ್ಳುತ್ತೇನೆ ಮತ್ತು ಇದು ನನ್ನ ಸ್ವರಚಿತ ಕವನ</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-orange w-full py-3 rounded-xl">📤 ಕವನ ಸಲ್ಲಿಸಿ</button>
+      </form>
+    </div>
+
+    <!-- Receipt -->
+    <div id="receipt-container" class="hidden blue-card rounded-2xl p-6 text-center space-y-4">
+      <div class="text-5xl">✅</div>
+      <h3 class="text-2xl font-bold text-orange-400">ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ</h3>
+      <div class="text-left mt-4">
+        <p class="text-orange-300 font-bold text-sm mb-2">📜 ನೀವು ಸಲ್ಲಿಸಿದ ಕವನ</p>
+        <p id="view-poem-title" class="font-bold text-white mb-2 text-lg">—</p>
+        <div id="view-poem-text" class="poem-box">—</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="loading" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+  <div class="blue-card p-5 rounded-xl flex items-center space-x-3">
+    <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-400"></div>
+    <span class="text-orange-300 font-bold">ನಿರೀಕ್ಷಿಸಿ...</span>
   </div>
 </div>
 
-<!-- ANTI-HACKING SCRIPT -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
 <script>
 (function() {
   'use strict';
+  const firebaseConfig = {
+    apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
+    authDomain: "drushyasinchana-7dd80.firebaseapp.com",
+    projectId: "drushyasinchana-7dd80",
+    storageBucket: "drushyasinchana-7dd80.firebasestorage.app",
+    messagingSenderId: "1067835046050",
+    appId: "1:1067835046050:web:31423b7cf955dcdcdf7ffb"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
 
-  // 1. Disable right-click
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-    return false;
+  const DISTRICT_CODES = {
+    "ಬೆಂಗಳೂರು ನಗರ":"BLR","ಮೈಸೂರು":"MYS","ಧಾರವಾಡ":"DHR","ಹಾವೇರಿ":"HAV","ಬೆಳಗಾವಿ":"BEL",
+    "ಕಲಬುರಗಿ":"KLB","ಬಳ್ಳಾರಿ":"BAL","ರಾಯಚೂರು":"RYC","ಗದಗ":"GAD","ಚಿಕ್ಕಮಗಳೂರು":"CKM",
+    "ಶಿವಮೊಗ್ಗ":"SMG","ತುಮಕೂರು":"TMK","ದಕ್ಷಿಣ ಕನ್ನಡ":"DK","ಉಡುಪಿ":"UDP","ಉತ್ತರ ಕನ್ನಡ":"UK",
+    "ಕೊಡಗು":"KDG","ಹಾಸನ":"HAS","ಚಾಮರಾಜನಗರ":"CHM","ಮಂಡ್ಯ":"MND","ಚಿತ್ರದುರ್ಗ":"CTD",
+    "ದಾವಣಗೆರೆ":"DVG","ಚಿಕ್ಕಬಳ್ಳಾಪುರ":"CBP","ಕೋಲಾರ":"KLR","ಕೊಪ್ಪಳ":"KPL","ಬಾಗಲಕೋಟೆ":"BAG",
+    "ಬೀದರ್":"BID","ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ":"BGR","ರಾಮನಗರ":"RMN","ಯಾದಗಿರಿ":"YDG","ವಿಜಯಪುರ":"VJP","ವಿಜಯನಗರ":"VJN"
+  };
+
+  function show(id) {
+    ['home-view','dashboard-view'].forEach(v => { const e = document.getElementById(v); if (e) e.classList.add('hidden'); });
+    const t = document.getElementById(id);
+    if (t) { t.classList.remove('hidden'); window.scrollTo(0,0); }
+  }
+  function toggleLoading(s) {
+    const el = document.getElementById('loading');
+    if (!el) return;
+    if (s) el.classList.remove('hidden');
+    else setTimeout(function() { el.classList.add('hidden'); }, 100);
+  }
+  function findUserProfile(authUid) {
+    return db.collection('users').where('authUid','==',authUid).limit(1).get()
+      .then(snap => snap.empty ? null : { ...snap.docs[0].data() });
+  }
+  function isKannadaOnly(text) {
+    if (!text || !text.trim()) return { ok: false, msg: 'ಖಾಲಿ ಇದೆ' };
+    if (/[a-zA-Z0-9]/.test(text)) return { ok: false, msg: 'ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರ/ಸಂಖ್ಯೆಗಳಿವೆ' };
+    if (!/[\u0C80-\u0CFF]/.test(text)) return { ok: false, msg: 'ಕನ್ನಡ ಅಕ್ಷರಗಳಿಲ್ಲ' };
+    return { ok: true };
+  }
+  function countLines(text) {
+    if (!text) return 0;
+    return text.split(/\r?\n/).filter(l => l.trim().length > 0).length;
+  }
+  function trimPoem(text) {
+    if (!text) return '';
+    var lines = text.split(/\r?\n/);
+    while (lines.length > 0 && lines[0].trim() === '') lines.shift();
+    while (lines.length > 0 && lines[lines.length-1].trim() === '') lines.pop();
+    return lines.join('\n');
+  }
+  function generateKavanaId() { return 'KAVANA' + Math.floor(1000 + Math.random() * 9000); }
+
+  const poemField = document.getElementById('kavana-text');
+  const lineCounter = document.getElementById('line-counter');
+  if (poemField && lineCounter) {
+    poemField.addEventListener('input', function() {
+      const n = countLines(this.value);
+      lineCounter.textContent = 'ಸಾಲುಗಳು: ' + n + ' / 6';
+      if (n > 6) { lineCounter.classList.add('over'); lineCounter.textContent = '⚠️ ಸಾಲುಗಳು: ' + n + ' / 6'; }
+      else lineCounter.classList.remove('over');
+    });
+  }
+
+  window.toggleHomeRules = function() {
+    const c = document.getElementById('home-rules-content');
+    const b = document.getElementById('home-rules-toggle');
+    if (c.classList.contains('hidden')) { c.classList.remove('hidden'); b.textContent = 'less <<'; }
+    else { c.classList.add('hidden'); b.textContent = 'more >>'; }
+  };
+
+  window.toggleRules = function() {
+    const c = document.getElementById('rules-content');
+    const b = document.getElementById('rules-toggle');
+    if (c.classList.contains('hidden')) { c.classList.remove('hidden'); b.textContent = 'less <<'; }
+    else { c.classList.add('hidden'); b.textContent = 'more >>'; }
+  };
+
+  async function loadDashboard(uid, profile) {
+    try {
+      document.getElementById('dash-userid').textContent = profile.userId;
+      document.getElementById('dash-name').textContent = profile.name;
+      const locationText = (profile.district || '—') + ', ' + (profile.country || '—');
+      document.getElementById('dash-district').textContent = locationText;
+
+      const es = await db.collection('entries').where('authUid','==',uid).limit(1).get();
+      if (!es.empty) {
+        const ed = es.docs[0].data();
+        document.getElementById('submission-form-container').classList.add('hidden');
+        document.getElementById('receipt-container').classList.remove('hidden');
+        document.getElementById('view-poem-title').textContent = ed.kavanaTitle;
+        document.getElementById('view-poem-text').textContent = trimPoem(ed.kavanaText);
+      } else {
+        document.getElementById('receipt-container').classList.add('hidden');
+        document.getElementById('submission-form-container').classList.remove('hidden');
+      }
+      show('dashboard-view');
+    } catch (err) { alert('Error: ' + err.message); }
+    finally { toggleLoading(false); }
+  }
+
+  auth.onAuthStateChanged(async function(user) {
+    if (!user) { show('home-view'); return; }
+    toggleLoading(true);
+    try {
+      const profile = await findUserProfile(user.uid);
+      if (!profile) { await auth.signOut(); toggleLoading(false); show('home-view'); return; }
+      const role = profile.role || 'contestant';
+      if (role === 'organizer' || role === 'evaluator' || role === 'judge') {
+        window.location.href = 'manage.html';
+        return;
+      }
+      await loadDashboard(user.uid, profile);
+    } catch (err) { toggleLoading(false); show('home-view'); }
   });
 
-  // 2. Disable keyboard shortcuts
+  window.handleLogout = async function() {
+    toggleLoading(true);
+    try { await auth.signOut(); toggleLoading(false); show('home-view'); }
+    catch (err) { toggleLoading(false); show('home-view'); }
+  };
+
+  document.getElementById('kavana-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const user = auth.currentUser;
+    if (!user) return;
+    const title = document.getElementById('kavana-title').value.trim();
+    const text = trimPoem(document.getElementById('kavana-text').value);
+    const perm = document.querySelector('input[name="permission"]:checked');
+    const orig = document.getElementById('check-original').checked;
+
+    const tc = isKannadaOnly(title);
+    if (!tc.ok) { alert('⚠️ ಶೀರ್ಷಿಕೆ: ' + tc.msg); return; }
+    const xc = isKannadaOnly(text);
+    if (!xc.ok) { alert('⚠️ ಕವನ: ' + xc.msg); return; }
+    const lines = countLines(text);
+    if (lines > 6) { alert('⚠️ ಗರಿಷ್ಠ 6 ಸಾಲುಗಳು. ನಿಮ್ಮ ಕವನದಲ್ಲಿ ' + lines + ' ಸಾಲುಗಳಿವೆ.'); return; }
+    if (lines < 1) { alert('⚠️ ಕವನ ಖಾಲಿ ಇದೆ'); return; }
+    if (!perm) { alert('ಪ್ರಕಟಣೆ ಒಪ್ಪಿಗೆ ಆಯ್ಕೆಮಾಡಿ'); return; }
+    if (!orig) { alert('ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಿ'); return; }
+
+    toggleLoading(true);
+    try {
+      const profile = await findUserProfile(user.uid);
+      const code = DISTRICT_CODES[profile.district] || 'GEN';
+      const judgeCode = 'DS-' + code + '-' + Math.floor(100 + Math.random() * 900);
+      const kavanaId = generateKavanaId();
+      await db.collection('entries').doc(profile.userId).set({
+        userId: profile.userId, authUid: user.uid, participantName: profile.name,
+        district: profile.district, country: profile.country || '', nationality: profile.nationality || 'bharatheeya',
+        kavanaId: kavanaId, kavanaTitle: title, kavanaText: text, judgeCode: judgeCode,
+        agreedToPublish: perm.value === 'yes', isOriginalWork: orig,
+        status: 'submitted', submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      toggleLoading(false);
+      alert('✅ ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!');
+      await loadDashboard(user.uid, profile);
+    } catch (err) { toggleLoading(false); alert('❌ ' + err.message); }
+  });
+})();
+</script>
+
+<!-- Anti-Hacking Script -->
+<script>
+(function() {
+  'use strict';
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
   document.addEventListener('keydown', function(e) {
     if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
     if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) { e.preventDefault(); return false; }
@@ -158,37 +440,16 @@
     if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
     if (e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.keyCode === 80)) { e.preventDefault(); return false; }
   });
-
-  // 3. Disable drag
-  document.addEventListener('dragstart', function(e) {
-    e.preventDefault();
-    return false;
-  });
-
-  // 4. DevTools detection
+  document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
   var threshold = 160;
   setInterval(function() {
-    var widthThreshold = window.outerWidth - window.innerWidth > threshold;
-    var heightThreshold = window.outerHeight - window.innerHeight > threshold;
-    if (widthThreshold || heightThreshold) {
-      console.clear();
-      console.log('%c⚠️ Developer tools detected.', 'color: red; font-size: 16px; font-weight: bold;');
-    }
+    var w = window.outerWidth - window.innerWidth > threshold;
+    var h = window.outerHeight - window.innerHeight > threshold;
+    if (w || h) { console.clear(); console.log('%c⚠️ DevTools', 'color:red;font-size:16px;font-weight:bold;'); }
   }, 1000);
-
-  // 5. Anti-iframe (clickjacking protection)
-  if (window.top !== window.self) {
-    window.top.location = window.self.location;
-  }
-
-  // 6. Disable copy/cut except on links
-  document.body.addEventListener('copy', function(e) {
-    if (!e.target.closest('a')) e.preventDefault();
-  });
-  document.body.addEventListener('cut', function(e) {
-    if (!e.target.closest('a')) e.preventDefault();
-  });
-
+  if (window.top !== window.self) window.top.location = window.self.location;
+  document.body.addEventListener('copy', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+  document.body.addEventListener('cut', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
 })();
 </script>
 
