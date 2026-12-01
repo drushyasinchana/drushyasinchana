@@ -10,128 +10,143 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body {
-    font-family: 'Noto Sans Kannada', sans-serif;
-    background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9);
-    min-height: 100vh;
-    color: #fff;
-    -webkit-user-select: none;
-    user-select: none;
-  }
+  body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9); min-height: 100vh; color: #fff; -webkit-user-select: none; user-select: none; }
   .selectable { -webkit-user-select: text; user-select: text; }
   .logo-glow { filter: drop-shadow(0 0 18px rgba(93,173,226,.6)); }
-  .blue-card {
-    background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85));
-    border: 2px solid #f39c12;
-  }
-  .btn-orange {
-    background: linear-gradient(135deg, #e67e22, #f39c12);
-    color: #0a2540; font-weight: 700; transition: all .25s;
-  }
-  .btn-orange:hover { transform: translateY(-2px); }
+  .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85)); border: 2px solid #f39c12; }
+  .btn-orange { background: linear-gradient(135deg, #e67e22, #f39c12); color: #0a2540; font-weight: 700; }
   .fade-in { animation: fadeIn .45s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  input, select {
-    background: rgba(10,37,64,.6);
-    border: 2px solid #5dade2;
-    color: #fff;
-    border-radius: 10px;
-    padding: 12px;
-    width: 100%;
-    box-sizing: border-box;
-    -webkit-user-select: text;
-    user-select: text;
-  }
-  input::placeholder { color: rgba(255,255,255,.5); }
+  input, select { background: rgba(10,37,64,.6); border: 2px solid #5dade2; color: #fff; border-radius: 10px; padding: 12px; width: 100%; box-sizing: border-box; -webkit-user-select: text; user-select: text; text-transform: capitalize; }
+  input::placeholder { color: rgba(255,255,255,.5); text-transform: none; }
   input:focus, select:focus { outline: none; border-color: #f39c12; }
   select option { background: #0a2540; color: #fff; }
   .error-box { background: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
-  .success-box { background: #16a34a; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+  .warning-box { background: #f59e0b; color: #0a2540; padding: 14px; border-radius: 10px; margin: 14px 0; font-weight: 700; font-size: .95rem; border: 2px dashed #0a2540; }
   .hidden { display: none !important; }
   .lbl { color: #f39c12; font-size: .85rem; font-weight: 700; margin-bottom: 4px; display: block; }
   .hint { color: #93c5fd; font-size: .75rem; margin-top: 2px; }
   .no-drag { -webkit-user-drag: none; user-drag: none; }
+  .check-icon { font-size: 4rem; color: #2ecc71; text-shadow: 0 0 20px rgba(46,204,113,.5); }
+  .nat-row { display: flex; align-items: center; gap: 8px; background: rgba(10,37,64,.5); padding: 10px; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+  .nat-row input[type="radio"] { width: 18px; height: 18px; min-width: 18px; accent-color: #f39c12; }
+  .nat-row span { font-size: .9rem; color: #e0f2fe; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field-row.single { grid-template-columns: 1fr; }
+  @media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+  .group-box { background: rgba(88,28,135,.4); border: 2px solid #a78bfa; border-radius: 12px; padding: 14px; }
+  .group-link { display: block; color: #c4b5fd; font-weight: 700; text-decoration: underline; word-break: break-all; font-size: .95rem; }
 </style>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;">
 
 <div class="max-w-md mx-auto min-h-screen px-4 py-6">
 
-  <!-- HEADER -->
+  <!-- LOGO -->
   <div class="text-center mb-4">
     <img src="logo.png" alt="Logo" class="logo-glow w-32 h-32 mx-auto object-contain no-drag" draggable="false">
-    <h1 class="text-2xl font-bold text-orange-400 mt-2">ನೋಂದಣಿ</h1>
-    <p class="text-blue-200 text-sm">ಕವನ ಸ್ಪರ್ಧೆಗೆ ಸೇರಿ</p>
-  </div>
-
-  <!-- STATUS BANNER -->
-  <div id="status-banner" class="blue-card rounded-xl p-3 text-center font-bold text-sm mb-4">
-    ಪರಿಶೀಲಿಸುತ್ತಿದೆ...
   </div>
 
   <!-- REGISTRATION FORM -->
   <div id="register-container" class="hidden fade-in">
     <div id="reg-error" class="hidden error-box"></div>
     <form id="register-form" class="blue-card rounded-2xl p-5 space-y-4">
+
       <div>
-        <label class="lbl">👤 ಪೂರ್ಣ ಹೆಸರು</label>
-        <input type="text" id="reg-name" placeholder="ಉದಾ: Venkatesh Murthy VM" required autocomplete="name">
-        <p class="hint">💡 ಹೆಸರು ಬರೆದು ಕೊನೆಯಲ್ಲಿ ನಿಮ್ಮ ಅಕ್ಷರಗಳನ್ನು ಸೇರಿಸಿ (ಉದಾ: VM, SNV)</p>
+        <label class="lbl">👤 ಹೆಸರು</label>
+        <input type="text" id="reg-name" placeholder="ನಿಮ್ಮ ಹೆಸರಿನ ಕೊನೆಯಲ್ಲಿ ಇನಿಶಿಯಲ್ಸ್ ಸೇರಿಸಿ" required autocomplete="name">
       </div>
+
       <div>
         <label class="lbl">📱 ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
-        <input type="tel" id="reg-mobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕೆಗಳು" required autocomplete="tel">
+        <input type="tel" id="reg-mobile" placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆಗೆ ಆದ್ಯತೆ)" required autocomplete="tel">
+        <p class="hint" id="mobile-hint">💡 ಭಾರತೀಯರಿಗೆ 10 ಅಂಕೆಗಳು</p>
       </div>
+
       <div>
-        <label class="lbl">📍 ಜಿಲ್ಲೆ</label>
-        <select id="reg-district" required>
-          <option value="">ಆಯ್ಕೆಮಾಡಿ</option>
-          <option>ಬಾಗಲಕೋಟೆ</option><option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option><option>ಬೆಂಗಳೂರು ನಗರ</option>
-          <option>ಬೆಳಗಾವಿ</option><option>ಬಳ್ಳಾರಿ</option><option>ಬೀದರ್</option><option>ಚಾಮರಾಜನಗರ</option>
-          <option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option><option>ಚಿಕ್ಕಮಗಳೂರು</option><option>ಚಿತ್ರದುರ್ಗ</option><option>ದಕ್ಷಿಣ ಕನ್ನಡ</option>
-          <option>ದಾವಣಗೆರೆ</option><option>ಧಾರವಾಡ</option><option>ಗದಗ</option><option>ಹಾಸನ</option><option>ಹಾವೇರಿ</option>
-          <option>ಕಲಬುರಗಿ</option><option>ಕೊಡಗು</option><option>ಕೋಲಾರ</option><option>ಕೊಪ್ಪಳ</option><option>ಮಂಡ್ಯ</option>
-          <option>ಮೈಸೂರು</option><option>ರಾಯಚೂರು</option><option>ರಾಮನಗರ</option><option>ಶಿವಮೊಗ್ಗ</option><option>ತುಮಕೂರು</option>
-          <option>ಉಡುಪಿ</option><option>ಉತ್ತರ ಕನ್ನಡ</option><option>ವಿಜಯಪುರ</option><option>ಯಾದಗಿರಿ</option><option>ವಿಜಯನಗರ</option>
-        </select>
+        <label class="nat-row">
+          <input type="radio" name="nationality" value="bharatheeya" checked onchange="onNationalityChange()">
+          <span>🇮🇳 ಭಾರತೀಯ (Bharatheeya)</span>
+        </label>
+        <label class="nat-row">
+          <input type="radio" name="nationality" value="anivaasi" onchange="onNationalityChange()">
+          <span>🌐 ಅನಿವಾಸಿ ಭಾರತೀಯ (NRI)</span>
+        </label>
       </div>
+
+      <div id="loc-row" class="field-row single">
+        <div>
+          <label class="lbl">📍 ಮೂಲ ಜಿಲ್ಲೆ</label>
+          <select id="reg-district" required>
+            <option value="">ಆಯ್ಕೆಮಾಡಿ</option>
+            <option>ಬಾಗಲಕೋಟೆ</option><option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option><option>ಬೆಂಗಳೂರು ನಗರ</option>
+            <option>ಬೆಳಗಾವಿ</option><option>ಬಳ್ಳಾರಿ</option><option>ಬೀದರ್</option><option>ಚಾಮರಾಜನಗರ</option>
+            <option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option><option>ಚಿಕ್ಕಮಗಳೂರು</option><option>ಚಿತ್ರದುರ್ಗ</option><option>ದಕ್ಷಿಣ ಕನ್ನಡ</option>
+            <option>ದಾವಣಗೆರೆ</option><option>ಧಾರವಾಡ</option><option>ಗದಗ</option><option>ಹಾಸನ</option><option>ಹಾವೇರಿ</option>
+            <option>ಕಲಬುರಗಿ</option><option>ಕೊಡಗು</option><option>ಕೋಲಾರ</option><option>ಕೊಪ್ಪಳ</option><option>ಮಂಡ್ಯ</option>
+            <option>ಮೈಸೂರು</option><option>ರಾಯಚೂರು</option><option>ರಾಮನಗರ</option><option>ಶಿವಮೊಗ್ಗ</option><option>ತುಮಕೂರು</option>
+            <option>ಉಡುಪಿ</option><option>ಉತ್ತರ ಕನ್ನಡ</option><option>ವಿಜಯಪುರ</option><option>ಯಾದಗಿರಿ</option><option>ವಿಜಯನಗರ</option>
+          </select>
+        </div>
+        <div id="country-section" class="hidden">
+          <label class="lbl">🌐 ಪ್ರಸ್ತುತ ದೇಶ</label>
+          <input type="text" id="reg-country" placeholder="ಉದಾ: UK, UAE, USA, Singapore">
+        </div>
+      </div>
+      <p class="hint">💡 NRI ಗಳು ಪ್ರಸ್ತುತ ದೇಶ ನಮೂದಿಸಿ</p>
+
       <button type="submit" class="btn-orange w-full py-3 rounded-xl">✅ ನೋಂದಣಿ ಮಾಡಿ</button>
       <a href="index.html" class="block text-center text-blue-200 underline text-sm py-2">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂದಿರುಗಿ</a>
     </form>
   </div>
 
-  <!-- CLOSED MESSAGE -->
+  <!-- CLOSED -->
   <div id="closed-container" class="hidden fade-in">
     <div class="blue-card rounded-2xl p-6 text-center">
       <div class="text-5xl mb-3">⏳</div>
       <h2 class="text-xl font-bold text-orange-400 mb-2">ನೋಂದಣಿ ಮುಚ್ಚಿದೆ</h2>
-      <p class="text-blue-200 text-sm mb-4">ಸ್ಪರ್ಧೆ ಪ್ರಾರಂಭವಾದಾಗ ನೋಂದಣಿ ತೆರೆಯಲಾಗುವುದು. ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ WhatsApp ಚಾನೆಲ್ ನೋಡಿ.</p>
-      <a href="about.html" class="inline-block btn-orange py-2 px-6 rounded-xl">📋 ನಿಯಮಗಳು ನೋಡಿ</a>
+      <p class="text-blue-200 text-sm mb-4">ಸ್ಪರ್ಧೆ ಪ್ರಾರಂಭವಾದಾಗ ನೋಂದಣಿ ತೆರೆಯಲಾಗುವುದು.</p>
+      <a href="index.html" class="inline-block btn-orange py-2 px-6 rounded-xl">← ಮುಖಪುಟ</a>
     </div>
   </div>
 
-  <!-- SUCCESS MESSAGE -->
+  <!-- SUCCESS -->
   <div id="success-container" class="hidden fade-in">
     <div class="blue-card rounded-2xl p-6 text-center space-y-4">
-      <div class="text-5xl">✅</div>
+      <div class="check-icon">✅</div>
       <h2 class="text-2xl font-bold text-orange-400">ನೋಂದಣಿ ಯಶಸ್ವಿ!</h2>
+
+      <div class="warning-box">
+        ⚠️ ಈ ಕೆಳಗಿನ User ID ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಈಗಲೇ<br>
+        📸 ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದಿಟ್ಟುಕೊಳ್ಳಿ ಅಥವಾ<br>
+        📝 ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ ಅಥವಾ<br>
+        📷 ಫೋಟೋ ತೆಗೆದಿಟ್ಟುಕೊಳ್ಳಿ
+      </div>
+
       <div class="bg-blue-900/60 rounded-xl p-4 border-2 border-orange-400">
         <p class="text-blue-200 text-sm">ನಿಮ್ಮ User ID:</p>
         <p id="success-userid" class="text-3xl font-mono font-bold text-orange-400">—</p>
-        <p class="text-blue-200 text-sm mt-3">ಪಾಸ್‌ವರ್ಡ್:</p>
-        <p class="text-xl font-mono font-bold text-white">drushyA@1234</p>
+        <p class="text-blue-200 text-sm mt-3">ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್:</p>
+        <!-- UPDATED: dynamic password field -->
+        <p id="success-password" class="text-2xl font-mono font-bold text-white">—</p>
       </div>
-      <p class="text-yellow-300 text-xs font-bold">⚠️ ಈ ವಿವರಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಿಕೊಳ್ಳಿ!</p>
+ <p class="text-yellow-300 text-xs font-bold">⚠️ ಈ ವಿವರಗಳನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ!</p>
+
+      <div class="group-box">
+        <a href="https://tinyurl.com/52bfm9p8" target="_blank" rel="noopener" class="group-link selectable">https://tinyurl.com/52bfm9p8</a>
+        <p class="text-yellow-300 text-sm font-bold mt-2">ತಾತ್ಕಾಲಿಕವಾಗಿ ಗ್ರೂಪ್ ಸೇರಲು ಈ ಲಿಂಕ್ ಬಳಸಿ 👆🏼</p>
+      </div>
+
+     
+
       <div class="space-y-2">
-        <a href="index.html" class="block btn-orange py-3 rounded-xl">🔐 ಈಗ ಲಾಗಿನ್ ಮಾಡಿ</a>
-        <a href="about.html" class="block text-center text-blue-200 underline text-sm py-2">📋 ನಿಯಮಗಳು ನೋಡಿ</a>
+        <a href="login.html" class="block btn-orange py-3 rounded-xl">🔐 ಲಾಗಿನ್ ಮಾಡಿ</a>
       </div>
     </div>
   </div>
 
 </div>
 
-<!-- LOADING OVERLAY -->
 <div id="loading" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
   <div class="blue-card p-5 rounded-xl flex items-center space-x-3">
     <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-400"></div>
@@ -139,26 +154,37 @@
   </div>
 </div>
 
-<!-- Firebase SDKs -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="js/register.js"></script>
 
-<!-- App Logic -->
-<script src="register.js"></script>
-
-<!-- Anti-Hacking Script -->
 <script>
+window.onNationalityChange = function() {
+  const nat = document.querySelector('input[name="nationality"]:checked').value;
+  const countrySection = document.getElementById('country-section');
+  const countryInput = document.getElementById('reg-country');
+  const locRow = document.getElementById('loc-row');
+  const mobileHint = document.getElementById('mobile-hint');
+
+  if (nat === 'bharatheeya') {
+    countrySection.classList.add('hidden');
+    locRow.classList.add('single');
+    countryInput.value = 'India';
+    countryInput.removeAttribute('required');
+    mobileHint.textContent = '💡 ಭಾರತೀಯರಿಗೆ 10 ಅಂಕೆಗಳು';
+  } else {
+    countrySection.classList.remove('hidden');
+    locRow.classList.remove('single');
+    countryInput.value = '';
+    countryInput.setAttribute('required', 'required');
+    mobileHint.textContent = '💡 NRI ಗಳಿಗೆ 10-15 ಅಂಕೆಗಳು (ದೇಶ ಕೋಡ್ ಬೇಡ)';
+  }
+};
+
 (function() {
   'use strict';
-
-  // 1. Disable right-click
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-    return false;
-  });
-
-  // 2. Disable keyboard shortcuts
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
   document.addEventListener('keydown', function(e) {
     if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
     if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) { e.preventDefault(); return false; }
@@ -166,39 +192,17 @@
     if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) { e.preventDefault(); return false; }
     if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
     if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
-    if (e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.keyCode === 80)) { e.preventDefault(); return false; }
   });
-
-  // 3. Disable drag
-  document.addEventListener('dragstart', function(e) {
-    e.preventDefault();
-    return false;
-  });
-
-  // 4. DevTools detection
+  document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
   var threshold = 160;
   setInterval(function() {
-    var widthThreshold = window.outerWidth - window.innerWidth > threshold;
-    var heightThreshold = window.outerHeight - window.innerHeight > threshold;
-    if (widthThreshold || heightThreshold) {
-      console.clear();
-      console.log('%c⚠️ Developer tools detected.', 'color: red; font-size: 16px; font-weight: bold;');
-    }
+    var w = window.outerWidth - window.innerWidth > threshold;
+    var h = window.outerHeight - window.innerHeight > threshold;
+    if (w || h) { console.clear(); console.log('%c⚠️ DevTools', 'color:red;font-size:16px;font-weight:bold;'); }
   }, 1000);
-
-  // 5. Anti-iframe (clickjacking protection)
-  if (window.top !== window.self) {
-    window.top.location = window.self.location;
-  }
-
-  // 6. Disable copy/cut except on links
-  document.body.addEventListener('copy', function(e) {
-    if (!e.target.closest('a')) e.preventDefault();
-  });
-  document.body.addEventListener('cut', function(e) {
-    if (!e.target.closest('a')) e.preventDefault();
-  });
-
+  if (window.top !== window.self) window.top.location = window.self.location;
+  document.body.addEventListener('copy', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+  document.body.addEventListener('cut', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
 })();
 </script>
 

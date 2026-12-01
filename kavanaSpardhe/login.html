@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://*.firebaseio.com https://*.googleapis.com https://*.google.com;">
+<meta name="referrer" content="no-referrer">
+<title>ದೃಶ್ಯಸಿಂಚನ - ಲಾಗಿನ್</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9); min-height: 100vh; color: #fff; -webkit-user-select: none; user-select: none; }
+  .selectable { -webkit-user-select: text; user-select: text; }
+  .logo-glow { filter: drop-shadow(0 0 18px rgba(93,173,226,.6)); }
+  .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85)); border: 2px solid #f39c12; }
+  .btn-orange { background: linear-gradient(135deg, #e67e22, #f39c12); color: #0a2540; font-weight: 700; transition: all .25s; }
+  .btn-orange:hover { transform: translateY(-2px); }
+  .fade-in { animation: fadeIn .45s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  input { background: rgba(10,37,64,.6); border: 2px solid #5dade2; color: #fff; border-radius: 10px; padding: 12px; width: 100%; box-sizing: border-box; -webkit-user-select: text; user-select: text; }
+  input::placeholder { color: rgba(255,255,255,.5); }
+  input:focus { outline: none; border-color: #f39c12; }
+  .error-box { background: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+  .hidden { display: none !important; }
+  .lbl { color: #f39c12; font-size: .85rem; font-weight: 700; margin-bottom: 4px; display: block; }
+  .hint { color: #93c5fd; font-size: .75rem; margin-top: 2px; }
+  .no-drag { -webkit-user-drag: none; user-drag: none; }
+</style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+<div class="max-w-md mx-auto min-h-screen px-4 py-6">
+
+  <!-- HEADER -->
+  <div class="text-center mb-6">
+    <img src="logo.png" alt="Logo" class="logo-glow w-32 h-32 mx-auto object-contain no-drag" draggable="false">
+    <h1 class="text-2xl font-bold text-orange-400 mt-2">ಲಾಗಿನ್</h1>
+    <p class="text-blue-200 text-sm">ನಿಮ್ಮ ಖಾತೆಗೆ ಪ್ರವೇಶಿಸಿ</p>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div id="login-container" class="fade-in">
+    <div id="login-error" class="hidden error-box"></div>
+    <form id="login-form" class="blue-card rounded-2xl p-5 space-y-4">
+      <div>
+        <label class="lbl">🆔 User ID</label>
+        <input type="text" id="login-userid" placeholder="User ID ನಮೂದಿಸಿ" required autocomplete="username">
+        <p class="hint">💡 ನೋಂದಣಿ ಸಮಯದಲ್ಲಿ ಪಡೆದ User ID ನಮೂದಿಸಿ</p>
+      </div>
+      <div>
+        <label class="lbl">🔒 ಪಾಸ್‌ವರ್ಡ್</label>
+        <!-- UPDATED: no pre-filled value, empty by default -->
+        <input type="password" id="login-password" placeholder="ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್" required autocomplete="current-password">
+        <p class="hint">💡 ನೋಂದಣಿ ಸಮಯದಲ್ಲಿ ಪಡೆದ ನಿಮ್ಮದೇ ಆದ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ</p>
+      </div>
+      <button type="submit" class="btn-orange w-full py-3 rounded-xl">🔐 ಲಾಗಿನ್ ಮಾಡಿ</button>
+      <div class="text-center space-y-2 pt-2">
+        <a href="register.html" class="block text-blue-200 underline text-sm">📝 ಹೊಸ ನೋಂದಣಿ ಮಾಡಿ</a>
+        <a href="index.html" class="block text-blue-200 underline text-sm">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂದಿರುಗಿ</a>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<!-- LOADING OVERLAY -->
+<div id="loading" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+  <div class="blue-card p-5 rounded-xl flex items-center space-x-3">
+    <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-400"></div>
+    <span class="text-orange-300 font-bold">ನಿರೀಕ್ಷಿಸಿ...</span>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="js/login.js"></script>
+
+<!-- Anti-Hacking Script -->
+<script>
+(function() {
+  'use strict';
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.keyCode === 80)) { e.preventDefault(); return false; }
+  });
+  document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+  var threshold = 160;
+  setInterval(function() {
+    var widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    var heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    if (widthThreshold || heightThreshold) {
+      console.clear();
+      console.log('%c⚠️ Developer tools detected.', 'color: red; font-size: 16px; font-weight: bold;');
+    }
+  }, 1000);
+  if (window.top !== window.self) window.top.location = window.self.location;
+  document.body.addEventListener('copy', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+  document.body.addEventListener('cut', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+})();
+</script>
+
+</body>
+</html>
