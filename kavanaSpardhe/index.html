@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:;">
+<meta name="referrer" content="no-referrer">
+<title>ದೃಶ್ಯಸಿಂಚನ - ಕವನ ಸ್ಪರ್ಧೆ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9); min-height: 100vh; color: #fff; -webkit-user-select: none; user-select: none; }
+  .selectable { -webkit-user-select: text; user-select: text; }
+  .logo-glow { filter: drop-shadow(0 0 18px rgba(93,173,226,.6)); }
+  .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.85), rgba(41,128,185,.85)); border: 2px solid #f39c12; }
+  .btn-orange { background: linear-gradient(135deg, #e67e22, #f39c12); color: #0a2540; font-weight: 700; transition: all .25s; }
+  .btn-orange:hover { transform: translateY(-2px); }
+  .fade-in { animation: fadeIn .45s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .hidden { display: none !important; }
+  .no-drag { -webkit-user-drag: none; user-drag: none; }
+  .rules-box { background: rgba(10,37,64,.5); border: 1px solid #f39c12; border-radius: 10px; padding: 12px; margin: 10px 0; }
+  .rules-title { color: #f39c12; font-weight: 700; font-size: 1rem; }
+  .toggle-btn { background: none; border: none; color: #f39c12; cursor: pointer; font-size: .8rem; font-weight: 700; }
+  .toggle-btn:hover { text-decoration: underline; }
+  .home-rule-box { background: rgba(10,37,64,.5); border-left: 4px solid #f39c12; padding: 12px; margin-bottom: 10px; border-radius: 8px; }
+  .home-rule-title { color: #f39c12; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .home-rule-text { font-size: .85rem; color: #e0f2fe; line-height: 1.4; }
+  .home-rule-text ul { list-style: disc; padding-left: 18px; margin-top: 4px; }
+  .home-rule-text li { margin-bottom: 3px; }
+  .wa-icon { display: inline-block; vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+<div class="max-w-md mx-auto min-h-screen px-4 py-6 fade-in space-y-4">
+
+  <!-- LOGO -->
+  <div class="text-center mb-4">
+    <img src="logo.png" alt="Logo" class="logo-glow w-28 h-28 mx-auto object-contain no-drag" draggable="false">
+  </div>
+
+  <!-- Title Card -->
+  <div class="blue-card rounded-2xl p-6 text-center">
+    <p class="text-orange-300 text-lg font-semibold">ದೃಶ್ಯಸಿಂಚನ ವತಿಯಿಂದ</p>
+    <h1 class="text-4xl font-black text-orange-400 mt-1">ಕವನ ಸ್ಪರ್ಧೆ</h1>
+  </div>
+      <!-- HIGHLIGHTED DEADLINE NOTICE -->
+      <div class="mt-4 bg-yellow-400 border-2 border-yellow-200 rounded-xl p-3 shadow-[0_0_20px_rgba(250,204,21,0.8)]">
+        <p class="text-gray-900 font-black text-lg text-center">
+          ⏰ ಸ್ಪರ್ಧೆಯು ಡಿಸೆಂಬರ್ 15, 2026 ರವರೆಗೆ ತೆರೆದಿರುತ್ತದೆ
+        </p>
+        <p class="text-gray-900 font-bold text-base text-center mt-1">
+          📢 ಆಸಕ್ತರಿಗೆ ತಿಳಿಸಿ!
+        </p>
+      </div>
+  <!-- Action Buttons -->
+  <a href="register.html" class="btn-orange w-full py-4 rounded-2xl text-xl text-center block">📝 ಈಗಲೇ ನೋಂದಾಯಿಸಿ</a>
+  <a href="login.html" class="block w-full py-3 text-orange-300 border border-orange-400 rounded-xl text-sm text-center">🔐 ಲಾಗಿನ್</a>
+
+  <!-- Collapsible Detailed Rules -->
+  <div class="rules-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="rules-title">📋 ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು</span>
+      <button type="button" class="toggle-btn" id="home-rules-toggle" onclick="toggleHomeRules()">more &gt;&gt;</button>
+    </div>
+    <div id="home-rules-content" class="hidden">
+      <div class="home-rule-box"><div class="home-rule-title">🎟️ ಪ್ರವೇಶ</div><div class="home-rule-text">ಪ್ರವೇಶ ಉಚಿತ</div></div>
+      <div class="home-rule-box"><div class="home-rule-title">📝 ಕವನ ರಚನೆ</div><div class="home-rule-text">ಹಾಸ್ಯಭರಿತ 6 ಸಾಲುಗಳುಳ್ಳ ಹನಿಗವನಗಳನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ</div></div>
+      <div class="home-rule-box"><div class="home-rule-title">🔐 ನೋಂದಣಿ</div><div class="home-rule-text"><p>ನೋಂದಣಿಯಾದವರು ಮಾತ್ರ ಕವನ ಸಲ್ಲಿಸಬಹುದು</p><p class="mt-1">ಸ್ಥಳೀಯ ದಿನಪತ್ರಿಕೆ ಹಾಗೂ ಕವನಸಂಕಲನ ಪುಸ್ತಕದಲ್ಲಿ ಪ್ರಕಟಿಸಲು ನೋಂದಣಿ ಸಮಯದಲ್ಲೇ ತಮ್ಮ ಅನುಮತಿ ಕೋರಲಾಗುವುದು</p></div></div>
+      <div class="home-rule-box">
+        <div class="home-rule-title">⚠️ ಕವನದ ನಿಯಮಗಳು</div>
+        <div class="home-rule-text">
+          <ul>
+            <li>ಕವನವು <b>ಸ್ವರಚಿತ</b>ವಾಗಿರಬೇಕು</li>
+            <li><b>ಕೃತಿಚೌರ್ಯ ಸಲ್ಲದು</b></li>
+            <li><b>AI ಬಳಸಿ ರಚಿಸುವಂತಿಲ್ಲ</b></li>
+            <li><b>ಅಶ್ಲೀಲ ಪದಗಳನ್ನು ಬಳಸುವಂತಿಲ್ಲ</b></li>
+            <li>ಯಾವುದೇ <b>ವ್ಯಕ್ತಿ, ಧರ್ಮ ಅಥವಾ ರಾಜಕೀಯ ಪಕ್ಷ</b>ದ ವಿರುದ್ಧ ಇರಬಾರದು</li>
+            <li>ಹಾಸ್ಯಭರಿತ 6 ಸಾಲುಗಳ ಹನಿಗವನ ಮಾತ್ರ</li>
+            <li style="color:#f87171; font-weight:700;">⚠️ಯಾವುದೇ ನಿಯಮ ಉಲ್ಲಂಘಿಸಿದಲ್ಲಿ ಕವನವನ್ನು ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗುವುದಿಲ್ಲ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="home-rule-box"><div class="home-rule-title">💻 ಆನ್ಲೈನ್ ಸ್ಪರ್ಧೆ</div><div class="home-rule-text"><p>ಸ್ಪರ್ಧೆಗಾಗಿ ಕವನಗಳನ್ನು ಆನ್ಲೈನ್ ಮೂಲಕ ಸಲ್ಲಿಸಬೇಕಾಗುತ್ತದೆ ವಾಟ್ಸಪ್ ನಲ್ಲಿ ಅಲ್ಲ</p><p class="mt-1">ಸ್ಪರ್ಧಿಗಳ ವಿವರಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ಕವನಗಳನ್ನು ತೀರ್ಪುಗಾರರಿಗೆ ಕಳುಹಿಸಲಾಗುವುದು</p></div></div>
+      <div class="home-rule-box"><div class="home-rule-title">⚖️ ತೀರ್ಪು</div><div class="home-rule-text"><p>ತೀರ್ಪುಗಾರರ ಆಯ್ಕೆಯೇ ಅಂತಿಮ</p><p class="mt-1">ಪ್ರಸಿದ್ಧ ಸಾಹಿತಿಗಳು ಹಾಗೂ ಕವಿಗಳು ತೀರ್ಪುಗಾರರಾಗಿರುತ್ತಾರೆ, ಅವರ ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ತೀರ್ಪಿನವರೆಗೂ ಗೌಪ್ಯವಾಗಿಡಲಾಗುವುದು</p></div></div>
+      <div class="home-rule-box"><div class="home-rule-title">🤝 ಉದ್ದೇಶ</div><div class="home-rule-text"><p>ಇದು ದೃಶ್ಯಸಿಂಚನದ ವತಿಯಿಂದ ಸಾಹಿತ್ಯಾಸಕ್ತಿಯಿಂದ ನಡೆಸಲಾಗುತ್ತಿದೆ.</p><p class="mt-1">ಸ್ಪರ್ಧಿಗಳ ಸಾಹಿತ್ಯಾಸಕ್ತಿಗೆ ಬೆಂಬಲ ನೀಡುವುದಷ್ಟೇ ಉದ್ದೇಶ ಹಣಕಾಸಿನ ವ್ಯವಹಾರ ಇರುವುದಿಲ್ಲ</p><p class="mt-1">ಎಲ್ಲರ ಸಹಕಾರ ಅಗತ್ಯ</p></div></div>
+      <div class="home-rule-box"><div class="home-rule-title">✨ ಪಾರದರ್ಶಕತೆ</div><div class="home-rule-text">ಸ್ಪರ್ಧೆಯು ಸಂಪೂರ್ಣ ತಾಂತ್ರಿಕವಾಗಿ ಹಾಗೂ ಪಾರದರ್ಶಕವಾಗಿ ನಡೆಸಲಾಗುವುದು</div></div>
+      <div class="home-rule-box"><div class="home-rule-title">🏆 ಬಹುಮಾನ</div><div class="home-rule-text">ವಿಜೇತರಿಗೆ ಪ್ರಶಸ್ತಿ ಪತ್ರ ಹಾಗೂ ಬಹುಮಾನ ನೀಡಲಾಗುವುದು</div></div>
+    </div>
+  </div>
+
+  <!-- WhatsApp -->
+  <div class="blue-card rounded-2xl p-5 text-center space-y-3">
+    <p class="text-orange-300 font-bold text-lg">
+      <svg class="wa-icon" width="22" height="22" viewBox="0 0 32 32" fill="#25D366"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7L2 30l7.1-1.8c2 1.1 4.3 1.7 6.6 1.7 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A11.4 11.4 0 0 1 4.5 16C4.5 9.7 9.7 4.5 16 4.5S27.5 9.7 27.5 16 22.3 27.5 16 27.5zm6.3-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.1-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.4-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.6.7.2 1.4.2 1.9.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
+      WhatsApp ಚಾನೆಲ್‌ಗೆ ಸೇರಲು
+    </p>
+    <a href="https://tinyurl.com/sv53xdkp" target="_blank" rel="noopener" class="block text-orange-400 underline font-semibold selectable">Channel →</a>
+    <div class="border-t border-orange-400/30 pt-3">
+      <a href="https://tinyurl.com/52bfm9p8" target="_blank" rel="noopener" class="block text-green-400 underline font-semibold selectable">
+        <svg class="wa-icon" width="18" height="18" viewBox="0 0 32 32" fill="#25D366"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7L2 30l7.1-1.8c2 1.1 4.3 1.7 6.6 1.7 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A11.4 11.4 0 0 1 4.5 16C4.5 9.7 9.7 4.5 16 4.5S27.5 9.7 27.5 16 22.3 27.5 16 27.5zm6.3-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.1-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.4-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.6.7.2 1.4.2 1.9.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
+        https://tinyurl.com/52bfm9p8
+      </a>
+      <p class="text-yellow-300 text-sm font-bold mt-1">ತಾತ್ಕಾಲಿಕವಾಗಿ ಗ್ರೂಪ್ ಸೇರಲು ಈ ಲಿಂಕ್ ಬಳಸಿ 👆🏼</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+window.toggleHomeRules = function() {
+  const c = document.getElementById('home-rules-content');
+  const b = document.getElementById('home-rules-toggle');
+  if (c.classList.contains('hidden')) { c.classList.remove('hidden'); b.textContent = 'less <<'; }
+  else { c.classList.add('hidden'); b.textContent = 'more >>'; }
+};
+(function() {
+  'use strict';
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
+  });
+  document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+  if (window.top !== window.self) window.top.location = window.self.location;
+  document.body.addEventListener('copy', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+  document.body.addEventListener('cut', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+})();
+</script>
+
+</body>
+</html>
