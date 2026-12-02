@@ -18,7 +18,8 @@
   .fade-in { animation: fadeIn .45s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   input, select { background: rgba(10,37,64,.6); border: 2px solid #5dade2; color: #fff; border-radius: 10px; padding: 12px; width: 100%; box-sizing: border-box; -webkit-user-select: text; user-select: text; text-transform: capitalize; }
-  input::placeholder { color: rgba(255,255,255,.5); text-transform: none; }
+  /* VERY TRANSPARENT placeholders */
+  input::placeholder { color: rgba(255,255,255,.18); text-transform: none; opacity: 0.35; }
   input:focus, select:focus { outline: none; border-color: #f39c12; }
   select option { background: #0a2540; color: #fff; }
   .error-box { background: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
@@ -76,16 +77,41 @@
 
       <div id="loc-row" class="field-row single">
         <div>
-          <label class="lbl">📍 ಮೂಲ ಜಿಲ್ಲೆ</label>
+          <label class="lbl" id="district-label">📍 ಜಿಲ್ಲೆ</label>
           <select id="reg-district" required>
             <option value="">ಆಯ್ಕೆಮಾಡಿ</option>
-            <option>ಬಾಗಲಕೋಟೆ</option><option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option><option>ಬೆಂಗಳೂರು ನಗರ</option>
-            <option>ಬೆಳಗಾವಿ</option><option>ಬಳ್ಳಾರಿ</option><option>ಬೀದರ್</option><option>ಚಾಮರಾಜನಗರ</option>
-            <option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option><option>ಚಿಕ್ಕಮಗಳೂರು</option><option>ಚಿತ್ರದುರ್ಗ</option><option>ದಕ್ಷಿಣ ಕನ್ನಡ</option>
-            <option>ದಾವಣಗೆರೆ</option><option>ಧಾರವಾಡ</option><option>ಗದಗ</option><option>ಹಾಸನ</option><option>ಹಾವೇರಿ</option>
-            <option>ಕಲಬುರಗಿ</option><option>ಕೊಡಗು</option><option>ಕೋಲಾರ</option><option>ಕೊಪ್ಪಳ</option><option>ಮಂಡ್ಯ</option>
-            <option>ಮೈಸೂರು</option><option>ರಾಯಚೂರು</option><option>ರಾಮನಗರ</option><option>ಶಿವಮೊಗ್ಗ</option><option>ತುಮಕೂರು</option>
-            <option>ಉಡುಪಿ</option><option>ಉತ್ತರ ಕನ್ನಡ</option><option>ವಿಜಯಪುರ</option><option>ಯಾದಗಿರಿ</option><option>ವಿಜಯನಗರ</option>
+            <!-- Sorted by Kannada varnamale -->
+            <option>ಉಡುಪಿ</option>
+            <option>ಉತ್ತರ ಕನ್ನಡ</option>
+            <option>ಕಲಬುರಗಿ</option>
+            <option>ಕೊಡಗು</option>
+            <option>ಕೊಪ್ಪಳ</option>
+            <option>ಕೋಲಾರ</option>
+            <option>ಗದಗ</option>
+            <option>ಚಾಮರಾಜನಗರ</option>
+            <option>ಚಿಕ್ಕಬಳ್ಳಾಪುರ</option>
+            <option>ಚಿಕ್ಕಮಗಳೂರು</option>
+            <option>ಚಿತ್ರದುರ್ಗ</option>
+            <option>ತುಮಕೂರು</option>
+            <option>ದಕ್ಷಿಣ ಕನ್ನಡ</option>
+            <option>ದಾವಣಗೆರೆ</option>
+            <option>ಧಾರವಾಡ</option>
+            <option>ಬಾಗಲಕೋಟೆ</option>
+            <option>ಬಳ್ಳಾರಿ</option>
+            <option>ಬೀದರ್</option>
+            <option>ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ</option>
+            <option>ಬೆಂಗಳೂರು ನಗರ</option>
+            <option>ಬೆಳಗಾವಿ</option>
+            <option>ಮಂಡ್ಯ</option>
+            <option>ಮೈಸೂರು</option>
+            <option>ಯಾದಗಿರಿ</option>
+            <option>ರಾಮನಗರ</option>
+            <option>ರಾಯಚೂರು</option>
+            <option>ವಿಜಯನಗರ</option>
+            <option>ವಿಜಯಪುರ</option>
+            <option>ಶಿವಮೊಗ್ಗ</option>
+            <option>ಹಾವೇರಿ</option>
+            <option>ಹಾಸನ</option>
           </select>
         </div>
         <div id="country-section" class="hidden">
@@ -93,7 +119,7 @@
           <input type="text" id="reg-country" placeholder="ಉದಾ: UK, UAE, USA, Singapore">
         </div>
       </div>
-      <p class="hint">💡 NRI ಗಳು ಪ್ರಸ್ತುತ ದೇಶ ನಮೂದಿಸಿ</p>
+      <p class="hint" id="district-hint"></p>
 
       <button type="submit" class="btn-orange w-full py-3 rounded-xl">✅ ನೋಂದಣಿ ಮಾಡಿ</button>
       <a href="index.html" class="block text-center text-blue-200 underline text-sm py-2">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂದಿರುಗಿ</a>
@@ -127,17 +153,15 @@
         <p class="text-blue-200 text-sm">ನಿಮ್ಮ User ID:</p>
         <p id="success-userid" class="text-3xl font-mono font-bold text-orange-400">—</p>
         <p class="text-blue-200 text-sm mt-3">ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್:</p>
-        <!-- UPDATED: dynamic password field -->
         <p id="success-password" class="text-2xl font-mono font-bold text-white">—</p>
       </div>
- <p class="text-yellow-300 text-xs font-bold">⚠️ ಈ ವಿವರಗಳನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ!</p>
 
       <div class="group-box">
         <a href="https://tinyurl.com/52bfm9p8" target="_blank" rel="noopener" class="group-link selectable">https://tinyurl.com/52bfm9p8</a>
         <p class="text-yellow-300 text-sm font-bold mt-2">ತಾತ್ಕಾಲಿಕವಾಗಿ ಗ್ರೂಪ್ ಸೇರಲು ಈ ಲಿಂಕ್ ಬಳಸಿ 👆🏼</p>
       </div>
 
-     
+      <p class="text-yellow-300 text-xs font-bold">⚠️ ಈ ವಿವರಗಳನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ!</p>
 
       <div class="space-y-2">
         <a href="login.html" class="block btn-orange py-3 rounded-xl">🔐 ಲಾಗಿನ್ ಮಾಡಿ</a>
@@ -160,12 +184,15 @@
 <script src="js/register.js"></script>
 
 <script>
+// Toggle nationality and update district label
 window.onNationalityChange = function() {
   const nat = document.querySelector('input[name="nationality"]:checked').value;
   const countrySection = document.getElementById('country-section');
   const countryInput = document.getElementById('reg-country');
   const locRow = document.getElementById('loc-row');
   const mobileHint = document.getElementById('mobile-hint');
+  const districtLabel = document.getElementById('district-label');
+  const districtHint = document.getElementById('district-hint');
 
   if (nat === 'bharatheeya') {
     countrySection.classList.add('hidden');
@@ -173,12 +200,16 @@ window.onNationalityChange = function() {
     countryInput.value = 'India';
     countryInput.removeAttribute('required');
     mobileHint.textContent = '💡 ಭಾರತೀಯರಿಗೆ 10 ಅಂಕೆಗಳು';
+    districtLabel.textContent = '📍 ಜಿಲ್ಲೆ';
+    districtHint.textContent = '';
   } else {
     countrySection.classList.remove('hidden');
     locRow.classList.remove('single');
     countryInput.value = '';
     countryInput.setAttribute('required', 'required');
     mobileHint.textContent = '💡 NRI ಗಳಿಗೆ 10-15 ಅಂಕೆಗಳು (ದೇಶ ಕೋಡ್ ಬೇಡ)';
+    districtLabel.textContent = '📍 ಪ್ರತಿನಿಧಿಸುವ ಜಿಲ್ಲೆ';
+    districtHint.textContent = '💡 NRI ಗಳು ಪ್ರಸ್ತುತ ದೇಶ ನಮೂದಿಸಿ';
   }
 };
 
