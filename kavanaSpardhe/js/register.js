@@ -42,6 +42,19 @@
     return 'Drushya' + (L[0]||'X') + (L[2]||L[L.length-1]||'X') + (mobile[0]||'0') + (mobile[4]||'0') + (mobile[8]||'0');
   }
 
+  function capitalizeName(name) {
+    return name.split(/\s+/).map(function(w) {
+      if (!w) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    }).join(' ');
+  }
+
+  // NEW: Function to check if name is English only
+  function isEnglishName(name) {
+    // Allows only English letters (a-z, A-Z), spaces, dots, and hyphens
+    return /^[a-zA-Z\s.\-]+$/.test(name);
+  }
+
   async function checkCompetition() {
     try {
       const snap = await db.collection('competitions').where('isOpen','==',true).limit(1).get();
@@ -109,6 +122,13 @@
     hide('reg-error');
 
     const rawName = document.getElementById('reg-name').value.trim();
+    
+    // NEW: Validate that name is in English
+    if (!isEnglishName(rawName)) {
+      showError('⚠️ ಹೆಸರು: ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಮಾತ್ರ ಬರೆಯಿರಿ (Name must be in English only)');
+      return;
+    }
+
     const name = capitalizeName(rawName);
     const mobile = document.getElementById('reg-mobile').value.trim();
     const nationality = document.querySelector('input[name="nationality"]:checked').value;
