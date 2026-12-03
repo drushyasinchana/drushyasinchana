@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://*.firebaseio.com https://*.googleapis.com https://*.google.com;">
+<title>ದೃಶ್ಯಸಿಂಚನ - ಲೈವ್ ಅಂಕಿಅಂಶಗಳು</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9); min-height: 100vh; color: #fff; }
+  .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.9), rgba(41,128,185,.9)); border: 2px solid #f39c12; }
+  .btn-orange { background: linear-gradient(135deg, #e67e22, #f39c12); color: #0a2540; font-weight: 700; }
+  input { background: rgba(10,37,64,.6); border: 2px solid #5dade2; color: #fff; border-radius: 8px; padding: 10px; width: 100%; box-sizing: border-box; }
+  input:focus { outline: none; border-color: #f39c12; }
+  .hidden { display: none !important; }
+  .error-box { background: #dc2626; padding: 10px; border-radius: 8px; margin: 10px 0; }
+  .stat-card { background: rgba(10,37,64,.6); border: 2px solid #f39c12; border-radius: 12px; padding: 16px; text-align: center; }
+  .stat-number { font-size: 2rem; font-weight: 900; color: #f39c12; }
+  .stat-label { font-size: .75rem; color: #93c5fd; margin-top: 4px; }
+  .live-dot { display: inline-block; width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; animation: pulse 1.5s infinite; margin-right: 6px; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .bar-container { background: rgba(10,37,64,.4); border-radius: 8px; overflow: hidden; height: 24px; position: relative; margin-top: 6px; }
+  .bar-fill { background: linear-gradient(90deg, #f39c12, #e67e22); height: 100%; border-radius: 8px; transition: width .6s ease; }
+  .bar-label { position: absolute; top: 0; left: 8px; line-height: 24px; font-size: .75rem; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .bar-count { position: absolute; top: 0; right: 8px; line-height: 24px; font-size: .75rem; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .section-title { color: #f39c12; font-weight: 700; font-size: 1rem; margin-bottom: 12px; border-bottom: 2px solid #f39c12; padding-bottom: 6px; }
+  .row-item { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(93,173,226,.2); }
+  .row-name { flex: 1; font-size: .85rem; color: #e0f2fe; }
+  .row-count { font-weight: 700; color: #f39c12; min-width: 40px; text-align: right; margin-left: 12px; }
+  .refresh-bar { background: rgba(46,204,113,.15); border: 1px solid #2ecc71; border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: .8rem; }
+  .recent-item { background: rgba(10,37,64,.4); border-left: 3px solid #2ecc71; padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; font-size: .8rem; }
+</style>
+</head>
+<body>
+
+<div class="max-w-md mx-auto min-h-screen px-4 py-6">
+
+  <!-- LOGIN VIEW -->
+  <div id="login-view">
+    <div class="text-center mb-6">
+      <img src="logo.png" class="w-24 h-24 mx-auto object-contain">
+      <h1 class="text-2xl font-bold text-orange-400 mt-2">📊 ಲೈವ್ ಅಂಕಿಅಂಶಗಳು</h1>
+      <p class="text-blue-200 text-sm">Live Statistics Dashboard</p>
+    </div>
+
+    <div class="blue-card rounded-2xl p-5 space-y-4">
+      <div id="login-error" class="hidden error-box"></div>
+      <div>
+        <label class="text-orange-400 font-bold text-sm">🆔 User ID</label>
+        <input type="text" id="login-userid" placeholder="Admin002">
+      </div>
+      <div>
+        <label class="text-orange-400 font-bold text-sm">🔒 Password</label>
+        <input type="password" id="login-password">
+      </div>
+      <button onclick="doLogin()" class="btn-orange w-full py-3 rounded-xl">🔐 Login</button>
+      <a href="index.html" class="block text-center text-blue-200 underline text-sm">← Back to Home</a>
+    </div>
+  </div>
+
+  <!-- STATS DASHBOARD -->
+  <div id="stats-view" class="hidden space-y-4">
+
+    <!-- Header -->
+    <div class="blue-card rounded-2xl p-4 flex justify-between items-center">
+      <div>
+        <p class="text-orange-300 text-xs">Live Dashboard</p>
+        <h2 class="text-lg font-bold">📊 ಸಲ್ಲಿಕೆ ಅಂಕಿಅಂಶಗಳು</h2>
+        <p class="text-sm text-blue-200"><span class="live-dot"></span>ಲೈವ್ ಅಪ್‌ಡೇಟ್ (Real-time)</p>
+      </div>
+      <button onclick="doLogout()" class="text-red-400 border border-red-400 px-3 py-1 rounded-lg text-sm">Logout</button>
+    </div>
+
+    <!-- Real-time Status Bar -->
+    <div class="refresh-bar">
+      <span>🟢 ಲೈವ್ </span>
+    </div>
+
+    <p class="text-center text-blue-200 text-xs">ಕೊನೆಯ ಅಪ್‌ಡೇಟ್: <span id="last-updated">—</span></p>
+
+    <!-- Summary Cards (5 cards now) -->
+    <div class="grid grid-cols-2 gap-3">
+      <div class="stat-card">
+        <div class="stat-number" id="stat-total">0</div>
+        <div class="stat-label">ಒಟ್ಟು ಸಲ್ಲಿಕೆಗಳು</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-users">0</div>
+        <div class="stat-label">👥 ನೋಂದಣಿತ ಬಳಕೆದಾರರು</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-india">0</div>
+        <div class="stat-label">🇮🇳 ಭಾರತೀಯ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-nri">0</div>
+        <div class="stat-label">🌐 NRI</div>
+      </div>
+    </div>
+
+    <!-- Today's count -->
+    <div class="stat-card">
+      <div class="stat-number" id="stat-today">0</div>
+      <div class="stat-label">📅 ಇಂದಿನ ಸಲ್ಲಿಕೆಗಳು</div>
+    </div>
+
+    <!-- Status Breakdown -->
+    <div class="blue-card rounded-2xl p-4">
+      <div class="section-title">📈 ಸ್ಥಿತಿ ವಿಭಜನೆ</div>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-yellow-700/30 p-3 rounded-lg">
+          <div class="text-2xl font-bold text-yellow-400" id="stat-submitted">0</div>
+          <div class="text-xs text-blue-200">ಸಲ್ಲಿಕೆ ಬಾಕಿ</div>
+        </div>
+        <div class="bg-blue-700/30 p-3 rounded-lg">
+          <div class="text-2xl font-bold text-blue-400" id="stat-allocated">0</div>
+          <div class="text-xs text-blue-200">ತೀರ್ಪುಗಾರರಿಗೆ</div>
+        </div>
+        <div class="bg-green-700/30 p-3 rounded-lg">
+          <div class="text-2xl font-bold text-green-400" id="stat-evaluated">0</div>
+          <div class="text-xs text-blue-200">ಮೌಲ್ಯಮಾಪನ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex space-x-2">
+      <button class="tab-btn active" onclick="switchTab('all')" id="tab-all" style="flex:1; padding:10px; border-radius:10px; font-weight:700; cursor:pointer; border:2px solid #5dade2; background:#f39c12; color:#0a2540;">ಎಲ್ಲಾ</button>
+      <button class="tab-btn" onclick="switchTab('india')" id="tab-india" style="flex:1; padding:10px; border-radius:10px; font-weight:700; cursor:pointer; border:2px solid #5dade2; background:rgba(10,37,64,.4); color:#93c5fd;">🇮🇳 ಭಾರತೀಯ</button>
+      <button class="tab-btn" onclick="switchTab('nri')" id="tab-nri" style="flex:1; padding:10px; border-radius:10px; font-weight:700; cursor:pointer; border:2px solid #5dade2; background:rgba(10,37,64,.4); color:#93c5fd;">🌐 NRI</button>
+    </div>
+
+    <!-- India District-wise -->
+    <div id="india-section" class="blue-card rounded-2xl p-4">
+      <div class="section-title">🇮🇳 ಜಿಲ್ಲಾವಾರು ಸಲ್ಲಿಕೆಗಳು</div>
+      <div id="india-bars"></div>
+      <div id="india-empty" class="hidden text-center text-blue-200 py-6">ಯಾವುದೇ ಸಲ್ಲಿಕೆಗಳಿಲ್ಲ</div>
+    </div>
+
+    <!-- NRI Country-wise -->
+    <div id="nri-section" class="blue-card rounded-2xl p-4">
+      <div class="section-title">🌐 ದೇಶವಾರು ಸಲ್ಲಿಕೆಗಳು (NRI)</div>
+      <div id="nri-bars"></div>
+      <div id="nri-empty" class="hidden text-center text-blue-200 py-6">ಯಾವುದೇ NRI ಸಲ್ಲಿಕೆಗಳಿಲ್ಲ</div>
+    </div>
+
+    <!-- Recent Submissions -->
+    <div class="blue-card rounded-2xl p-4">
+      <div class="section-title">🕐 ಇತ್ತೀಚಿನ ಸಲ್ಲಿಕೆಗಳು (ಕೊನೆಯ 5)</div>
+      <div id="recent-list"></div>
+      <div id="recent-empty" class="hidden text-center text-blue-200 py-4">ಯಾವುದೇ ಸಲ್ಲಿಕೆಗಳಿಲ್ಲ</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
+  authDomain: "drushyasinchana-7dd80.firebaseapp.com",
+  projectId: "drushyasinchana-7dd80",
+  storageBucket: "drushyasinchana-7dd80.firebasestorage.app",
+  messagingSenderId: "1067835046050",
+  appId: "1:1067835046050:web:31423b7cf955dcdcdf7ffb"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+const ADMIN_ID = 'admin002';
+const ADMIN_EMAIL = 'admin002@drushya.local';
+const ADMIN_PASS = 'drushya@21';
+
+let allEntries = [];
+let allUsers = [];
+let entriesUnsubscribe = null;
+let usersUnsubscribe = null;
+
+// ===== LOGIN =====
+window.doLogin = async function() {
+  const uid = document.getElementById('login-userid').value.trim().toLowerCase();
+  const pw = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  errEl.classList.add('hidden');
+
+  if (uid !== ADMIN_ID || pw !== ADMIN_PASS) {
+    errEl.textContent = 'ತಪ್ಪಾದ User ID ಅಥವಾ Password';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  try {
+    await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pw);
+  } catch (e) {
+    if (e.code === 'auth/user-not-found' || e.code === 'auth/invalid-login-credentials') {
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(ADMIN_EMAIL, pw);
+        await db.collection('users').doc('ADMIN002').set({
+          userId: 'ADMIN002',
+          authUid: cred.user.uid,
+          name: 'Live Stats Admin',
+          role: 'admin',
+          status: 'active',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (e2) {
+        errEl.textContent = 'ಲಾಗಿನ್ ವಿಫಲ: ' + e2.message;
+        errEl.classList.remove('hidden');
+      }
+    } else if (e.code === 'auth/wrong-password') {
+      errEl.textContent = 'ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್';
+      errEl.classList.remove('hidden');
+    } else {
+      errEl.textContent = 'ಲಾಗಿನ್ ವಿಫಲ: ' + e.message;
+      errEl.classList.remove('hidden');
+    }
+  }
+};
+
+window.doLogout = () => {
+  if (entriesUnsubscribe) entriesUnsubscribe();
+  if (usersUnsubscribe) usersUnsubscribe();
+  auth.signOut();
+};
+
+// ===== AUTH STATE =====
+auth.onAuthStateChanged(async function(user) {
+  if (!user) {
+    document.getElementById('login-view').classList.remove('hidden');
+    document.getElementById('stats-view').classList.add('hidden');
+    if (entriesUnsubscribe) entriesUnsubscribe();
+    if (usersUnsubscribe) usersUnsubscribe();
+    return;
+  }
+
+  const snap = await db.collection('users').where('authUid', '==', user.uid).limit(1).get();
+  if (snap.empty) { auth.signOut(); return; }
+
+  document.getElementById('login-view').classList.add('hidden');
+  document.getElementById('stats-view').classList.remove('hidden');
+
+  // Start real-time listeners (NO polling — saves Firestore reads!)
+  startRealtimeListeners();
+});
+
+// ===== REAL-TIME LISTENERS (replaces polling) =====
+function startRealtimeListeners() {
+  // Listen to entries collection — updates automatically on changes
+  entriesUnsubscribe = db.collection('entries').onSnapshot(function(snapshot) {
+    allEntries = [];
+    snapshot.forEach(d => allEntries.push({ id: d.id, ...d.data() }));
+    renderStats();
+    document.getElementById('last-updated').textContent = new Date().toLocaleTimeString('kn-IN');
+  }, function(err) {
+    console.error('Entries listener error:', err);
+  });
+
+  // Listen to users collection — for registered users count
+  usersUnsubscribe = db.collection('users').onSnapshot(function(snapshot) {
+    allUsers = [];
+    snapshot.forEach(d => allUsers.push({ id: d.id, ...d.data() }));
+    renderStats(); // Re-render to update user count
+  }, function(err) {
+    console.error('Users listener error:', err);
+  });
+}
+
+function renderStats() {
+  const total = allEntries.length;
+  const india = allEntries.filter(e => e.nationality !== 'anivaasi').length;
+  const nri = allEntries.filter(e => e.nationality === 'anivaasi').length;
+
+  // Registered users count (exclude admin accounts)
+  const registeredUsers = allUsers.filter(u => u.role === 'contestant').length;
+
+  // Today's count
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayCount = allEntries.filter(e => {
+    if (!e.submittedAt) return false;
+    const d = e.submittedAt.toDate ? e.submittedAt.toDate() : new Date(e.submittedAt);
+    return d >= today;
+  }).length;
+
+  // Status breakdown
+  const submitted = allEntries.filter(e => e.status === 'submitted').length;
+  const allocated = allEntries.filter(e => e.status === 'allocated').length;
+  const evaluated = allEntries.filter(e => e.status === 'evaluated').length;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-users').textContent = registeredUsers;
+  document.getElementById('stat-india').textContent = india;
+  document.getElementById('stat-nri').textContent = nri;
+  document.getElementById('stat-today').textContent = todayCount;
+  document.getElementById('stat-submitted').textContent = submitted;
+  document.getElementById('stat-allocated').textContent = allocated;
+  document.getElementById('stat-evaluated').textContent = evaluated;
+
+  renderIndiaBars();
+  renderNriBars();
+  renderRecent();
+}
+
+function renderIndiaBars() {
+  const container = document.getElementById('india-bars');
+  const empty = document.getElementById('india-empty');
+  container.innerHTML = '';
+
+  const indiaEntries = allEntries.filter(e => e.nationality !== 'anivaasi');
+  if (indiaEntries.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  const districtCount = {};
+  indiaEntries.forEach(e => {
+    const d = e.district || 'ಅಜ್ಞಾತ';
+    districtCount[d] = (districtCount[d] || 0) + 1;
+  });
+
+  const sorted = Object.entries(districtCount).sort((a, b) => b[1] - a[1]);
+  const max = sorted[0][1];
+
+  sorted.forEach(([district, count]) => {
+    const pct = (count / max) * 100;
+    const row = document.createElement('div');
+    row.className = 'row-item';
+    row.innerHTML = `
+      <div class="row-name" style="flex:1;">
+        <span>📍 ${district}</span>
+        <div class="bar-container">
+          <div class="bar-fill" style="width: ${pct}%"></div>
+          <span class="bar-label">${district}</span>
+          <span class="bar-count">${count}</span>
+        </div>
+      </div>
+      <div class="row-count">${count}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderNriBars() {
+  const container = document.getElementById('nri-bars');
+  const empty = document.getElementById('nri-empty');
+  container.innerHTML = '';
+
+  const nriEntries = allEntries.filter(e => e.nationality === 'anivaasi');
+  if (nriEntries.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  const countryCount = {};
+  nriEntries.forEach(e => {
+    const c = e.country || 'ಅಜ್ಞಾತ';
+    countryCount[c] = (countryCount[c] || 0) + 1;
+  });
+
+  const sorted = Object.entries(countryCount).sort((a, b) => b[1] - a[1]);
+  const max = sorted[0][1];
+
+  sorted.forEach(([country, count]) => {
+    const pct = (count / max) * 100;
+    const row = document.createElement('div');
+    row.className = 'row-item';
+    row.innerHTML = `
+      <div class="row-name" style="flex:1;">
+        <span>🌐 ${country}</span>
+        <div class="bar-container">
+          <div class="bar-fill" style="width: ${pct}%"></div>
+          <span class="bar-label">${country}</span>
+          <span class="bar-count">${count}</span>
+        </div>
+      </div>
+      <div class="row-count">${count}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderRecent() {
+  const container = document.getElementById('recent-list');
+  const empty = document.getElementById('recent-empty');
+  container.innerHTML = '';
+
+  if (allEntries.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  const sorted = [...allEntries].sort((a, b) => {
+    const da = a.submittedAt?.toDate ? a.submittedAt.toDate() : new Date(a.submittedAt || 0);
+    const db2 = b.submittedAt?.toDate ? b.submittedAt.toDate() : new Date(b.submittedAt || 0);
+    return db2 - da;
+  }).slice(0, 5);
+
+  sorted.forEach(e => {
+    const time = e.submittedAt?.toDate ? e.submittedAt.toDate().toLocaleString('kn-IN') : '—';
+    const div = document.createElement('div');
+    div.className = 'recent-item';
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <b>${e.kavanaTitle || '—'}</b>
+          <span class="text-xs text-blue-200 ml-2">${e.district || ''}, ${e.country || ''}</span>
+        </div>
+        <span class="text-xs text-orange-400">${time}</span>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ===== TAB SWITCHING =====
+window.switchTab = function(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.style.background = 'rgba(10,37,64,.4)';
+    b.style.color = '#93c5fd';
+  });
+  document.getElementById('tab-' + tab).style.background = '#f39c12';
+  document.getElementById('tab-' + tab).style.color = '#0a2540';
+
+  const indiaSection = document.getElementById('india-section');
+  const nriSection = document.getElementById('nri-section');
+
+  if (tab === 'all') {
+    indiaSection.classList.remove('hidden');
+    nriSection.classList.remove('hidden');
+  } else if (tab === 'india') {
+    indiaSection.classList.remove('hidden');
+    nriSection.classList.add('hidden');
+  } else if (tab === 'nri') {
+    indiaSection.classList.add('hidden');
+    nriSection.classList.remove('hidden');
+  }
+};
+</script>
+
+</body>
+</html>
