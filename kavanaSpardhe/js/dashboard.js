@@ -41,56 +41,117 @@
   };
 
   // ===== STATUS MAPPING (Updated for user-facing display) =====
-  function getStatusInfo(entry) {
-    const status = entry.status || 'submitted';
-    const evalStatus = entry.evaluationStatus || '';
-    const statusText = entry.statusText || '';
-    const notes = entry.evaluationNotes || '';
+function getStatusInfo(entry) {
+  const status = entry.status || 'submitted';
+  const evalStatus = entry.evaluationStatus || '';
+  const judgeStatusText = entry.judgeStatusText || '';
+  const notes = entry.judgeNotes || entry.evaluationNotes || '';
 
-    if (status === 'submitted') {
-      return { text: 'ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ', color: '#2ecc71', icon: '✅', notes: '' };
-    }
-    if (status === 'allocated') {
-      return { text: 'ಕವನ ತೀರ್ಪುಗಾರರಿಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ', color: '#3498db', icon: '📤', notes: '' };
-    }
-    if (status === 'evaluated') {
-      // Not considered
-      if (evalStatus === 'not_considered' || entry.compSelected === false) {
-        return {
-          text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ',
-          color: '#e74c3c',
-          icon: '❌',
-          notes: notes ? 'ಕಾರಣ: ' + notes : ''
-        };
-      }
-      // Considered with various selections
-      if (statusText) {
-        return {
-          text: 'ಸ್ಪರ್ಧೆಗೆ ' + statusText,
-          color: '#2ecc71',
-          icon: '✅',
-          notes: notes ? 'ಕಾರಣ: ' + notes : ''
-        };
-      }
-      // Fallback
-      if (evalStatus === 'selected_prize') {
-        return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ಪ್ರಶಸ್ತಿಗೆ 🏆', color: '#f1c40f', icon: '🏆', notes: notes ? 'ಕಾರಣ: ' + notes : '' };
-      }
-      if (evalStatus === 'selected_sankalana') {
-        return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ಕವನಸಂಕಲನಕ್ಕೆ 📚', color: '#9b59b6', icon: '📚', notes: notes ? 'ಕಾರಣ: ' + notes : '' };
-      }
-      if (evalStatus === 'uttama' || evalStatus === 'uttama_sankalana') {
-        return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ಉತ್ತಮ 🏆', color: '#f1c40f', icon: '🏆', notes: notes ? 'ಕಾರಣ: ' + notes : '' };
-      }
+  // ===== SUBMITTED =====
+  if (status === 'submitted') {
+    return {
+      text: 'ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ',
+      color: '#2ecc71',
+      icon: '✅',
+      subtext: '',
+      notes: ''
+    };
+  }
+
+  // ===== ALLOCATED =====
+  if (status === 'allocated') {
+    return {
+      text: 'ತೀರ್ಪುಗಾರರಿಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ',
+      color: '#3498db',
+      icon: '📤',
+      subtext: 'ತೀರ್ಪು ಬಾಕಿ ಇದೆ',
+      notes: ''
+    };
+  }
+
+  // ===== ORGANIZER REJECTED =====
+  if (status === 'evaluated' && entry.compSelected === false) {
+    return {
+      text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ',
+      color: '#e74c3c',
+      icon: '❌',
+      subtext: '',
+      notes: notes ? 'ಕಾರಣ: ' + notes : ''
+    };
+  }
+
+  // ===== ORGANIZER CONSIDERED (no judge decision yet) =====
+  if (status === 'evaluated' && entry.compSelected === true) {
+    return {
+      text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ',
+      color: '#f39c12',
+      icon: '⏳',
+      subtext: 'ತೀರ್ಪುಗಾರರ ತೀರ್ಪು ಬಾಕಿ',
+      notes: ''
+    };
+  }
+
+  // ===== JUDGE EVALUATED =====
+  if (status === 'judge_evaluated') {
+    const hasUttama = entry.judgeUttama === true;
+    const hasPrashasti = entry.judgePrashasti === true;
+    const hasSankalana = entry.judgeSankalana === true;
+
+    // Case 1: Selected for BOTH
+    if ((hasUttama || hasPrashasti) && hasSankalana) {
+      const prizeWord = hasPrashasti ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ';
       return {
-        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ',
-        color: '#2ecc71',
-        icon: '✅',
-        notes: notes ? 'ಕಾರಣ: ' + notes : ''
+        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಮತ್ತು ಕವನಸಂಕಲನಕ್ಕೆ ಆಯ್ಕೆ',
+        color: '#f1c40f',
+        icon: '🏆📚',
+        subtext: 'ಅಭಿನಂದನೆಗಳು! ಎರಡೂ ವಿಭಾಗಗಳಲ್ಲಿ ಆಯ್ಕೆಯಾಗಿದೆ.',
+        notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
       };
     }
-    return { text: 'ಸ್ಥಿತಿ: ' + status, color: '#95a5a6', icon: 'ℹ️', notes: '' };
+
+    // Case 2: Selected for PRIZE/UTTAMA only
+    if (hasUttama || hasPrashasti) {
+      const prizeWord = hasPrashasti ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ';
+      return {
+        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಆಯ್ಕೆ',
+        color: '#f1c40f',
+        icon: '🏆',
+        subtext: 'ಅಭಿನಂದನೆಗಳು!',
+        notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
+      };
+    }
+
+    // Case 3: Selected for SANKALANA only
+    if (hasSankalana) {
+      return {
+        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ಕವನಸಂಕಲನಕ್ಕೆ ಆಯ್ಕೆ',
+        color: '#9b59b6',
+        icon: '📚',
+        subtext: 'ಅಭಿನಂದನೆಗಳು! ನಿಮ್ಮ ಕವನ ಸಂಕಲನದಲ್ಲಿ ಪ್ರಕಟವಾಗುತ್ತದೆ.',
+        notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
+      };
+    }
+
+    // ===== Case 4: CONSIDERED BUT NOT SELECTED FOR ANYTHING =====
+    // This is the scenario you asked about
+    return {
+      text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ',
+      color: '#e67e22',  // Orange (not red — it's not a rejection)
+      icon: '🙏',
+      subtext: 'ಭಾಗವಹಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ಈ ಬಾರಿ ಆಯ್ಕೆಯಾಗಿಲ್ಲ, ಮುಂದಿನ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ!',
+      notes: notes ? 'ತೀರ್ಪುಗಾರರ ಟಿಪ್ಪಣಿ: ' + notes : ''
+    };
   }
+
+  // ===== FALLBACK =====
+  return {
+    text: 'ಸ್ಥಿತಿ: ' + status,
+    color: '#95a5a6',
+    icon: 'ℹ️',
+    subtext: '',
+    notes: ''
+  };
+}
 
   function toggleLoading(s) {
     const el = document.getElementById('loading');
@@ -222,25 +283,34 @@
     else { c.classList.add('hidden'); b.textContent = 'more >>'; }
   };
 
-  function showReceiptFor(entry) {
-    const receiptContainer = document.getElementById('receipt-container');
-    receiptContainer.classList.remove('hidden');
+function showReceiptFor(entry) {
+  const receiptContainer = document.getElementById('receipt-container');
+  receiptContainer.classList.remove('hidden');
 
-    document.getElementById('view-poem-title').textContent = entry.kavanaTitle || '—';
-    document.getElementById('view-poem-text').textContent = trimPoem(entry.kavanaText) || '—';
+  document.getElementById('view-poem-title').textContent = entry.kavanaTitle || '—';
+  document.getElementById('view-poem-text').textContent = trimPoem(entry.kavanaText) || '—';
 
-    const statusInfo = getStatusInfo(entry);
-    const statusEl = document.getElementById('status-display');
-    if (statusEl) {
-      let html = '<span style="background:' + statusInfo.color + '; color:#fff; padding:8px 16px; border-radius:20px; font-weight:700; font-size:1rem; display:inline-block;">' + statusInfo.icon + ' ' + statusInfo.text + '</span>';
-      if (statusInfo.notes) {
-        html += '<div style="margin-top:12px; padding:10px; background:rgba(10,37,64,.5); border-radius:8px; font-size:.9rem; color:#e0f2fe;">' + statusInfo.notes + '</div>';
-      }
-      statusEl.innerHTML = html;
-      statusEl.classList.remove('hidden');
+  const statusInfo = getStatusInfo(entry);
+  const statusEl = document.getElementById('status-display');
+  if (statusEl) {
+    let html = '<div style="text-align:center;">';
+    html += '<span style="background:' + statusInfo.color + '; color:#fff; padding:10px 20px; border-radius:20px; font-weight:700; font-size:1rem; display:inline-block;">' + statusInfo.icon + ' ' + statusInfo.text + '</span>';
+
+    // Show subtext (encouragement message)
+    if (statusInfo.subtext) {
+      html += '<div style="margin-top:12px; padding:10px; background:rgba(230,126,34,.15); border-radius:8px; font-size:.9rem; color:#fbbf24; font-weight:600;">' + statusInfo.subtext + '</div>';
     }
-  }
 
+    // Show notes if any
+    if (statusInfo.notes) {
+      html += '<div style="margin-top:8px; padding:10px; background:rgba(10,37,64,.5); border-radius:8px; font-size:.85rem; color:#e0f2fe; font-style:italic;">' + statusInfo.notes + '</div>';
+    }
+
+    html += '</div>';
+    statusEl.innerHTML = html;
+    statusEl.classList.remove('hidden');
+  }
+}
   // ===== POPULATE DROPDOWN (CLEAN: only competition title, no status) =====
   function populateCompetitionDropdown() {
     const select = document.getElementById('competition-select');
