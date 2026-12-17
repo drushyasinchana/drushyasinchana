@@ -37,6 +37,15 @@
   .toggle-btn:hover { text-decoration: underline; }
   .line-counter { color: #f39c12; font-size: .8rem; font-weight: 700; text-align: right; margin-top: 4px; }
   .line-counter.over { color: #ef4444; }
+  .font-btn { background: rgba(10,37,64,.7); border: 2px solid #5dade2; color: #fff; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; font-size: .9rem; min-width: 44px; }
+  .font-btn:hover { border-color: #f39c12; background: rgba(243,156,18,.2); }
+  .font-btn.decrease { border-color: #ef4444; color: #fca5a5; }
+  .font-btn.increase { border-color: #22c55e; color: #86efac; }
+  .closed-banner { background: linear-gradient(135deg, rgba(220,38,38,.25), rgba(185,28,28,.25)); border: 2px solid #ef4444; border-radius: 12px; padding: 16px; text-align: center; }
+  .closed-banner h3 { color: #fca5a5; font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .closed-banner p { color: #fecaca; font-size: .95rem; }
+  .comp-select-card { background: rgba(243,156,18,.15); border: 2px solid #f39c12; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .comp-select-label { color: #fbbf24; font-size: .85rem; font-weight: 700; margin-bottom: 6px; display: block; }
 </style>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;">
@@ -63,6 +72,20 @@
     </div>
   </div>
 
+  <!-- COMPETITION CLOSED BANNER (for users with no entries) -->
+  <div id="competition-closed" class="hidden fade-in closed-banner">
+    <h3 id="closed-title">⏰ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ಮುಗಿದಿದೆ</h3>
+    <p>ಮುಂದಿನ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ತಿಳಿಸಲಾಗುವುದು</p>
+  </div>
+
+  <!-- COMPETITION SELECTOR (for users with entries) -->
+  <div id="competition-selector" class="hidden fade-in comp-select-card">
+    <label class="comp-select-label">📚 ನಿಮ್ಮ ಸ್ಪರ್ಧೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ:</label>
+    <select id="competition-select" onchange="onCompetitionChange()">
+      <option value="">-- ಆಯ್ಕೆ ಮಾಡಿ --</option>
+    </select>
+  </div>
+
   <!-- Submission Form -->
   <div id="submission-form-container" class="hidden fade-in space-y-4">
     <form id="kavana-form" class="blue-card rounded-2xl p-4 space-y-3">
@@ -73,8 +96,15 @@
       </div>
       <div>
         <label class="lbl" style="font-size:1.1rem;">ಕವನ (6 ಸಾಲುಗಳು)</label>
-        <!-- UPDATED placeholder -->
-        <textarea id="kavana-text" rows="6" placeholder="WhatsApp ಅಥವಾ ಇತರ ಆ್ಯಪ್‌ನಿಂದ ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿದ ಕವನ ಇಲ್ಲಿ paste ಮಾಡಿ" required></textarea>
+        <div class="flex items-center gap-2 mb-2 flex-wrap">
+          <span class="text-xs text-blue-200 mr-1">ಅಕ್ಷರ ಗಾತ್ರ:</span>
+          <button type="button" class="font-btn decrease" onclick="changeFontSize(-2)" title="ಚಿಕ್ಕದಾಗಿಸಿ (2px)">A--</button>
+          <button type="button" class="font-btn decrease" onclick="changeFontSize(-1)" title="ಚಿಕ್ಕದಾಗಿಸಿ (1px)">A-</button>
+          <span id="font-size-display" class="text-xs text-orange-400 font-bold min-w-[40px] text-center">16px</span>
+          <button type="button" class="font-btn increase" onclick="changeFontSize(1)" title="ದೊಡ್ಡದಾಗಿಸಿ (1px)">A+</button>
+          <button type="button" class="font-btn increase" onclick="changeFontSize(2)" title="ದೊಡ್ಡದಾಗಿಸಿ (2px)">A++</button>
+        </div>
+        <textarea id="kavana-text" rows="6" placeholder="WhatsApp ಅಥವಾ ಇತರ ಆ್ಯಪ್‌ನಿಂದ ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿದ ಕವನ ಇಲ್ಲಿ paste ಮಾಡಿ" required style="font-size: 16px;"></textarea>
         <div class="line-counter" id="line-counter">ಸಾಲುಗಳು: 0 / 6</div>
       </div>
 
@@ -116,12 +146,11 @@
     </form>
   </div>
 
-  <!-- Receipt with Status -->
+  <!-- Receipt -->
   <div id="receipt-container" class="hidden blue-card rounded-2xl p-6 text-center space-y-4 fade-in">
-
-    <!-- NEW: Status Display -->
+    <div class="text-5xl">✅</div>
+  <!--  <h3 class="text-2xl font-bold text-orange-400">ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ</h3> -->
     <div id="status-display" class="hidden py-2"></div>
-
     <div class="text-left mt-4">
       <p class="text-orange-300 font-bold text-sm mb-2">📜 ನೀವು ಸಲ್ಲಿಸಿದ ಕವನ</p>
       <p id="view-poem-title" class="font-bold text-white mb-2 text-lg">—</p>
@@ -144,7 +173,6 @@
 
 <script src="js/dashboard.js"></script>
 
-<!-- Anti-Hacking Script -->
 <script>
 (function() {
   'use strict';
