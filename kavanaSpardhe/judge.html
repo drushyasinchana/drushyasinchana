@@ -22,7 +22,8 @@
   select option { background: #0a2540; color: #fff; }
   .hidden { display: none !important; }
   .lbl { color: #f39c12; font-size: .8rem; font-weight: 700; margin-bottom: 3px; display: block; }
-  .poem-box { background: rgba(10,37,64,.7); border: 2px solid #f39c12; border-radius: 10px; padding: 12px; white-space: pre-wrap; font-family: 'Noto Sans Kannada', serif; line-height: 1.6; max-height: 220px; overflow-y: auto; }
+  .poem-box { background: rgba(10,37,64,.7); border: 2px solid #f39c12; border-radius: 10px; padding: 12px; white-space: pre-wrap; font-family: 'Noto Sans Kannada', serif; line-height: 1.6; max-height: 240px; overflow-y: auto; }
+  .poem-title { color: #fbbf24; font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px dashed rgba(251,191,36,.4); }
   .no-drag { -webkit-user-drag: none; user-drag: none; }
   .error-box { background: #dc2626; padding: 10px; border-radius: 8px; margin: 10px 0; }
   .nav-btn { padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: .85rem; }
@@ -49,7 +50,7 @@
   <div class="text-center mb-3">
     <img src="logo.png" alt="Logo" class="logo-glow w-20 h-20 mx-auto object-contain no-drag" draggable="false">
     <h1 class="text-xl font-bold text-orange-400 mt-1">⚖️ ತೀರ್ಪುಗಾರರ ಮೌಲ್ಯಮಾಪನ</h1>
-    <p class="text-blue-200 text-xs">ಕವನ ID ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ</p>
+<!--    <p class="text-blue-200 text-xs">ಕವನ ID ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ</p> -->
   </div>
 
   <!-- LOGIN VIEW -->
@@ -80,7 +81,7 @@
       <button onclick="doLogout()" class="text-red-400 border border-red-400 px-2 py-1 rounded text-xs">Logout</button>
     </div>
 
-    <!-- Navigation -->
+    <!-- Navigation (NO name, only ID) -->
     <div class="blue-card rounded-xl p-3 compact-card">
       <div class="flex justify-between items-center">
         <button onclick="prevKavana()" class="btn-blue nav-btn">⬅ ಹಿಂದಿನ</button>
@@ -91,64 +92,47 @@
         <button onclick="nextKavana()" class="btn-blue nav-btn">ಮುಂದಿನ ➡</button>
       </div>
       <div class="info-row mt-2">
-        <span><span class="info-label">ಹೆಸರು:</span> <span id="current-name">—</span></span>
         <span><span class="info-label">ಸ್ಥಿತಿ:</span> <span id="current-status">—</span></span>
       </div>
     </div>
 
-    <!-- Kavana Display with Font Controls -->
+    <!-- Kavana Display with Font Controls + TITLE -->
     <div class="blue-card rounded-xl p-3 compact-card">
       <div class="flex items-center justify-between mb-2">
         <h3 class="section-title mb-0">📜 ಕವನ</h3>
         <div class="flex items-center gap-1">
-          <button type="button" class="font-btn decrease" onclick="changeFontSize(-2)" title="ಚಿಕ್ಕದಾಗಿಸಿ">A--</button>
-          <button type="button" class="font-btn decrease" onclick="changeFontSize(-1)" title="ಚಿಕ್ಕದಾಗಿಸಿ">A-</button>
+          <button type="button" class="font-btn decrease" onclick="changeFontSize(-2)">A--</button>
+          <button type="button" class="font-btn decrease" onclick="changeFontSize(-1)">A-</button>
           <span id="font-size-display" class="text-xs text-orange-400 font-bold min-w-[36px] text-center">16</span>
-          <button type="button" class="font-btn increase" onclick="changeFontSize(1)" title="ದೊಡ್ಡದಾಗಿಸಿ">A+</button>
-          <button type="button" class="font-btn increase" onclick="changeFontSize(2)" title="ದೊಡ್ಡದಾಗಿಸಿ">A++</button>
+          <button type="button" class="font-btn increase" onclick="changeFontSize(1)">A+</button>
+          <button type="button" class="font-btn increase" onclick="changeFontSize(2)">A++</button>
         </div>
       </div>
+      <div class="poem-title" id="display-title">—</div>
       <div id="display-text" class="poem-box" style="font-size: 16px;">—</div>
     </div>
 
     <!-- Evaluation -->
     <div class="blue-card rounded-xl p-3 compact-card space-y-2">
-      <h3 class="section-title">⚖️ ತೀರ್ಪು</h3>
+      <h3 class="section-title">⚖️ ಅಂತಿಮ ತೀರ್ಪು</h3>
+      <p class="text-xs text-blue-200">ಆಯ್ಕೆ ಮಾಡಿ (ಎರಡನ್ನೂ ಮಾಡದೇ ಇದ್ದರೆ "ಪರಿಗಣಿಸಲಾಗಿದೆ ಮಾತ್ರ" ಎಂದು ಉಳಿಯುತ್ತದೆ):</p>
 
-      <!-- Radio: Selected / Not Selected -->
       <div class="flex gap-2">
         <label class="radio-row flex-1" style="margin-bottom:0">
-          <input type="radio" name="comp-select" value="yes" id="comp-yes" onchange="onSelectionChange()">
-          <span>✅ ಪರಿಗಣಿಸಲಾಗಿದೆ</span>
+          <input type="checkbox" id="check-uttama">
+          <span id="uttama-label">🏆 ಉತ್ತಮ</span>
         </label>
         <label class="radio-row flex-1" style="margin-bottom:0">
-          <input type="radio" name="comp-select" value="no" id="comp-no" checked onchange="onSelectionChange()">
-          <span>❌ ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ</span>
+          <input type="checkbox" id="check-sankalana">
+          <span>📚 ಸಂಕಲನಕ್ಕೆ</span>
         </label>
       </div>
 
-      <!-- Sub-options (shown only when "ಪರಿಗಣಿಸಲಾಗಿದೆ" selected) -->
-      <div id="sub-options-container" class="hidden sub-options">
-        <div class="sub-options-title">🏆 ಹೆಚ್ಚುವರಿ ಆಯ್ಕೆಗಳು:</div>
-        <div class="flex gap-2" id="prize-row">
-          <label class="radio-row flex-1" style="margin-bottom:0">
-            <input type="checkbox" id="check-prize">
-            <span id="prize-label">🏆 ಉತ್ತಮ</span>
-          </label>
-          <label class="radio-row flex-1" style="margin-bottom:0">
-            <input type="checkbox" id="check-sankalana">
-            <span>📚 ಸಂಕಲನಕ್ಕೆ</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Notes -->
       <div>
-        <label class="lbl">ಕಾರಣ (ಐಚ್ಛಿಕ)</label>
+        <label class="lbl">ಕಾರಣ / ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)</label>
         <input type="text" id="eval-notes" placeholder="ಕಾರಣ ಬರೆಯಿರಿ...">
       </div>
 
-      <!-- Submit -->
       <button onclick="submitEvaluation()" class="btn-green w-full py-2 rounded-lg text-sm">📤 ತೀರ್ಪು ಸಲ್ಲಿಸಿ</button>
     </div>
 
@@ -161,11 +145,8 @@
         <div class="bg-blue-900/40 p-2 rounded"><p class="text-blue-200">ಸಂಕಲನ</p><p id="r-sankalana" class="text-lg font-bold text-blue-400">0</p></div>
         <div class="bg-blue-900/40 p-2 rounded"><p class="text-blue-200">ಇಲ್ಲ</p><p id="r-rejected" class="text-lg font-bold text-red-400">0</p></div>
       </div>
-      <button onclick="showReportDetails()" class="btn-purple w-full py-2 rounded-lg text-xs mt-2">📋 ವಿವರವಾದ ವರದಿ</button>
-      <div id="report-details" class="hidden mt-2 max-h-40 overflow-y-auto"></div>
     </div>
 
-    <!-- Navigation Links -->
     <div class="space-y-2">
       <a href="manage.html" class="block text-center text-blue-200 underline text-xs">← Admin Panel</a>
     </div>
@@ -195,30 +176,18 @@ let currentUserData = null;
 let myEntries = [];
 let currentIndex = 0;
 
-// Font size controls
 const MIN_FONT = 12, MAX_FONT = 28, DEFAULT_FONT = 16;
 let currentFontSize = DEFAULT_FONT;
 
 window.changeFontSize = function(delta) {
   const poemBox = document.getElementById('display-text');
+  const titleBox = document.getElementById('display-title');
   if (!poemBox) return;
   currentFontSize = Math.max(MIN_FONT, Math.min(MAX_FONT, currentFontSize + delta));
   poemBox.style.fontSize = currentFontSize + 'px';
+  if (titleBox) titleBox.style.fontSize = (currentFontSize + 2) + 'px';
   const display = document.getElementById('font-size-display');
   if (display) display.textContent = currentFontSize;
-};
-
-// Show/hide sub-options based on selection
-window.onSelectionChange = function() {
-  const isSelected = document.getElementById('comp-yes').checked;
-  const subContainer = document.getElementById('sub-options-container');
-  if (isSelected) {
-    subContainer.classList.remove('hidden');
-  } else {
-    subContainer.classList.add('hidden');
-    document.getElementById('check-prize').checked = false;
-    document.getElementById('check-sankalana').checked = false;
-  }
 };
 
 function show(id) {
@@ -258,64 +227,57 @@ auth.onAuthStateChanged(async function(user) {
   document.getElementById('user-name').textContent = currentUserData.name;
   document.getElementById('user-role').textContent = currentUserData.userId + ' • ' + currentUserData.role.toUpperCase();
 
-  // Set prize label based on judge ID
-  const prizeLabel = document.getElementById('prize-label');
+  const uttamaLabel = document.getElementById('uttama-label');
   if (currentUserData.userId === 'JUDGE001') {
-    prizeLabel.textContent = '🏆 ಪ್ರಶಸ್ತಿಗೆ';
+    uttamaLabel.textContent = '🏆 ಪ್ರಶಸ್ತಿಗೆ';
   } else {
-    prizeLabel.textContent = '🏆 ಉತ್ತಮ';
+    uttamaLabel.textContent = '🏆 ಉತ್ತಮ';
   }
 
   show('dashboard-view');
   await loadMyEntries();
 });
 
+// ===== LOAD ONLY ALLOCATED ENTRIES =====
 async function loadMyEntries() {
-  // For judges: load only entries allocated to them
-  // For organizers: load all submitted entries
-  let snap;
-  if (currentUserData.role === 'judge') {
-    // Load entries allocated to this judge
-    snap = await db.collection('entries').where('assignedJudge','==',currentUserData.userId).get();
-    if (snap.empty) {
-      // Fallback: load all submitted entries (for testing)
-      snap = await db.collection('entries').where('status','in',['submitted','allocated']).get();
-    }
-  } else {
-    snap = await db.collection('entries').where('status','in',['submitted','allocated']).get();
+  try {
+    const snap = await db.collection('entries')
+      .where('assignedJudge','==',currentUserData.userId)
+      .get();
+    myEntries = [];
+    snap.forEach(d => myEntries.push({ id: d.id, ...d.data() }));
+    myEntries.sort((a,b) => (a.district||'').localeCompare(b.district||''));
+    currentIndex = 0;
+    displayCurrent();
+    updateReports();
+  } catch (err) {
+    console.error('Load error:', err);
+    alert('ಲೋಡ್ ದೋಷ: ' + err.message);
   }
-
-  myEntries = [];
-  snap.forEach(d => myEntries.push({ id: d.id, ...d.data() }));
-  myEntries.sort((a,b) => (a.district||'').localeCompare(b.district||''));
-  currentIndex = 0;
-  displayCurrent();
-  updateReports();
 }
 
+// ===== DISPLAY CURRENT (Kavana ID + Title, NO name) =====
 function displayCurrent() {
   if (myEntries.length === 0) {
-    document.getElementById('display-text').textContent = 'ತೀರ್ಪುಗೆ ಕವನಗಳಿಲ್ಲ';
+    document.getElementById('display-text').textContent = 'ನಿಮಗೆ ಹಂಚಿಕೆಯಾದ ಕವನಗಳಿಲ್ಲ';
+    document.getElementById('display-title').textContent = '—';
     document.getElementById('current-kavanaid').textContent = '—';
-    document.getElementById('current-name').textContent = '—';
     document.getElementById('current-status').textContent = '—';
     document.getElementById('kavana-counter').textContent = '0 / 0';
     return;
   }
   const e = myEntries[currentIndex];
-  document.getElementById('current-kavanaid').textContent = e.kavanaId || e.id;
-  document.getElementById('current-name').textContent = e.participantName || '—';
-  document.getElementById('current-status').textContent = e.status || '—';
+  const kId = e.kavanaId || e.id;
+  document.getElementById('current-kavanaid').textContent = kId;
+  document.getElementById('display-title').textContent = '📌 ' + (e.kavanaTitle || '—');
   document.getElementById('display-text').textContent = e.kavanaText || '—';
+  document.getElementById('current-status').textContent = e.status === 'judge_evaluated' ? '✅ ತೀರ್ಪು ಪೂರ್ಣ: ' + (e.judgeStatusText || '—') : '⏳ ಬಾಕಿ';
   document.getElementById('kavana-counter').textContent = (currentIndex + 1) + ' / ' + myEntries.length;
 
-  // Reset evaluation fields
-  document.getElementById('comp-yes').checked = (e.compSelected === true);
-  document.getElementById('comp-no').checked = (e.compSelected !== true);
-  document.getElementById('check-prize').checked = (e.evaluationStatus === 'selected_prize' || e.evaluationStatus === 'uttama');
-  document.getElementById('check-sankalana').checked = (e.evaluationStatus === 'selected_sankalana');
-  document.getElementById('eval-notes').value = e.evaluationNotes || '';
-  onSelectionChange();
+  // Pre-fill if already evaluated
+  document.getElementById('check-uttama').checked = (e.judgeUttama === true || e.judgePrashasti === true);
+  document.getElementById('check-sankalana').checked = (e.judgeSankalana === true);
+  document.getElementById('eval-notes').value = e.judgeNotes || '';
 }
 
 window.nextKavana = function() {
@@ -330,74 +292,57 @@ window.prevKavana = function() {
   displayCurrent();
 };
 
+// ===== SUBMIT JUDGE EVALUATION (ROBUST) =====
 window.submitEvaluation = async function() {
   if (myEntries.length === 0) { alert('ಕವನಗಳಿಲ್ಲ'); return; }
   const e = myEntries[currentIndex];
-  const compSelected = document.getElementById('comp-yes').checked;
-  const prizeSelected = document.getElementById('check-prize').checked;
-  const sankalanaSelected = document.getElementById('check-sankalana').checked;
+  const uttamaOrPrashasti = document.getElementById('check-uttama').checked;
+  const sankalana = document.getElementById('check-sankalana').checked;
   const notes = document.getElementById('eval-notes').value.trim();
 
-  let evalStatus = 'not_considered';
-  if (compSelected) {
-    if (prizeSelected && sankalanaSelected) evalStatus = 'uttama_sankalana';
-    else if (prizeSelected) evalStatus = currentUserData.userId === 'JUDGE001' ? 'selected_prize' : 'uttama';
-    else if (sankalanaSelected) evalStatus = 'selected_sankalana';
-    else evalStatus = 'considered';
-  }
+  const parts = [];
+  if (uttamaOrPrashasti) parts.push(currentUserData.userId === 'JUDGE001' ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ');
+  if (sankalana) parts.push('ಕವನಸಂಕಲನಕ್ಕೆ');
+  const statusText = parts.length > 0 ? parts.join(', ') : 'ಪರಿಗಣಿಸಲಾಗಿದೆ ಮಾತ್ರ';
+
+  const updateData = {
+    judgeUttama: currentUserData.userId !== 'JUDGE001' ? uttamaOrPrashasti : false,
+    judgePrashasti: currentUserData.userId === 'JUDGE001' ? uttamaOrPrashasti : false,
+    judgeSankalana: sankalana,
+    judgeNotes: notes,
+    judgeStatusText: statusText,
+    judgeEvaluatedBy: currentUserData.userId,
+    judgeEvaluatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    status: 'judge_evaluated'
+  };
+
+  console.log('Updating doc:', e.id, 'with:', updateData);
 
   try {
-    await db.collection('entries').doc(e.id).update({
-      compSelected: compSelected,
-      evaluationStatus: evalStatus,
-      evaluationNotes: notes,
-      evaluatedBy: currentUserData.userId,
-      evaluatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-      status: 'evaluated'
-    });
+    // Use set with merge — works even if doc structure differs
+    await db.collection('entries').doc(e.id).set(updateData, { merge: true });
+    console.log('✅ Update succeeded for', e.id);
     alert('✅ ತೀರ್ಪು ಸಲ್ಲಿಕೆಯಾಗಿದೆ!');
-    myEntries[currentIndex].compSelected = compSelected;
-    myEntries[currentIndex].evaluationStatus = evalStatus;
-    myEntries[currentIndex].status = 'evaluated';
-    myEntries[currentIndex].evaluationNotes = notes;
+    Object.assign(myEntries[currentIndex], updateData);
     updateReports();
     nextKavana();
-  } catch (err) { alert('❌ ' + err.message); }
+  } catch (err) {
+    console.error('❌ Update FAILED:', err);
+    alert('❌ ಸಲ್ಲಿಕೆ ವಿಫಲ: ' + err.code + ' — ' + err.message);
+  }
 };
 
+// ===== REPORTS =====
 function updateReports() {
   const total = myEntries.length;
-  const prize = myEntries.filter(e => e.evaluationStatus === 'selected_prize' || e.evaluationStatus === 'uttama' || e.evaluationStatus === 'uttama_sankalana').length;
-  const sankalana = myEntries.filter(e => e.evaluationStatus === 'selected_sankalana' || e.evaluationStatus === 'uttama_sankalana').length;
-  const notConsidered = myEntries.filter(e => e.compSelected === false || e.evaluationStatus === 'not_considered').length;
+  const prize = myEntries.filter(e => e.judgeUttama || e.judgePrashasti).length;
+  const sankalana = myEntries.filter(e => e.judgeSankalana).length;
+  const notSelected = myEntries.filter(e => e.status === 'judge_evaluated' && !e.judgeUttama && !e.judgePrashasti && !e.judgeSankalana).length;
   document.getElementById('r-total').textContent = total;
   document.getElementById('r-prize').textContent = prize;
   document.getElementById('r-sankalana').textContent = sankalana;
-  document.getElementById('r-rejected').textContent = notConsidered;
+  document.getElementById('r-rejected').textContent = notSelected;
 }
-
-window.showReportDetails = function() {
-  const div = document.getElementById('report-details');
-  if (div.classList.contains('hidden')) {
-    div.classList.remove('hidden');
-    div.innerHTML = myEntries.map(e => {
-      let statusText = '';
-      if (e.evaluationStatus === 'selected_prize') statusText = '🏆 ಪ್ರಶಸ್ತಿಗೆ';
-      else if (e.evaluationStatus === 'uttama') statusText = '🏆 ಉತ್ತಮ';
-      else if (e.evaluationStatus === 'selected_sankalana') statusText = '📚 ಸಂಕಲನಕ್ಕೆ';
-      else if (e.evaluationStatus === 'uttama_sankalana') statusText = '🏆📚 ಉತ್ತಮ + ಸಂಕಲನ';
-      else if (e.compSelected) statusText = '✅ ಪರಿಗಣಿಸಲಾಗಿದೆ';
-      else statusText = '❌ ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ';
-
-      return '<div class="bg-blue-900/40 p-2 rounded mb-2 text-xs">' +
-        '<p class="font-mono text-orange-400">' + (e.kavanaId||e.id) + '</p>' +
-        '<p class="text-white font-bold text-xs">' + (e.participantName||'') + '</p>' +
-        '<p class="text-xs ' + (e.compSelected ? 'text-green-400' : 'text-red-400') + '">' + statusText + (e.evaluationNotes ? ' — ' + e.evaluationNotes : '') + '</p></div>';
-    }).join('');
-  } else {
-    div.classList.add('hidden');
-  }
-};
 </script>
 
 <!-- Anti-Hacking Script -->
@@ -408,21 +353,11 @@ window.showReportDetails = function() {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
     if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) { e.preventDefault(); return false; }
-    if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) { e.preventDefault(); return false; }
-    if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) { e.preventDefault(); return false; }
     if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
     if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
   });
   document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
-  var threshold = 160;
-  setInterval(function() {
-    var w = window.outerWidth - window.innerWidth > threshold;
-    var h = window.outerHeight - window.innerHeight > threshold;
-    if (w || h) { console.clear(); console.log('%c⚠️ DevTools', 'color:red;font-size:16px;font-weight:bold;'); }
-  }, 1000);
   if (window.top !== window.self) window.top.location = window.self.location;
-  document.body.addEventListener('copy', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
-  document.body.addEventListener('cut', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
 })();
 </script>
 
