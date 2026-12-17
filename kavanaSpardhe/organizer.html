@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://*.firebaseio.com https://*.googleapis.com https://*.google.com;">
+<title>ದೃಶ್ಯಸಿಂಚನ - ಕವನ ಮೌಲ್ಯಮಾಪನ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Noto Sans Kannada', sans-serif; background: linear-gradient(180deg, #0a2540, #1a5276 40%, #2980b9); min-height: 100vh; color: #fff; -webkit-user-select: none; user-select: none; }
+  .selectable { -webkit-user-select: text; user-select: text; }
+  .logo-glow { filter: drop-shadow(0 0 18px rgba(93,173,226,.6)); }
+  .blue-card { background: linear-gradient(135deg, rgba(26,82,118,.9), rgba(41,128,185,.9)); border: 2px solid #f39c12; }
+  .btn-orange { background: linear-gradient(135deg, #e67e22, #f39c12); color: #0a2540; font-weight: 700; }
+  .btn-green { background: linear-gradient(135deg, #27ae60, #2ecc71); color: #fff; font-weight: 700; }
+  .btn-blue { background: linear-gradient(135deg, #2980b9, #3498db); color: #fff; font-weight: 700; }
+  .btn-red { background: linear-gradient(135deg, #c0392b, #e74c3c); color: #fff; font-weight: 700; }
+  .btn-purple { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; font-weight: 700; }
+  input, select, textarea { background: rgba(10,37,64,.6); border: 2px solid #5dade2; color: #fff; border-radius: 8px; padding: 8px; width: 100%; box-sizing: border-box; -webkit-user-select: text; user-select: text; font-size: .9rem; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #f39c12; }
+  select option { background: #0a2540; color: #fff; }
+  .hidden { display: none !important; }
+  .lbl { color: #f39c12; font-size: .8rem; font-weight: 700; margin-bottom: 3px; display: block; }
+  .poem-box { background: rgba(10,37,64,.7); border: 2px solid #f39c12; border-radius: 10px; padding: 12px; white-space: pre-wrap; font-family: 'Noto Sans Kannada', serif; font-size: 1.1rem; line-height: 1.6; max-height: 180px; overflow-y: auto; }
+  .no-drag { -webkit-user-drag: none; user-drag: none; }
+  .error-box { background: #dc2626; padding: 10px; border-radius: 8px; margin: 10px 0; }
+  .nav-btn { padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: .85rem; }
+  .radio-row { display: flex; align-items: center; gap: 6px; background: rgba(10,37,64,.4); padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  .radio-row input[type="radio"], .radio-row input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; accent-color: #f39c12; }
+  .radio-row span { font-size: .85rem; color: #e0f2fe; font-weight: 600; }
+  .info-row { display: flex; justify-content: space-between; font-size: .75rem; color: #93c5fd; padding: 2px 0; }
+  .info-label { color: #f39c12; font-weight: 700; }
+  .compact-card { padding: 10px; }
+  .section-title { color: #f39c12; font-weight: 700; font-size: .95rem; margin-bottom: 8px; }
+</style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+
+<div class="max-w-md mx-auto min-h-screen px-3 py-4">
+
+  <!-- LOGO -->
+  <div class="text-center mb-3">
+    <img src="logo.png" alt="Logo" class="logo-glow w-20 h-20 mx-auto object-contain no-drag" draggable="false">
+    <h1 class="text-xl font-bold text-orange-400 mt-1">⚖️ ಕವನ ಮೌಲ್ಯಮಾಪನ</h1>
+    <p class="text-blue-200 text-xs">ಕವನ ID ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ</p>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="blue-card rounded-2xl p-4 space-y-3">
+    <div id="login-error" class="hidden error-box"></div>
+    <div>
+      <label class="lbl">🆔 User ID</label>
+      <input type="text" id="login-userid" placeholder="ORG001">
+    </div>
+    <div>
+      <label class="lbl">🔒 Password</label>
+      <input type="password" id="login-password">
+    </div>
+    <button onclick="doLogin()" class="btn-orange w-full py-3 rounded-xl">🔐 Login</button>
+    <a href="index.html" class="block text-center text-blue-200 underline text-xs">← ಮುಖಪುಟ</a>
+  </div>
+
+  <!-- EVALUATION DASHBOARD -->
+  <div id="dashboard-view" class="hidden space-y-3">
+
+    <!-- User Info (Compact) -->
+    <div class="blue-card rounded-xl p-3 flex justify-between items-center compact-card">
+      <div>
+        <p class="text-orange-300 text-xs">ಮೌಲ್ಯಮಾಪಕರು</p>
+        <h2 id="user-name" class="text-sm font-bold">—</h2>
+        <p id="user-role" class="text-xs text-blue-200">—</p>
+      </div>
+      <button onclick="doLogout()" class="text-red-400 border border-red-400 px-2 py-1 rounded text-xs">Logout</button>
+    </div>
+
+    <!-- Navigation (Compact) -->
+    <div class="blue-card rounded-xl p-3 compact-card">
+      <div class="flex justify-between items-center">
+        <button onclick="prevKavana()" class="btn-blue nav-btn">⬅ ಹಿಂದಿನ</button>
+        <div class="text-center">
+          <span id="kavana-counter" class="text-orange-400 font-bold text-sm">0 / 0</span>
+          <div class="text-xs text-blue-200 mt-1">ID: <span id="current-kavanaid" class="font-mono font-bold text-orange-400">—</span></div>
+        </div>
+        <button onclick="nextKavana()" class="btn-blue nav-btn">ಮುಂದಿನ ➡</button>
+      </div>
+      <div class="info-row mt-2">
+        <span><span class="info-label">ಜಿಲ್ಲೆ:</span> <span id="current-district">—</span></span>
+        <span><span class="info-label">ದೇಶ:</span> <span id="current-country">—</span></span>
+      </div>
+      <div class="info-row">
+        <span><span class="info-label">ಹೆಸರು:</span> <span id="current-name">—</span></span>
+        <span><span class="info-label">ಸ್ಥಿತಿ:</span> <span id="current-status">—</span></span>
+      </div>
+    </div>
+
+    <!-- Kavana Display (Compact - Title inline) -->
+    <div class="blue-card rounded-xl p-3 compact-card">
+      <div class="flex items-center gap-2 mb-2">
+        <h3 class="section-title mb-0 whitespace-nowrap">📜 ಶೀರ್ಷಿಕೆ:</h3>
+        <p id="display-title" class="text-base font-bold text-white mb-0 flex-1 truncate">—</p>
+      </div>
+      <h3 class="section-title">ಕವನ</h3>
+      <div id="display-text" class="poem-box">—</div>
+    </div>
+
+    <!-- Evaluation (Updated: ಪರಿಗಣನೆ instead of ಮೌಲ್ಯಮಾಪನ) -->
+    <div class="blue-card rounded-xl p-3 compact-card space-y-2">
+      <h3 class="section-title">⚖️ ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣನೆ</h3>
+
+      <!-- Radio: Considered / Not Considered -->
+      <div class="flex gap-2">
+        <label class="radio-row flex-1" style="margin-bottom:0">
+          <input type="radio" name="comp-select" value="yes" id="comp-yes" onchange="onSelectionChange()">
+          <span>✅ ಪರಿಗಣಿಸಲಾಗಿದೆ</span>
+        </label>
+        <label class="radio-row flex-1" style="margin-bottom:0">
+          <input type="radio" name="comp-select" value="no" id="comp-no" checked onchange="onSelectionChange()">
+          <span>❌ ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ</span>
+        </label>
+      </div>
+
+      <!-- Sub-options -->
+      <div id="sub-options-container" class="hidden sub-options">
+        <div class="sub-options-title">🏆 ಹೆಚ್ಚುವರಿ ಆಯ್ಕೆಗಳು:</div>
+        <div class="flex gap-2">
+          <label class="radio-row flex-1" style="margin-bottom:0">
+            <input type="checkbox" id="check-prize">
+            <span>🏆 ಪ್ರಶಸ್ತಿಗೆ</span>
+          </label>
+          <label class="radio-row flex-1" style="margin-bottom:0">
+            <input type="checkbox" id="check-sankalana">
+            <span>📚 ಸಂಕಲನಕ್ಕೆ</span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <label class="lbl">ಕಾರಣ (ಐಚ್ಛಿಕ)</label>
+        <input type="text" id="eval-notes" placeholder="ಕಾರಣ ಬರೆಯಿರಿ...">
+      </div>
+
+      <button onclick="submitEvaluation()" class="btn-green w-full py-2 rounded-lg text-sm">📤 ಪರಿಗಣನೆ ಸಲ್ಲಿಸಿ</button>
+    </div>
+    <!-- Reports (Compact) -->
+    <div class="blue-card rounded-xl p-3 compact-card">
+      <h3 class="section-title">📊 ವರದಿ</h3>
+      <div class="grid grid-cols-4 gap-2 text-center text-xs">
+        <div class="bg-blue-900/40 p-2 rounded"><p class="text-blue-200">ಒಟ್ಟು</p><p id="r-total" class="text-lg font-bold text-orange-400">0</p></div>
+        <div class="bg-blue-900/40 p-2 rounded"><p class="text-blue-200">ಪ್ರಶಸ್ತಿ</p><p id="r-prize" class="text-lg font-bold text-green-400">0</p></div>
+        <div class="bg-blue-900/40 p-2 rounded"><p class="text-blue-200">ಸಂಕಲನ</p><p id="r-sankalana" class="text-lg font-bold text-blue-400">0</p></div>
+        <div class="bg-blue-900/40 p-2 rounded"><p class="text-blue-200">ತಿರಸ್ಕೃತ</p><p id="r-rejected" class="text-lg font-bold text-red-400">0</p></div>
+      </div>
+      <button onclick="showReportDetails()" class="btn-purple w-full py-2 rounded-lg text-xs mt-2">📋 ವಿವರವಾದ ವರದಿ</button>
+      <div id="report-details" class="hidden mt-2 max-h-40 overflow-y-auto"></div>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="space-y-2">
+      <a href="allocate.html" class="block text-center bg-green-600 text-white font-bold py-2 rounded-xl text-sm">📋 ಹಂಚಿಕೆ ಪುಟ →</a>
+      <a href="manage.html" class="block text-center text-blue-200 underline text-xs">← Admin Panel</a>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
+  authDomain: "drushyasinchana-7dd80.firebaseapp.com",
+  projectId: "drushyasinchana-7dd80",
+  storageBucket: "drushyasinchana-7dd80.firebasestorage.app",
+  messagingSenderId: "1067835046050",
+  appId: "1:1067835046050:web:31423b7cf955dcdcdf7ffb"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+let currentUserData = null;
+let myEntries = [];
+let currentIndex = 0;
+
+function show(id) { ['login-view','dashboard-view'].forEach(v => { const e = document.getElementById(v); if (e) e.classList.add('hidden'); }); const t = document.getElementById(id); if (t) t.classList.remove('hidden'); }
+
+window.doLogin = async function() {
+  const uid = document.getElementById('login-userid').value.trim().toUpperCase();
+  const pw = document.getElementById('login-password').value;
+  if (!uid || !pw) { alert('User ID ಮತ್ತು Password ನಮೂದಿಸಿ'); return; }
+  try {
+    await auth.signInWithEmailAndPassword(uid.toLowerCase() + '@drushya.local', pw);
+  } catch (e) {
+    const el = document.getElementById('login-error');
+    el.textContent = '❌ ' + (e.code === 'auth/user-not-found' ? 'User ID ಕಂಡುಬಂದಿಲ್ಲ' : 'ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್');
+    el.classList.remove('hidden');
+  }
+};
+
+window.doLogout = () => auth.signOut().then(() => show('login-view'));
+
+auth.onAuthStateChanged(async function(user) {
+  if (!user) { show('login-view'); return; }
+  const snap = await db.collection('users').where('authUid','==',user.uid).limit(1).get();
+  if (snap.empty || !['organizer','judge','evaluator','admin'].includes(snap.docs[0].data().role)) {
+    alert('Access denied. Staff only.');
+    auth.signOut();
+    show('login-view');
+    return;
+  }
+  currentUserData = { uid: user.uid, ...snap.docs[0].data() };
+  document.getElementById('user-name').textContent = currentUserData.name;
+  document.getElementById('user-role').textContent = currentUserData.userId + ' • ' + currentUserData.role.toUpperCase();
+  show('dashboard-view');
+  await loadMyEntries();
+});
+
+async function loadMyEntries() {
+  const snap = await db.collection('entries').where('status','in',['submitted','allocated']).get();
+  myEntries = [];
+  snap.forEach(d => myEntries.push({ id: d.id, ...d.data() }));
+  myEntries.sort((a,b) => (a.district||'').localeCompare(b.district||''));
+  currentIndex = 0;
+  displayCurrent();
+  updateReports();
+}
+
+function displayCurrent() {
+  if (myEntries.length === 0) {
+    document.getElementById('display-title').textContent = 'ಕವನಗಳಿಲ್ಲ';
+    document.getElementById('display-text').textContent = 'ಯಾವುದೇ ಸಲ್ಲಿಕೆಗಳಿಲ್ಲ.';
+    document.getElementById('current-kavanaid').textContent = '—';
+    document.getElementById('current-district').textContent = '—';
+    document.getElementById('current-country').textContent = '—';
+    document.getElementById('current-name').textContent = '—';
+    document.getElementById('current-status').textContent = '—';
+    document.getElementById('kavana-counter').textContent = '0 / 0';
+    return;
+  }
+  const e = myEntries[currentIndex];
+  document.getElementById('current-kavanaid').textContent = e.kavanaId || e.id;
+  document.getElementById('current-district').textContent = e.district || '—';
+  document.getElementById('current-country').textContent = e.country || '—';
+  document.getElementById('current-name').textContent = e.participantName || '—';
+  document.getElementById('current-status').textContent = e.status || '—';
+  document.getElementById('display-title').textContent = e.kavanaTitle || '—';
+  document.getElementById('display-text').textContent = e.kavanaText || '—';
+  document.getElementById('kavana-counter').textContent = (currentIndex + 1) + ' / ' + myEntries.length;
+
+  document.getElementById('comp-yes').checked = (e.compSelected === true);
+  document.getElementById('comp-no').checked = (e.compSelected !== true);
+  document.getElementById('check-prize').checked = (e.evaluationStatus === 'selected_prize');
+  document.getElementById('check-sankalana').checked = (e.evaluationStatus === 'selected_sankalana');
+  document.getElementById('eval-notes').value = e.evaluationNotes || '';
+}
+
+window.nextKavana = function() {
+  if (myEntries.length === 0) return;
+  currentIndex = (currentIndex + 1) % myEntries.length;
+  displayCurrent();
+};
+
+window.prevKavana = function() {
+  if (myEntries.length === 0) return;
+  currentIndex = (currentIndex - 1 + myEntries.length) % myEntries.length;
+  displayCurrent();
+};
+
+window.submitEvaluation = async function() {
+  if (myEntries.length === 0) { alert('ಕವನಗಳಿಲ್ಲ'); return; }
+  const e = myEntries[currentIndex];
+  const compSelected = document.getElementById('comp-yes').checked;
+  const prizeSelected = document.getElementById('check-prize').checked;
+  const sankalanaSelected = document.getElementById('check-sankalana').checked;
+  const notes = document.getElementById('eval-notes').value.trim();
+
+  // Build status text
+  let statusParts = [];
+  let evalStatus = 'not_considered';
+
+  if (compSelected) {
+    statusParts.push('ಪರಿಗಣಿಸಲಾಗಿದೆ');
+    if (sankalanaSelected) {
+      statusParts.push('ಕವನಸಂಕಲನಕ್ಕೆ');
+      evalStatus = 'selected_sankalana';
+    }
+    if (prizeSelected) {
+      statusParts.push('ಪ್ರಶಸ್ತಿಗೆ');
+      evalStatus = prizeSelected && sankalanaSelected ? 'prize_sankalana' : 'selected_prize';
+    }
+    if (statusParts.length === 1) evalStatus = 'considered';
+  } else {
+    statusParts.push('ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ');
+  }
+
+  const finalStatusText = statusParts.join(', ');
+
+  try {
+    await db.collection('entries').doc(e.id).update({
+      compSelected: compSelected,
+      evaluationStatus: evalStatus,
+      evaluationNotes: notes,
+      statusText: finalStatusText,  // NEW: human-readable status
+      evaluatedBy: currentUserData.userId,
+      evaluatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      status: 'evaluated'
+    });
+    alert('✅ ಪರಿಗಣನೆ ಸಲ್ಲಿಕೆಯಾಗಿದೆ!');
+    myEntries[currentIndex].compSelected = compSelected;
+    myEntries[currentIndex].evaluationStatus = evalStatus;
+    myEntries[currentIndex].status = 'evaluated';
+    myEntries[currentIndex].statusText = finalStatusText;
+    myEntries[currentIndex].evaluationNotes = notes;
+    updateReports();
+    nextKavana();
+  } catch (err) { alert('❌ ' + err.message); }
+};
+function updateReports() {
+  const total = myEntries.length;
+  const prize = myEntries.filter(e => e.evaluationStatus === 'selected_prize').length;
+  const sankalana = myEntries.filter(e => e.evaluationStatus === 'selected_sankalana').length;
+  const rejected = myEntries.filter(e => e.evaluationStatus === 'rejected' || e.compSelected === false).length;
+  document.getElementById('r-total').textContent = total;
+  document.getElementById('r-prize').textContent = prize;
+  document.getElementById('r-sankalana').textContent = sankalana;
+  document.getElementById('r-rejected').textContent = rejected;
+}
+
+window.showReportDetails = function() {
+  const div = document.getElementById('report-details');
+  if (div.classList.contains('hidden')) {
+    div.classList.remove('hidden');
+    div.innerHTML = myEntries.map(e =>
+      '<div class="bg-blue-900/40 p-2 rounded mb-2 text-xs">' +
+      '<p class="font-mono text-orange-400">' + (e.kavanaId||e.id) + ' • ' + (e.district||'') + '</p>' +
+      '<p class="text-white font-bold text-xs">' + (e.kavanaTitle||'') + ' — ' + (e.participantName||'') + '</p>' +
+      '<p class="text-xs ' + (e.evaluationStatus==='selected_prize'?'text-green-400':e.evaluationStatus==='selected_sankalana'?'text-blue-400':e.evaluationStatus==='selected_competition'?'text-yellow-400':'text-red-400') + '">' +
+      (e.compSelected ? '✅ ಸ್ಪರ್ಧೆಗೆ ಆಯ್ಕೆ' : '❌ ತಿರಸ್ಕೃತ') + ' • ' +
+      (e.evaluationStatus || 'ಮೌಲ್ಯಮಾಪನ ಬಾಕಿ') + (e.evaluationNotes ? ' — ' + e.evaluationNotes : '') + '</p></div>'
+    ).join('');
+  } else {
+    div.classList.add('hidden');
+  }
+};
+</script>
+
+<!-- Anti-Hacking Script -->
+<script>
+(function() {
+  'use strict';
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
+  });
+  document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+  var threshold = 160;
+  setInterval(function() {
+    var w = window.outerWidth - window.innerWidth > threshold;
+    var h = window.outerHeight - window.innerHeight > threshold;
+    if (w || h) { console.clear(); console.log('%c⚠️ DevTools', 'color:red;font-size:16px;font-weight:bold;'); }
+  }, 1000);
+  if (window.top !== window.self) window.top.location = window.self.location;
+  document.body.addEventListener('copy', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+  document.body.addEventListener('cut', function(e) { if (!e.target.closest('a')) e.preventDefault(); });
+})();
+</script>
+
+</body>
+</html>
