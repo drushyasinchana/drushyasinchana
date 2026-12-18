@@ -101,11 +101,11 @@ function getStatusInfo(entry) {
     if ((hasUttama || hasPrashasti) && hasSankalana) {
       const prizeWord = hasPrashasti ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ';
       return {
-        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಮತ್ತು ಕವನಸಂಕಲನಕ್ಕೆ ಆಯ್ಕೆ',
+        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಮತ್ತು ಕವನಸಂಕಲನದ ಆಯ್ಕೆ ಪಟ್ಟಿಯಲ್ಲಿದೆ',
         color: '#f1c40f',
         icon: '🏆📚',
-        subtext: 'ಅಭಿನಂದನೆಗಳು! ಎರಡೂ ವಿಭಾಗಗಳಲ್ಲಿ ಆಯ್ಕೆಯಾಗಿದೆ.',
-        notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
+        subtext: 'ಅಂತಿಮ ಪಟ್ಟಿಯನ್ನು ತೀರ್ಪುಗಾರರು ನಿರ್ಧರಿಸುತ್ತಾರೆ',
+    //    notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
       };
     }
 
@@ -117,18 +117,18 @@ function getStatusInfo(entry) {
         color: '#f1c40f',
         icon: '🏆',
         subtext: 'ಅಭಿನಂದನೆಗಳು!',
-        notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
+   //     notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
       };
     }
 
     // Case 3: Selected for SANKALANA only
     if (hasSankalana) {
       return {
-        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ಕವನಸಂಕಲನಕ್ಕೆ ಆಯ್ಕೆ',
+        text: 'ಅಭಿನಂದನೆಗಳು! — ಕವನಸಂಕಲನದ ಆಯ್ಕೆ ಪಟ್ಟಿಯಲ್ಲಿದೆ',
         color: '#9b59b6',
         icon: '📚',
-        subtext: 'ಅಭಿನಂದನೆಗಳು! ನಿಮ್ಮ ಕವನ ಸಂಕಲನದಲ್ಲಿ ಪ್ರಕಟವಾಗುತ್ತದೆ.',
-        notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
+        subtext: 'ಅಂತಿಮ ಪಟ್ಟಿಯನ್ನು ತೀರ್ಪುಗಾರರು ನಿರ್ಧರಿಸುತ್ತಾರೆ',
+  //      notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
       };
     }
 
@@ -138,8 +138,8 @@ function getStatusInfo(entry) {
       text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ',
       color: '#e67e22',  // Orange (not red — it's not a rejection)
       icon: '🙏',
-      subtext: 'ಭಾಗವಹಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ಈ ಬಾರಿ ಆಯ್ಕೆಯಾಗಿಲ್ಲ, ಮುಂದಿನ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ!',
-      notes: notes ? 'ತೀರ್ಪುಗಾರರ ಟಿಪ್ಪಣಿ: ' + notes : ''
+      subtext: 'ಭಾಗವಹಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ಈ ಬಾರಿ ಆಯ್ಕೆಯಾಗಿಲ್ಲ',
+//      notes: notes ? 'ತೀರ್ಪುಗಾರರ ಟಿಪ್ಪಣಿ: ' + notes : ''
     };
   }
 
