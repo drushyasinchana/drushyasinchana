@@ -59,6 +59,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.error('App init failed:', e);
     window.location.href = 'index.html';
   }
+// Check reminders on login
+if (typeof window.checkRemindersOnLogin === 'function') {
+  window.checkRemindersOnLogin();
+}
 });
 
 // ✅ Inject company selector dropdown with ACTUAL company names from Firestore
@@ -218,6 +222,12 @@ else if (page === 'notes') {
       if (typeof window.loadCompanyProfile === 'function') window.loadCompanyProfile();
       else console.error('❌ loadCompanyProfile not found');
     }
+else if (page === 'realization') {
+  if (typeof window.loadRealizations === 'function') window.loadRealizations();
+}
+else if (page === 'reminders') {
+  if (typeof window.loadReminders === 'function') window.loadReminders();
+}
   }
 };
 
