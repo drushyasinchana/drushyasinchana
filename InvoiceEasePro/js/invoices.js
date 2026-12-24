@@ -821,7 +821,8 @@ async function renderInvoicePDF(inv, id, includeSignature, outputMode) {
   y += 8;
   
   doc.setTextColor(textR, textG, textB); doc.setFontSize(9); doc.setFont(undefined, 'bold');
-  const invDate = inv.invoiceDate?.toDate ? inv.invoiceDate.toDate().toLocaleDateString('en-IN') : new Date(inv.invoiceDate).toLocaleDateString('en-IN');
+  //const invDate = inv.invoiceDate?.toDate ? inv.invoiceDate.toDate().toLocaleDateString('en-IN') : new Date(inv.invoiceDate).toLocaleDateString('en-IN');
+  const invDate = formatDateDDMMYYYY(inv.invoiceDate);
   const leftColX = margin;
   const rightColX = pageWidth - margin - 60;
   
@@ -831,7 +832,8 @@ async function renderInvoicePDF(inv, id, includeSignature, outputMode) {
   y += 6;
   doc.setFont(undefined, 'bold'); doc.text('Date:', leftColX, y); doc.setFont(undefined, 'normal'); doc.text(invDate, leftColX + 15, y);
   doc.setFont(undefined, 'bold'); doc.text('PO/Ref Date:', rightColX, y); doc.setFont(undefined, 'normal');
-  const poDate = inv.poDate?.toDate ? inv.poDate.toDate().toLocaleDateString('en-IN') : new Date(inv.poDate).toLocaleDateString('en-IN');
+  //const poDate = inv.poDate?.toDate ? inv.poDate.toDate().toLocaleDateString('en-IN') : new Date(inv.poDate).toLocaleDateString('en-IN');
+  const poDate = formatDateDDMMYYYY(inv.poDate);
   doc.text(poDate, rightColX + 25, y);
   y += 10;
   
