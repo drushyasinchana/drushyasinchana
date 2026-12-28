@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:;">
 <meta name="referrer" content="no-referrer">
 <title>ದೃಶ್ಯಸಿಂಚನ - ಕವನ ಸ್ಪರ್ಧೆ</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -30,6 +30,11 @@
   .home-rule-text ul { list-style: disc; padding-left: 18px; margin-top: 4px; }
   .home-rule-text li { margin-bottom: 3px; }
   .wa-icon { display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .pulse-dot { display: inline-block; width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; margin-right: 6px; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .comp-banner-open { background: linear-gradient(135deg, #27ae60, #2ecc71); border: 2px solid #2ecc71; }
+  .comp-banner-closed { background: linear-gradient(135deg, rgba(220,38,38,.3), rgba(185,28,28,.3)); border: 2px solid #ef4444; }
+  .comp-banner-none { background: linear-gradient(135deg, rgba(148,163,184,.2), rgba(100,116,139,.2)); border: 2px solid #94a3b8; }
 </style>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;">
@@ -46,27 +51,43 @@
     <p class="text-orange-300 text-lg font-semibold">ದೃಶ್ಯಸಿಂಚನ ವತಿಯಿಂದ</p>
     <h1 class="text-4xl font-black text-orange-400 mt-1">ಕವನ ಸ್ಪರ್ಧೆ</h1>
   </div>
-      <!-- HIGHLIGHTED DEADLINE NOTICE -->
-      <div class="mt-4 bg-yellow-400 border-2 border-yellow-200 rounded-xl p-3 shadow-[0_0_20px_rgba(250,204,21,0.8)]">
-        <p class="text-gray-900 font-black text-lg text-center">
-          ⏰ ಡಿಸೆಂಬರ್ ತಿಂಗಳ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ಮುಗಿದಿದೆ
-        </p>
-        <p class="text-gray-900 font-bold text-base text-center mt-1">
-          📢 ಮುಂದಿನ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ತಿಳಿಸಲಾಗುವುದು.!
-        </p>
-<!--
-        <p class="text-gray-900 font-black text-lg text-center">
-          ⏰ ಸ್ಪರ್ಧೆಯು ಡಿಸೆಂಬರ್ 15, 2026 ರವರೆಗೆ ತೆರೆದಿರುತ್ತದೆ
-        </p>
-        <p class="text-gray-900 font-bold text-base text-center mt-1">
-          📢 ಆಸಕ್ತರಿಗೆ ತಿಳಿಸಿ!
-        </p>
--->
-      </div>
+
+  <!-- ===== DYNAMIC COMPETITION BANNER ===== -->
+  <div id="comp-banner-container">
+    <!-- Loading state -->
+    <div id="comp-loading" class="bg-yellow-400 border-2 border-yellow-200 rounded-xl p-3 shadow-[0_0_20px_rgba(250,204,21,0.8)] text-center">
+      <p class="text-gray-900 font-bold text-base">⏳ ಸ್ಪರ್ಧೆಯ ಮಾಹಿತಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...</p>
+    </div>
+
+    <!-- OPEN state -->
+    <div id="comp-open" class="hidden comp-banner-open rounded-xl p-4 shadow-lg">
+      <p class="text-white font-black text-lg text-center">
+        <span class="pulse-dot"></span>
+        <span id="open-title">—</span>
+      </p>
+      <p id="open-deadline" class="text-white font-bold text-base text-center mt-1">—</p>
+      <p class="text-white font-bold text-sm text-center mt-1">📢 ಆಸಕ್ತರಿಗೆ ತಿಳಿಸಿ!</p>
+    </div>
+
+    <!-- CLOSED state -->
+    <div id="comp-closed" class="hidden comp-banner-closed rounded-xl p-4 shadow-lg">
+      <p id="closed-title" class="text-red-200 font-black text-lg text-center">⏰ —</p>
+      <p class="text-red-100 font-bold text-base text-center mt-1">📢 ಮುಂದಿನ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ತಿಳಿಸಲಾಗುವುದು.</p>
+    </div>
+
+    <!-- NO COMPETITION state -->
+    <div id="comp-none" class="hidden comp-banner-none rounded-xl p-4 shadow-lg">
+      <p class="text-gray-200 font-black text-lg text-center">⏳ ಸ್ಪರ್ಧೆ ಶೀಘ್ರದಲ್ಲಿ</p>
+      <p class="text-gray-300 font-bold text-base text-center mt-1">📢 ಹೊಸ ಸ್ಪರ್ಧೆಯ ಮಾಹಿತಿ ಬರುತ್ತಿದೆ...</p>
+    </div>
+  </div>
+
   <!-- Action Buttons -->
   <a href="register.html" class="btn-orange w-full py-4 rounded-2xl text-xl text-center block">📝 ಈಗಲೇ ನೋಂದಾಯಿಸಿ</a>
-  <a href="login.html" class="block w-full py-3 text-orange-300 border border-orange-400 rounded-xl text-sm text-center">🔐 ಲಾಗಿನ್</a>
-
+ <!-- <a href="login.html" class="block w-full py-3 text-orange-300 border border-orange-400 rounded-xl text-sm text-center">🔐 ಲಾಗಿನ್</a> -->
+<a href="login.html" class="block w-full py-3.5 rounded-xl text-center font-bold text-lg text-cyan-300 border-2 border-cyan-500/50 shadow-[0_0_10px_rgba(34,211,238,0.2)] hover:bg-cyan-500 hover:text-white hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] hover:-translate-y-1 transition-all duration-300">
+  🔐 ಲಾಗಿನ್ (Login)
+</a>
   <!-- Collapsible Detailed Rules -->
   <div class="rules-box">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -99,29 +120,31 @@
     </div>
   </div>
 
-      <!-- YouTube Video: How to Participate -->
-      <a href="https://tinyurl.com/2ncskc7c" target="_blank" rel="noopener" class="block">
-        <div class="bg-red-600 hover:bg-red-700 transition-all rounded-xl p-4 flex items-center gap-3 border-2 border-red-400 shadow-lg">
-          <div class="flex-shrink-0">
-            <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-md">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="#FF0000">
-                <path d="M23.5 6.2c-.3-1-1-1.8-2-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.5.6c-1 .3-1.7 1.1-2 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1 1.8 2 2.1 1.9.6 9.5.6 9.5.6s7.6 0 9.5-.6c1-.3 1.7-1.1 2-2.1.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-              </svg>
-            </div>
-          </div>
-          <div class="flex-1">
-            <p class="text-white font-bold text-base">🎥 ಸ್ಪರ್ಧೆಯಲ್ಲಿ ಹೇಗೆ ಭಾಗವಹಿಸುವುದು?</p>
-            <p class="text-red-100 text-xs mt-1">ವಿಡಿಯೋ ನೋಡಿ → ಸುಲಭವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ</p>
-          </div>
-          <div class="flex-shrink-0 text-white text-2xl">▶</div>
+  <!-- YouTube Video -->
+  <a href="https://tinyurl.com/2ncskc7c" target="_blank" rel="noopener" class="block">
+    <div class="bg-red-600 hover:bg-red-700 transition-all rounded-xl p-4 flex items-center gap-3 border-2 border-red-400 shadow-lg">
+      <div class="flex-shrink-0">
+        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-md">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#FF0000">
+            <path d="M23.5 6.2c-.3-1-1-1.8-2-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.5.6c-1 .3-1.7 1.1-2 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1 1.8 2 2.1 1.9.6 9.5.6 9.5.6s7.6 0 9.5-.6c1-.3 1.7-1.1 2-2.1.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
         </div>
-      </a>
+      </div>
+      <div class="flex-1">
+        <p class="text-white font-bold text-base">🎥 ಸ್ಪರ್ಧೆಯಲ್ಲಿ ಹೇಗೆ ಭಾಗವಹಿಸುವುದು?</p>
+        <p class="text-red-100 text-xs mt-1">ವಿಡಿಯೋ ನೋಡಿ → ಸುಲಭವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ</p>
+      </div>
+      <div class="flex-shrink-0 text-white text-2xl">▶</div>
+    </div>
+  </a>
+
   <!-- WhatsApp -->
   <div class="blue-card rounded-2xl p-5 text-center space-y-3">
     <p class="text-orange-300 font-bold text-lg">
       <svg class="wa-icon" width="22" height="22" viewBox="0 0 32 32" fill="#25D366"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7L2 30l7.1-1.8c2 1.1 4.3 1.7 6.6 1.7 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A11.4 11.4 0 0 1 4.5 16C4.5 9.7 9.7 4.5 16 4.5S27.5 9.7 27.5 16 22.3 27.5 16 27.5zm6.3-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.1-.2.3-.9 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.4-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.6.7.2 1.4.2 1.9.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>
       WhatsApp ಚಾನೆಲ್‌ಗೆ ಸೇರಲು
-    <a href="https://tinyurl.com/sv53xdkp" target="_blank" rel="noopener" class="block text-orange-400 underline font-semibold selectable">Channel →</a>ಈ ಲಿಂಕ್ ಬಳಸಿ 👆🏼    </p>
+    </p>
+    <a href="https://tinyurl.com/sv53xdkp" target="_blank" rel="noopener" class="block text-orange-400 underline font-semibold selectable">Channel → ಈ ಲಿಂಕ್ ಬಳಸಿ 👆🏼</a>
 
     <div class="border-t border-orange-400/30 pt-3">
       <a href="https://tinyurl.com/52bfm9p8" target="_blank" rel="noopener" class="block text-green-400 underline font-semibold selectable">
@@ -133,6 +156,96 @@
   </div>
 
 </div>
+
+<!-- ===== FIREBASE + COMPETITION LOADER ===== -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  const firebaseConfig = {
+    apiKey: "AIzaSyA4k19SW6VyiNQtqO41mcE2JO05SdWncJU",
+    authDomain: "drushyasinchana-7dd80.firebaseapp.com",
+    projectId: "drushyasinchana-7dd80",
+    storageBucket: "drushyasinchana-7dd80.firebasestorage.app",
+    messagingSenderId: "1067835046050",
+    appId: "1:1067835046050:web:31423b7cf955dcdcdf7ffb"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // DOM elements
+  const loadingEl = document.getElementById('comp-loading');
+  const openEl = document.getElementById('comp-open');
+  const closedEl = document.getElementById('comp-closed');
+  const noneEl = document.getElementById('comp-none');
+
+  function showState(state){
+    loadingEl.classList.add('hidden');
+    openEl.classList.add('hidden');
+    closedEl.classList.add('hidden');
+    noneEl.classList.add('hidden');
+    if(state==='open') openEl.classList.remove('hidden');
+    else if(state==='closed') closedEl.classList.remove('hidden');
+    else if(state==='none') noneEl.classList.remove('hidden');
+  }
+
+  function formatDateKannada(dateStr){
+    if(!dateStr) return null;
+    try {
+      const d = new Date(dateStr);
+      if(isNaN(d.getTime())) return dateStr;
+      const months = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
+      return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    } catch(e){ return dateStr; }
+  }
+
+  // Load competitions
+  db.collection('competitions').get().then(snap => {
+    let openComp = null;
+    snap.forEach(doc => {
+      const data = doc.data();
+      if(data.isOpen === true){
+        openComp = { id: doc.id, ...data };
+      }
+    });
+
+    if(openComp){
+      // ===== OPEN COMPETITION =====
+      showState('open');
+      document.getElementById('open-title').textContent = '🏆 ' + (openComp.title || 'ಕವನ ಸ್ಪರ್ಧೆ');
+
+      if(openComp.endDate){
+        const formatted = formatDateKannada(openComp.endDate);
+        document.getElementById('open-deadline').textContent = '⏰ ಅಂತಿಮ ದಿನಾಂಕ: ' + formatted;
+      } else {
+        document.getElementById('open-deadline').textContent = '⏰ ಸ್ಪರ್ಧೆ ತೆರೆದಿದೆ';
+      }
+    } else {
+      // Check if any competition exists (all closed)
+      if(snap.empty){
+        showState('none');
+      } else {
+        // Find the most recent closed competition for the message
+        let latest = null;
+        snap.forEach(doc => {
+          const data = doc.data();
+          if(!latest || (data.createdAt?.seconds || 0) > (latest.createdAt?.seconds || 0)){
+            latest = { id: doc.id, ...data };
+          }
+        });
+        showState('closed');
+        const compName = latest?.title || 'ಸ್ಪರ್ಧೆ';
+        document.getElementById('closed-title').textContent = '⏰ ' + compName + ' ಅವಧಿ ಮುಗಿದಿದೆ';
+      }
+    }
+  }).catch(err => {
+    console.error('Competition load error:', err);
+    // Fallback: show closed state
+    showState('closed');
+    document.getElementById('closed-title').textContent = '⏰ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ಮುಗಿದಿದೆ';
+  });
+})();
+</script>
 
 <script>
 window.toggleHomeRules = function() {
