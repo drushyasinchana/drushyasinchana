@@ -1,4 +1,4 @@
-// js/dashboard.js - Fixed: real competition title + clean dropdown
+// js/dashboard.js - Tabbed layout: Active + Previous competitions
 (function() {
   'use strict';
 
@@ -24,134 +24,50 @@
     "ಬೀದರ್":"BID","ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ":"BGR","ರಾಮನಗರ":"RMN","ಯಾದಗಿರಿ":"YDG","ವಿಜಯಪುರ":"VJP","ವಿಜಯನಗರ":"VJN"
   };
 
+  // ===== STATE =====
   let userEntriesByComp = {};
   let competitionNames = {};
-  let currentSelectedCompId = null;
+  let openCompetitionId = null;
+  let openCompData = null;
 
-  const MIN_FONT = 12, MAX_FONT = 28, DEFAULT_FONT = 16;
-  let currentFontSize = DEFAULT_FONT;
+  // ===== STATUS MAPPING =====
+  function getStatusInfo(entry) {
+    const status = entry.status || 'submitted';
+//    const notes = entry.judgeNotes || entry.evaluationNotes || '';
+const notes= entry.evaluationNotes || '';
 
-  window.changeFontSize = function(delta) {
-    const textarea = document.getElementById('kavana-text');
-    if (!textarea) return;
-    currentFontSize = Math.max(MIN_FONT, Math.min(MAX_FONT, currentFontSize + delta));
-    textarea.style.fontSize = currentFontSize + 'px';
-    const display = document.getElementById('font-size-display');
-    if (display) display.textContent = currentFontSize + 'px';
-  };
-
-  // ===== STATUS MAPPING (Updated for user-facing display) =====
-function getStatusInfo(entry) {
-  const status = entry.status || 'submitted';
-  const evalStatus = entry.evaluationStatus || '';
-  const judgeStatusText = entry.judgeStatusText || '';
-  const notes = entry.judgeNotes || entry.evaluationNotes || '';
-
-  // ===== SUBMITTED =====
-  if (status === 'submitted') {
-    return {
-      text: 'ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ',
-      color: '#2ecc71',
-      icon: '✅',
-      subtext: '',
-      notes: ''
-    };
-  }
-
-  // ===== ALLOCATED =====
-  if (status === 'allocated') {
-    return {
-      text: 'ತೀರ್ಪುಗಾರರಿಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ',
-      color: '#3498db',
-      icon: '📤',
-      subtext: 'ತೀರ್ಪು ಬಾಕಿ ಇದೆ',
-      notes: ''
-    };
-  }
-
-  // ===== ORGANIZER REJECTED =====
-  if (status === 'evaluated' && entry.compSelected === false) {
-    return {
-      text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ',
-      color: '#e74c3c',
-      icon: '❌',
-      subtext: '',
-      notes: notes ? 'ಕಾರಣ: ' + notes : ''
-    };
-  }
-
-  // ===== ORGANIZER CONSIDERED (no judge decision yet) =====
-  if (status === 'evaluated' && entry.compSelected === true) {
-    return {
-      text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ',
-      color: '#f39c12',
-      icon: '⏳',
-      subtext: 'ತೀರ್ಪುಗಾರರ ತೀರ್ಪು ಬಾಕಿ',
-      notes: ''
-    };
-  }
-
-  // ===== JUDGE EVALUATED =====
-  if (status === 'judge_evaluated') {
-    const hasUttama = entry.judgeUttama === true;
-    const hasPrashasti = entry.judgePrashasti === true;
-    const hasSankalana = entry.judgeSankalana === true;
-
-    // Case 1: Selected for BOTH
-    if ((hasUttama || hasPrashasti) && hasSankalana) {
-      const prizeWord = hasPrashasti ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ';
-      return {
-        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಮತ್ತು ಕವನಸಂಕಲನದ ಆಯ್ಕೆ ಪಟ್ಟಿಯಲ್ಲಿದೆ',
-        color: '#f1c40f',
-        icon: '🏆📚',
-        subtext: 'ಅಂತಿಮ ಪಟ್ಟಿಯನ್ನು ತೀರ್ಪುಗಾರರು ನಿರ್ಧರಿಸುತ್ತಾರೆ',
-    //    notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
-      };
+    if (status === 'submitted') {
+      return { text: 'ಕವನ ಸಲ್ಲಿಕೆಯಾಗಿದೆ', color: '#2ecc71', icon: '✅', subtext: '', notes: '' };
     }
-
-    // Case 2: Selected for PRIZE/UTTAMA only
-    if (hasUttama || hasPrashasti) {
-      const prizeWord = hasPrashasti ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ';
-      return {
-        text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಆಯ್ಕೆ',
-        color: '#f1c40f',
-        icon: '🏆',
-        subtext: 'ಅಭಿನಂದನೆಗಳು!',
-   //     notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
-      };
+    if (status === 'allocated') {
+      return { text: 'ತೀರ್ಪುಗಾರರಿಗೆ ಸಲ್ಲಿಸಲಾಗಿದೆ', color: '#3498db', icon: '📤', subtext: 'ತೀರ್ಪು ಬಾಕಿ ಇದೆ', notes: '' };
     }
-
-    // Case 3: Selected for SANKALANA only
-    if (hasSankalana) {
-      return {
-        text: 'ಅಭಿನಂದನೆಗಳು! — ಕವನಸಂಕಲನದ ಆಯ್ಕೆ ಪಟ್ಟಿಯಲ್ಲಿದೆ',
-        color: '#9b59b6',
-        icon: '📚',
-        subtext: 'ಅಂತಿಮ ಪಟ್ಟಿಯನ್ನು ತೀರ್ಪುಗಾರರು ನಿರ್ಧರಿಸುತ್ತಾರೆ',
-  //      notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : ''
-      };
+    if (status === 'evaluated') {
+      if (entry.compSelected === false) {
+        return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿಲ್ಲ', color: '#e74c3c', icon: '❌', subtext: '', notes: notes ? 'ಕಾರಣ: ' + notes : '' };
+      }
+      return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ', color: '#f39c12', icon: '⏳', subtext: 'ತೀರ್ಪುಗಾರರ ತೀರ್ಪು ಬಾಕಿ', notes: '' };
     }
+    if (status === 'judge_evaluated') {
+      const hasUttama = entry.judgeUttama === true;
+      const hasPrashasti = entry.judgePrashasti === true;
+      const hasSankalana = entry.judgeSankalana === true;
 
-    // ===== Case 4: CONSIDERED BUT NOT SELECTED FOR ANYTHING =====
-    // This is the scenario you asked about
-    return {
-      text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ',
-      color: '#e67e22',  // Orange (not red — it's not a rejection)
-      icon: '🙏',
-      subtext: 'ಭಾಗವಹಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ಈ ಬಾರಿ ಆಯ್ಕೆಯಾಗಿಲ್ಲ',
-//      notes: notes ? 'ತೀರ್ಪುಗಾರರ ಟಿಪ್ಪಣಿ: ' + notes : ''
-    };
+      if ((hasUttama || hasPrashasti) && hasSankalana) {
+        const prizeWord = hasPrashasti ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ';
+        return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಮತ್ತು ಕವನಸಂಕಲನಕ್ಕೆ ಆಯ್ಕೆ', color: '#f1c40f', icon: '🏆📚', subtext: 'ಅಭಿನಂದನೆಗಳು! ಎರಡೂ ವಿಭಾಗಗಳಲ್ಲಿ ಆಯ್ಕೆಯಾಗಿದೆ.', notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : '' };
+      }
+      if (hasUttama || hasPrashasti) {
+        const prizeWord = hasPrashasti ? 'ಪ್ರಶಸ್ತಿಗೆ' : 'ಉತ್ತಮ';
+        return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ' + prizeWord + ' ಆಯ್ಕೆ', color: '#f1c40f', icon: '🏆', subtext: 'ಅಭಿನಂದನೆಗಳು!', notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : '' };
+      }
+      if (hasSankalana) {
+        return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ — ಕವನಸಂಕಲನಕ್ಕೆ ಆಯ್ಕೆ', color: '#9b59b6', icon: '📚', subtext: 'ಕವನಸಂಕಲನದ ಆಯ್ಕೆ ಪಟ್ಟಿಯಲ್ಲಿದೆ.', notes: notes ? 'ಟಿಪ್ಪಣಿ: ' + notes : '' };
+      }
+      return { text: 'ಸ್ಪರ್ಧೆಗೆ ಪರಿಗಣಿಸಲಾಗಿದೆ', color: '#e67e22', icon: '🙏', subtext: 'ಭಾಗವಹಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು. ಈ ಬಾರಿ ಅಂತಿಮ ಆಯ್ಕೆಯಾಗಿಲ್ಲ, ಮುಂದಿನ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ!', notes: notes ? 'ತೀರ್ಪುಗಾರರ ಟಿಪ್ಪಣಿ: ' + notes : '' };
+    }
+    return { text: 'ಸ್ಥಿತಿ: ' + status, color: '#95a5a6', icon: 'ℹ️', subtext: '', notes: '' };
   }
-
-  // ===== FALLBACK =====
-  return {
-    text: 'ಸ್ಥಿತಿ: ' + status,
-    color: '#95a5a6',
-    icon: 'ℹ️',
-    subtext: '',
-    notes: ''
-  };
-}
 
   function toggleLoading(s) {
     const el = document.getElementById('loading');
@@ -167,50 +83,36 @@ function getStatusInfo(entry) {
 
   async function getOpenCompetition() {
     try {
-      const snap = await db.collection('competitions').where('isOpen','==',true).limit(1).get();
-      if (snap.empty) return { isOpen: false, competitionId: null, competitionName: null };
-      const doc = snap.docs[0];
-      const data = doc.data();
-      return { isOpen: true, competitionId: doc.id, competitionName: data.title || data.name || doc.id };
-    } catch (err) {
-      console.warn('Competition check failed:', err.message);
-      return { isOpen: true, competitionId: 'COMP-2026-01', competitionName: 'ಕವನ ಸ್ಪರ್ಧೆ 2026' };
-    }
-  }
-
-  // ===== GET ALL COMPETITIONS (sorted by createdAt, newest first) =====
-  async function getAllCompetitions() {
-    try {
-      const snap = await db.collection('competitions').orderBy('createdAt','desc').get();
-      const names = {};
-      const ordered = [];
+      const snap = await db.collection('competitions').get();
+      let openComp = null;
       snap.forEach(doc => {
         const data = doc.data();
-        const name = data.title || data.name || doc.id;
-        names[doc.id] = name;
-        ordered.push(doc.id);
+        if (data.isOpen) {
+          openComp = { competitionId: doc.id, competitionName: data.title || data.name || doc.id, endDate: data.endDate || null };
+        }
       });
-      return { names, ordered };
+      if (openComp) return { isOpen: true, ...openComp };
+      return { isOpen: false, competitionId: null, competitionName: null, endDate: null };
     } catch (err) {
-      // Fallback without orderBy
-      try {
-        const snap2 = await db.collection('competitions').get();
-        const names = {};
-        const ordered = [];
-        snap2.forEach(doc => {
-          const data = doc.data();
-          names[doc.id] = data.title || data.name || doc.id;
-          ordered.push(doc.id);
-        });
-        return { names, ordered };
-      } catch (err2) {
-        console.warn('Failed to load competitions:', err2);
-        return { names: {}, ordered: [] };
-      }
+      console.warn('Competition check failed:', err.message);
+      return { isOpen: true, competitionId: 'COMP-2026-01', competitionName: 'ಕವನ ಸ್ಪರ್ಧೆ 2026', endDate: null };
     }
   }
 
-  // ===== GET USER ENTRIES — maps legacy entries to most recent competition =====
+  async function getAllCompetitions() {
+    try {
+      const snap = await db.collection('competitions').get();
+      const names = {};
+      snap.forEach(doc => {
+        const data = doc.data();
+        names[doc.id] = data.title || data.name || doc.id;
+      });
+      return { names };
+    } catch (err) {
+      return { names: {} };
+    }
+  }
+
   async function getUserEntries(authUid, fallbackCompId) {
     try {
       const snap = await db.collection('entries').where('authUid','==',authUid).get();
@@ -218,14 +120,10 @@ function getStatusInfo(entry) {
       snap.forEach(doc => {
         const data = doc.data();
         let compId = data.competitionId;
-
-        // FIX: If entry has no competitionId, assign to fallback (most recent competition)
         if (!compId) {
           compId = fallbackCompId || 'legacy';
-          // Also update the entry in Firestore so next time it's correct
           doc.ref.update({ competitionId: compId }).catch(() => {});
         }
-
         entries[compId] = { id: doc.id, ...data };
       });
       return entries;
@@ -265,6 +163,15 @@ function getStatusInfo(entry) {
 
   function generateKavanaId() { return 'KAVANA' + Math.floor(1000 + Math.random() * 9000); }
 
+  function formatDateKannada(dateStr) {
+    if (!dateStr) return null;
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    const months = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  // ===== LINE COUNTER =====
   const poemField = document.getElementById('kavana-text');
   const lineCounter = document.getElementById('line-counter');
   if (poemField && lineCounter) {
@@ -283,61 +190,99 @@ function getStatusInfo(entry) {
     else { c.classList.add('hidden'); b.textContent = 'more >>'; }
   };
 
-function showReceiptFor(entry) {
-  const receiptContainer = document.getElementById('receipt-container');
-  receiptContainer.classList.remove('hidden');
+  // ===== TAB SWITCHING =====
+  window.switchTab = function(tab) {
+    const tabActive = document.getElementById('tab-active');
+    const tabPrev = document.getElementById('tab-previous');
+    const panelActive = document.getElementById('panel-active');
+    const panelPrev = document.getElementById('panel-previous');
 
-  document.getElementById('view-poem-title').textContent = entry.kavanaTitle || '—';
-  document.getElementById('view-poem-text').textContent = trimPoem(entry.kavanaText) || '—';
+    if (tab === 'active') {
+      tabActive.classList.add('active');
+      tabPrev.classList.remove('active');
+      panelActive.classList.remove('hidden');
+      panelPrev.classList.add('hidden');
+    } else {
+      tabPrev.classList.add('active');
+      tabActive.classList.remove('active');
+      panelPrev.classList.remove('hidden');
+      panelActive.classList.add('hidden');
+    }
+  };
 
-  const statusInfo = getStatusInfo(entry);
-  const statusEl = document.getElementById('status-display');
-  if (statusEl) {
-    let html = '<div style="text-align:center;">';
+  // ===== RENDER STATUS BADGE =====
+  function renderStatusBadge(container, statusInfo) {
+    let html = '';
     html += '<span style="background:' + statusInfo.color + '; color:#fff; padding:10px 20px; border-radius:20px; font-weight:700; font-size:1rem; display:inline-block;">' + statusInfo.icon + ' ' + statusInfo.text + '</span>';
-
-    // Show subtext (encouragement message)
     if (statusInfo.subtext) {
       html += '<div style="margin-top:12px; padding:10px; background:rgba(230,126,34,.15); border-radius:8px; font-size:.9rem; color:#fbbf24; font-weight:600;">' + statusInfo.subtext + '</div>';
     }
-
-    // Show notes if any
     if (statusInfo.notes) {
       html += '<div style="margin-top:8px; padding:10px; background:rgba(10,37,64,.5); border-radius:8px; font-size:.85rem; color:#e0f2fe; font-style:italic;">' + statusInfo.notes + '</div>';
     }
-
-    html += '</div>';
-    statusEl.innerHTML = html;
-    statusEl.classList.remove('hidden');
+    container.innerHTML = html;
   }
-}
-  // ===== POPULATE DROPDOWN (CLEAN: only competition title, no status) =====
-  function populateCompetitionDropdown() {
-    const select = document.getElementById('competition-select');
-    select.innerHTML = '';
 
-    const compIds = Object.keys(userEntriesByComp);
-    if (compIds.length === 0) return;
+  // ===== POPULATE PREVIOUS DROPDOWN =====
+  function populatePreviousDropdown() {
+    const select = document.getElementById('prev-comp-select');
+    select.innerHTML = '<option value="">-- ಆಯ್ಕೆ ಮಾಡಿ --</option>';
 
-    compIds.forEach(compId => {
+    const prevCompIds = Object.keys(userEntriesByComp).filter(id => id !== openCompetitionId);
+
+    if (prevCompIds.length === 0) {
+      document.getElementById('prev-empty-msg').classList.remove('hidden');
+      document.getElementById('prev-receipt-container').classList.add('hidden');
+      document.querySelector('.prev-select-card').classList.add('hidden');
+      document.getElementById('prev-count').textContent = '0';
+      return;
+    }
+
+    document.getElementById('prev-empty-msg').classList.add('hidden');
+    document.querySelector('.prev-select-card').classList.remove('hidden');
+    document.getElementById('prev-count').textContent = prevCompIds.length;
+
+    // Sort by competition name
+    prevCompIds.sort((a,b) => {
+      const na = competitionNames[a] || a;
+      const nb = competitionNames[b] || b;
+      return nb.localeCompare(na);
+    });
+
+    prevCompIds.forEach(compId => {
       const compName = competitionNames[compId] || compId;
       const option = document.createElement('option');
       option.value = compId;
-      // FIX: Only show competition name, no status
       option.textContent = compName;
       select.appendChild(option);
     });
 
-    currentSelectedCompId = compIds[0];
-    select.value = currentSelectedCompId;
+    // Auto-select first
+    select.value = prevCompIds[0];
+    onPrevCompChange();
   }
 
-  window.onCompetitionChange = function() {
-    const select = document.getElementById('competition-select');
+  // ===== PREVIOUS COMPETITION CHANGE =====
+  window.onPrevCompChange = function() {
+    const select = document.getElementById('prev-comp-select');
     const compId = select.value;
-    if (!compId || !userEntriesByComp[compId]) return;
-    currentSelectedCompId = compId;
-    showReceiptFor(userEntriesByComp[compId]);
+    const receiptContainer = document.getElementById('prev-receipt-container');
+
+    if (!compId || !userEntriesByComp[compId]) {
+      receiptContainer.classList.add('hidden');
+      return;
+    }
+
+    const entry = userEntriesByComp[compId];
+    const compName = competitionNames[compId] || compId;
+    const statusInfo = getStatusInfo(entry);
+
+    document.getElementById('prev-comp-title').textContent = '📚 ' + compName;
+    renderStatusBadge(document.getElementById('prev-status-display'), statusInfo);
+    document.getElementById('prev-view-poem-title').textContent = entry.kavanaTitle || '—';
+    document.getElementById('prev-view-poem-text').textContent = trimPoem(entry.kavanaText) || '—';
+
+    receiptContainer.classList.remove('hidden');
   };
 
   // ===== SMART DASHBOARD LOADER =====
@@ -348,55 +293,58 @@ function showReceiptFor(entry) {
       const locationText = (profile.district || '—') + ', ' + (profile.country || '—');
       document.getElementById('dash-district').textContent = locationText;
 
-      // Step 1: Get open competition
-      const comp = await getOpenCompetition();
+      const openComp = await getOpenCompetition();
+      openCompetitionId = openComp.isOpen ? openComp.competitionId : null;
+      openCompData = openComp;
 
-      // Step 2: Get all competitions (ordered)
-      const compData = await getAllCompetitions();
+      const [compData, userEntries] = await Promise.all([
+        getAllCompetitions(),
+        getUserEntries(uid, openCompetitionId)
+      ]);
       competitionNames = compData.names;
-
-      // Step 3: Get user entries — use most recent competition as fallback for legacy
-      const fallbackCompId = compData.ordered[0] || comp.competitionId;
-      const userEntries = await getUserEntries(uid, fallbackCompId);
       userEntriesByComp = userEntries;
 
-      const formContainer = document.getElementById('submission-form-container');
+      // ===== ACTIVE TAB =====
+      const activeHeader = document.getElementById('active-comp-header');
+      const activeFormContainer = document.getElementById('active-form-container');
+      const activeReceiptContainer = document.getElementById('active-receipt-container');
+      const activeStatusDisplay = document.getElementById('active-status-display');
       const closedBanner = document.getElementById('competition-closed');
-      const receiptContainer = document.getElementById('receipt-container');
-      const compSelector = document.getElementById('competition-selector');
-      const closedTitle = document.getElementById('closed-title');
 
-      const hasEntries = Object.keys(userEntries).length > 0;
-
-      console.log('Competition names:', competitionNames);
-      console.log('User entries keys:', Object.keys(userEntries));
-
-      if (hasEntries) {
+      if (openComp.isOpen) {
+        activeHeader.classList.remove('hidden');
+        document.getElementById('active-comp-name').textContent = openComp.competitionName;
+        const deadlineStr = openComp.endDate ? formatDateKannada(openComp.endDate) : null;
+        document.getElementById('active-comp-deadline').textContent = deadlineStr ? '⏰ ಅಂತಿಮ ದಿನಾಂಕ: ' + deadlineStr : '⏰ ಸ್ಪರ್ಧೆ ತೆರೆದಿದೆ';
         closedBanner.classList.add('hidden');
-        formContainer.classList.add('hidden');
-        compSelector.classList.remove('hidden');
-        receiptContainer.classList.remove('hidden');
 
-        populateCompetitionDropdown();
-        showReceiptFor(userEntries[currentSelectedCompId]);
-
-      } else if (!comp.isOpen) {
-        compSelector.classList.add('hidden');
-        formContainer.classList.add('hidden');
-        receiptContainer.classList.add('hidden');
-        closedBanner.classList.remove('hidden');
-
-        const compName = comp.competitionName || 'ಸ್ಪರ್ಧೆ';
-        closedTitle.textContent = '⏰ ' + compName + ' ಅವಧಿ ಮುಗಿದಿದೆ';
-
+        const activeEntry = userEntries[openComp.competitionId];
+        if (activeEntry) {
+          activeFormContainer.classList.add('hidden');
+          activeReceiptContainer.classList.remove('hidden');
+          const statusInfo = getStatusInfo(activeEntry);
+          renderStatusBadge(activeStatusDisplay, statusInfo);
+          activeStatusDisplay.classList.remove('hidden');
+          document.getElementById('active-view-poem-title').textContent = activeEntry.kavanaTitle || '—';
+          document.getElementById('active-view-poem-text').textContent = trimPoem(activeEntry.kavanaText) || '—';
+        } else {
+          activeFormContainer.classList.remove('hidden');
+          activeReceiptContainer.classList.add('hidden');
+          activeStatusDisplay.classList.add('hidden');
+        }
       } else {
-        compSelector.classList.add('hidden');
-        closedBanner.classList.add('hidden');
-        receiptContainer.classList.add('hidden');
-        formContainer.classList.remove('hidden');
-        const statusEl = document.getElementById('status-display');
-        if (statusEl) statusEl.classList.add('hidden');
+        activeHeader.classList.add('hidden');
+        activeFormContainer.classList.add('hidden');
+        activeReceiptContainer.classList.add('hidden');
+        closedBanner.classList.remove('hidden');
+        const allCompIds = Object.keys(competitionNames);
+        const lastCompName = allCompIds.length > 0 ? competitionNames[allCompIds[allCompIds.length-1]] : 'ಸ್ಪರ್ಧೆ';
+        document.getElementById('closed-title').textContent = '⏰ ' + lastCompName + ' ಅವಧಿ ಮುಗಿದಿದೆ';
       }
+
+      // ===== PREVIOUS TAB =====
+      populatePreviousDropdown();
+
     } catch (err) {
       console.error('Dashboard load error:', err);
       alert('Error: ' + err.message);
@@ -405,6 +353,7 @@ function showReceiptFor(entry) {
     }
   }
 
+  // ===== AUTH LISTENER =====
   auth.onAuthStateChanged(async function(user) {
     if (!user) { window.location.href = 'index.html'; return; }
     toggleLoading(true);
@@ -412,7 +361,10 @@ function showReceiptFor(entry) {
       const profile = await findUserProfile(user.uid);
       if (!profile) { await auth.signOut(); toggleLoading(false); window.location.href = 'index.html'; return; }
       const role = profile.role || 'contestant';
-      if (role === 'organizer' || role === 'evaluator' || role === 'judge') { window.location.href = 'manage.html'; return; }
+      if (role === 'organizer' || role === 'evaluator' || role === 'judge' || role === 'admin') {
+        window.location.href = 'manage.html';
+        return;
+      }
       await loadDashboard(user.uid, profile);
     } catch (err) {
       console.error('Auth error:', err);
@@ -428,6 +380,7 @@ function showReceiptFor(entry) {
     catch (err) { console.error('Logout error:', err); toggleLoading(false); window.location.href = 'index.html'; }
   };
 
+  // ===== FORM SUBMIT =====
   document.getElementById('kavana-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     const user = auth.currentUser;
@@ -435,8 +388,7 @@ function showReceiptFor(entry) {
 
     const comp = await getOpenCompetition();
     if (!comp.isOpen) {
-      const compName = comp.competitionName || 'ಸ್ಪರ್ಧೆ';
-      alert('⏰ ' + compName + ' ಅವಧಿ ಮುಗಿದಿದೆ. ಮುಂದಿನ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ತಿಳಿಸಲಾಗುವುದು.');
+      alert('⏰ ' + (comp.competitionName || 'ಸ್ಪರ್ಧೆ') + ' ಅವಧಿ ಮುಗಿದಿದೆ. ಮುಂದಿನ ಸ್ಪರ್ಧೆಯ ಅವಧಿ ತಿಳಿಸಲಾಗುವುದು.');
       window.location.reload();
       return;
     }
@@ -462,7 +414,9 @@ function showReceiptFor(entry) {
       const code = DISTRICT_CODES[profile.district] || 'GEN';
       const judgeCode = 'DS-' + code + '-' + Math.floor(100 + Math.random() * 900);
       const kavanaId = generateKavanaId();
-      await db.collection('entries').doc(profile.userId).set({
+      const entryDocId = comp.competitionId + '_' + profile.userId;
+
+      await db.collection('entries').doc(entryDocId).set({
         userId: profile.userId,
         authUid: user.uid,
         participantName: profile.name,
@@ -470,6 +424,7 @@ function showReceiptFor(entry) {
         country: profile.country || '',
         nationality: profile.nationality || 'bharatheeya',
         competitionId: comp.competitionId,
+        entryDocId: entryDocId,
         kavanaId: kavanaId,
         kavanaTitle: title,
         kavanaText: text,
